@@ -901,8 +901,8 @@ In the emulator: Changing it changed no output in the warm, cold, automatic and 
 | `0x659A` | Torque Reduction Ignition Retard vs RPM (Flag 223h.4 Set) | curve, 22 points of breakpoint byte + byte (breakpoints: low-cam rpm code, RPM) | ° (shown = stored / 4) | Medium |
 | `0x65E1` | Torque Reduction Base Ignition vs RPM (High Cam) | curve, 22 points of breakpoint byte + byte (breakpoints: linear rpm code, RPM) | ° BTDC (shown = stored x 0.25 - 6) | Medium |
 | `0x660D` | Torque Reduction Base Ignition vs RPM (Low Cam) | curve, 22 points of breakpoint byte + byte (breakpoints: low-cam rpm code, RPM) | ° BTDC (shown = stored x 0.25 - 6) | Medium |
-| `0x69E6` | Ignition Dwell vs RPM | curve, 8 points of breakpoint byte + byte (breakpoints: linear rpm code, RPM) | as stored | High |
-| `0x69F6` | Ignition Dwell Battery Voltage Factor | curve, 9 points of breakpoint byte + byte (breakpoints: battery voltage, V) | (shown = stored / 64) | High |
+| `0x69E6` | Ignition Dwell vs RPM | curve, 8 points of breakpoint byte + byte (breakpoints: linear rpm code, RPM) | ° crank (shown = stored x 45 / 64) | High |
+| `0x69F6` | Ignition Dwell Battery Voltage Factor | curve, 9 points of breakpoint byte + byte (breakpoints: battery voltage, V) | x (shown = stored / 64) | High |
 | `0x6A1A` | Ignition Delay Compensation Advance vs RPM | curve, 7 points of breakpoint byte + byte (breakpoints: linear rpm code, RPM) | ° (shown = stored / 4) | High |
 | `0x6A28` | Part Load Ignition Retard vs Coolant Temperature | curve, 6 points of breakpoint byte + byte (breakpoints: temperature byte, °C) | ° (shown = stored / 4) | Hand-named, read from the code |
 | `0x6A34` | Part Load Ignition Retard MAP Fade Points | grid, 1 x 3 bytes | kPa (shown = stored x 0.36105 + 11.43) | Hand-named, read from the code |
@@ -984,7 +984,7 @@ In the emulator: Changing it changed no output in the warm, cold, automatic and 
 
 **`0x69E6` Ignition Dwell vs RPM**
 
-Values: dwell angle factor, unknown units: 10h up to 387 rpm rising to B8h at 8976 rpm; multiplied by the battery voltage factor 24Bh (from 69F6h, 3EE2) to give the dwell angle 24Ch/24Dh. Breakpoints: engine speed, linear rpm code 0AAh (35.21 rpm per step), 8 points. Values shown as stored.
+Values: dwell angle factor, unknown units: 10h up to 387 rpm rising to B8h at 8976 rpm; multiplied by the battery voltage factor 24Bh (from 69F6h, 3EE2) to give the dwell angle 24Ch/24Dh. Breakpoints: engine speed, linear rpm code 0AAh (35.21 rpm per step), 8 points. Values shown as stored. Shown as crank degrees of coil charge with the battery factor at 1.00: the dwell angle is this value x the battery factor. Measured in the emulator from 800 to 3500 rpm, the coil charged for table x battery factor x 45/4096 degrees to within 0.4% (the battery factor is 40h, 1.00, at 14 V); at 5400 rpm it came out 7% shorter.
 
 Code: 0E87..0EB0: LB A,0AAh ; MOV X1,#tbl\_69e6 ; VCAL 0 ; STB A,24Ah ; MULB with 24Bh ; CAL 532d ; ST A,24Ch (and half of it to 24Dh), which CAL 4e2f at 0FB9/0FD9/0FF9 turns into the coil-on timer values next to the spark angle. eCtune names the same table DwellRpm2Table (6A56h, read at 0DC4 of base273) and the battery one DwellBatteryTable. Placeholder input is right.
 
@@ -992,7 +992,7 @@ In the emulator: With its values raised by a quarter: spark +0.5° at stall test
 
 **`0x69F6` Ignition Dwell Battery Voltage Factor**
 
-Values: dwell multiplier byte; 8 real pairs (FF..3F), the remaining 10 pairs are padding repeating 00,D9. Breakpoints: battery voltage (0C3h).
+Values: dwell multiplier byte; 8 real pairs (FF..3F), the remaining 10 pairs are padding repeating 00,D9. Breakpoints: battery voltage (0C3h). Shown as a factor, 40h = 1.00 (about 14 V).
 
 Code: 3EDC..3EE2 VCAL 0 on 0C3h, stored in 24Bh; 0E8F..0E9A multiplies it by the rpm dwell curve tbl\_69e6 (24Ah) and stores the dwell word 24Ch. eCtune DwellBatteryTable follows DwellRpm2Table in the same order.
 

@@ -140,9 +140,9 @@ Many items are steps or delays counted "per pass". A pass only becomes a time on
 |---|---|---|
 | Engine calculation, once per firing | 27, 83, 117, 91 per second | 2 per revolution (per 180 degrees of crank on these four-cylinder engines). At 5400 rpm it is 1 per revolution, because every other firing is skipped. |
 | Crank teeth | 160, 500, 700, 1080 per second | 12 per revolution |
-| Fixed timer, about 10 ms | 98 per second at every speed | The timer task that counts down `19Fh` to `1A8h`, `2DFh` to `2E9h` and `37Fh` runs every **10.24 ms** (`0x26DA` to `0x26F2`; 7423 runs in 76 s of the warm drive). |
-| Fixed timer, about 20 ms | 49 per second at every speed | every 20 ms |
-| Fixed timer, about 100 ms | 10 per second at every speed | every 100 ms |
+| Fixed timer | 97.7 per second at every speed | The timer task that counts down `19Fh` to `1A8h`, `2DFh` to `2E9h` and `37Fh` runs every **10.24 ms** (`0x26DA` to `0x26F2`; 7423 runs in 76 s of the warm drive). |
+| Fixed timer | 48.8 per second at every speed | every 20.48 ms |
+| Fixed timer | 9.8 per second at every speed | every 102.4 ms: the task that counts down `18Eh` to `19Eh` and `2B4h` to `2DEh` (`0x35B9` to `0x35C8`; 742 runs in 76 s) |
 | Background loop | 109, 44, 37, 38 per second | every 9 ms at idle, 22 to 27 ms from 2500 rpm |
 
 What this means for a step or a delay:
@@ -153,4 +153,4 @@ What this means for a step or a delay:
 
 The clock that reads a table is not always the clock that uses it. Often a table is looked up in one place, its result is kept in RAM, and that RAM is counted down or applied somewhere else. The later use decides the unit. `unit_hints.py` (see [[Tools]]) lists the clock of each read as a hint of where to look.
 
-The 10 ms task's period is stated as 10.24 ms in the sources. For the 20 ms and 100 ms timers the sources give only the measured rates, 49 and 10 per second, not an exact period.
+The periods are measured over the whole warm drive. The P28 type has the same three tasks (`0x2A02` to `0x2A1A` every 10.24 ms, `0x3CD9` to `0x3CE8` every 102.4 ms); `docs/clocks-and-units.md` lists the RAM each counts down in both types.

@@ -140,9 +140,9 @@ Eleven rows the ROM uses in place of the first rows of the high-cam ignition map
 | `0x64A9` | Speed Limiter RPM Thresholds by Gear | grid, 6 x 2 bytes | RPM (low-cam rpm code) | Medium |
 | `0x66CE` | Coolant Fuel Correction (Cylinder Cut Mode) | curve, 7 points of breakpoint byte + byte (breakpoints: temperature byte, °C) | (shown = stored / 64) | Medium |
 | `0x66DC` | Torque Reduction Fuel Factor vs MAP | curve, 7 points of breakpoint byte + byte (breakpoints: MAP code, kPa) | (shown = stored / 256) | Medium |
-| `0x66EA` | Torque Reduction Request Level Thresholds | grid, 7 x 4 bytes | as stored | Medium |
+| `0x66EA` | Torque Reduction Request Level Thresholds | grid, 7 x 4 bytes | V (shown = stored x 5 / 256) | Medium |
 | `0x67B6` | Torque Reduction Fuel Cut Cylinder Pattern | grid, 1 x 6 bytes | as stored | Medium, carried from the P30 type |
-| `0x67BC` | Cylinder Cut Recovery Fuel vs Coolant Temperature | curve, 7 points of breakpoint byte + word (breakpoints: temperature byte, °C) | as stored | Medium, carried from the P30 type |
+| `0x67BC` | Cylinder Cut Recovery Fuel vs Coolant Temperature | curve, 7 points of breakpoint byte + word (breakpoints: temperature byte, °C) | ms (shown = stored x 0.0032) | Medium, carried from the P30 type |
 
 **`0x60EF` Speed Limiter Always On**
 
@@ -270,7 +270,7 @@ Code: Same table as the P30 type's 6548h. 1A4C JBS 125h.4 -&gt; 1AA8: LB A,132h 
 
 **`0x66EA` Torque Reduction Request Level Thresholds**
 
-Values: 7 rows of 4 bytes: thresholds for the analog request 0D7h (ADCR5H); the request level is 1 plus the number of rows whose threshold it exceeds. Column = 0, +2 when 131h.6 is set (rpm code 133h above an inline limit), +1 when 131h.7 is set (MAP 132h above an inline limit). Stock all FFh. Values shown as stored.
+Values: 7 rows of 4 bytes: thresholds for the analog request 0D7h (ADCR5H); the request level is 1 plus the number of rows whose threshold it exceeds. Column = 0, +2 when 131h.6 is set (rpm code 133h above an inline limit), +1 when 131h.7 is set (MAP 132h above an inline limit). Stock all FFh. Values shown as stored. Shown as the voltage of the torque reduction request input 0D7h (A/D channel 5, top eight bits of 5 V).
 
 Code: 1152..11A2: r0 = column, ADD A,#66EAh ; MOV DP,A ; LB A,0D7h ; CMPCB A,[DP] ; ADD DP,#4 repeated up to 7 rows with r1 counting; above row 0 sets 0B8h.6 (1175), rows 2 on need 11Ah.3 and 11Ah.7 clear, row 4 is skipped by the coolant test at 1199. The level goes to 19Ch (11F9) and selects the cylinder pattern 67B6h (1211) and the retard curves 6706h/675Eh. The P30 type keeps these thresholds in its code area (584Dh). The inline CMPB 0D7h,#FFh at 115F makes the table unreachable in stock.
 
@@ -282,7 +282,7 @@ Code: 114D indexes it with r1-2 (request level from analog input ADCR5 in 0BFh a
 
 **`0x67BC` Cylinder Cut Recovery Fuel vs Coolant Temperature**
 
-The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 7 triplets (coolant byte, word); extra injection amount for a cylinder's first injection after it was cut, injector time units; all FFFFh in stock. Breakpoints: coolant temperature. Carried from the table at 0x65CC of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored.
+The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 7 triplets (coolant byte, word); extra injection amount for a cylinder's first injection after it was cut, injector time units; all FFFFh in stock. Breakpoints: coolant temperature. Carried from the table at 0x65CC of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored. Shown in milliseconds on the scale of the injector pulse (3.2 us per count, as the dead time table).
 
 Code: 4592: LB A,0C1h, VCAL 1, result to 144h; 0590 (injection interrupt) loads 144h into the per-cylinder addition 3B6h[X1] when flag 11Dh.4 (cylinder-cut mode, set at 1137) is on and the cylinder's cut bit in 1CBh has just cleared. Not plain data: it is a (byte, word) curve. Sits right after the cut patterns tbl\_65c6.
 
@@ -327,7 +327,7 @@ Code: 3FDA..3FE0 VCAL 2 on 0A4h, stored in 159h; 11EA..11F8 subtracts it from 15
 | Address | Item | Shape | Units | Confidence |
 |---|---|---|---|---|
 | `0x6106` | Injection Timing Position by Coolant and Vacuum | grid, 2 x 3 bytes | as stored | Medium, carried from the P30 type |
-| `0x610C` | MAP Prediction Delta Dead Band and Limit | grid, 2 x 2 bytes | as stored | High, carried from the P30 type |
+| `0x610C` | MAP Prediction Delta Dead Band and Limit | grid, 2 x 2 bytes | kPa per sample (shown = stored x 0.36105) | High, carried from the P30 type |
 | `0x6110` | MAP Prediction Gain (Rising, Falling) by MAP Band | grid, 3 x 2 bytes | (shown = stored / 16) | High, carried from the P30 type |
 | `0x611E` | Coolant Fuel Correction (Open Loop, Light Load) | curve, 7 points of breakpoint byte + byte (breakpoints: temperature byte, °C) | (shown = stored / 64) | Hand-named, read from the code |
 | `0x612C` | Coolant Fuel Correction (Open Loop, High Load) | curve, 7 points of breakpoint byte + byte (breakpoints: temperature byte, °C) | (shown = stored / 64) | Hand-named, read from the code |
@@ -336,8 +336,8 @@ Code: 3FDA..3FE0 VCAL 2 on 0A4h, stored in 159h; 11EA..11F8 subtracts it from 15
 | `0x6156` | Transient Fuel Coolant Multiplier | curve, 7 points of breakpoint byte + byte (breakpoints: temperature byte, °C) | (shown = stored / 64) | Hand-named, read from the code |
 | `0x6164` | Coolant Fuel Correction (Open Loop, High Load, Settled) | curve, 7 points of breakpoint byte + byte (breakpoints: temperature byte, °C) | (shown = stored / 64) | Hand-named, read from the code |
 | `0x6172` | Intake Air Temperature Fuel Correction | curve, 7 points of breakpoint byte + word (breakpoints: temperature byte, °C) | (shown = stored / 32768) | Hand-named, read from the code |
-| `0x6187` | After-Start Enrichment Decay Rates (Manual) | grid, 1 x 4 words | as stored | High, carried from the P30 type |
-| `0x618F` | After-Start Enrichment Decay Rates (Auto, Park/Neutral) | grid, 1 x 4 words | as stored | Medium, carried from the P30 type |
+| `0x6187` | After-Start Enrichment Decay Rates (Manual) | grid, 1 x 4 words | per firing (shown = stored / 2097152) | High, carried from the P30 type |
+| `0x618F` | After-Start Enrichment Decay Rates (Auto, Park/Neutral) | grid, 1 x 4 words | per firing (shown = stored / 2097152) | Medium, carried from the P30 type |
 | `0x619F` | After-Start Fuel vs Coolant Temperature | curve, 8 points of breakpoint byte + word (breakpoints: temperature byte, °C) | (shown = stored / 1024) | Hand-named, read from the code |
 | `0x622F` | Open Loop MAP Threshold vs RPM | curve, 8 points of breakpoint byte + byte (breakpoints: low-cam rpm code, RPM) | kPa (shown = stored x 0.36105 + 11.43) | High, carried from the P30 type |
 | `0x623F` | Open Loop MAP Threshold Altitude Offset | curve, 2 points of breakpoint byte + byte (breakpoints: barometric pressure (MAP code scale), kPa) | kPa (shown = stored x 0.36105) | Medium, carried from the P30 type |
@@ -353,7 +353,7 @@ Code: 3FDA..3FE0 VCAL 2 on 0A4h, stored in 159h; 11EA..11F8 subtracts it from 15
 | `0x62B9` | Decel Lean-Out Exit RPM vs Coolant Temp (Automatic) | curve, 7 points of breakpoint byte + byte (breakpoints: temperature byte, °C) | RPM (low-cam rpm code) | Medium, carried from the P30 type |
 | `0x62C7` | Individual Cylinder Fuel Trim | grid, 1 x 4 bytes | (shown = stored / 128) | Hand-named, read from the code |
 | `0x62CB` | Barometric Fuel Correction Gain | curve, 6 points of breakpoint byte + byte (breakpoints: barometric pressure (MAP code scale), kPa) | as stored | High, carried from the P30 type |
-| `0x62D7` | Barometric Fuel Correction Gain vs MAP | curve, 6 points of breakpoint byte + byte (breakpoints: MAP code, kPa) | as stored | High |
+| `0x62D7` | Barometric Fuel Correction Gain vs MAP | curve, 6 points of breakpoint byte + byte (breakpoints: MAP code, kPa) | x (shown = 1 + stored / 128) | High |
 | `0x62E3` | Injector Dead Time vs Battery Voltage | curve, 7 points of breakpoint byte + word (breakpoints: battery voltage, V) | ms (shown = stored x 0.0032) | High, carried from the P30 type |
 | `0x62F8` | Acceleration Enrichment vs Throttle Opening Rate (Pulling Away) | curve, 2 points of breakpoint byte + word (breakpoints: as stored) | (shown = stored / 1024) | High, carried from the P30 type |
 | `0x62FE` | Acceleration Enrichment vs Throttle Opening Rate (Below 1600 rpm) | curve, 2 points of breakpoint byte + word (breakpoints: as stored) | (shown = stored / 1024) | High, carried from the P30 type |
@@ -365,14 +365,14 @@ Code: 3FDA..3FE0 VCAL 2 on 0A4h, stored in 159h; 11EA..11F8 subtracts it from 15
 | `0x6322` | Acceleration Enrichment vs Throttle Opening Rate (Above 3600 rpm) | curve, 2 points of breakpoint byte + word (breakpoints: as stored) | (shown = stored / 1024) | High, carried from the P30 type |
 | `0x6328` | Acceleration Enrichment vs Throttle Opening Rate (Above 3600 rpm, After Fuel Cut) | curve, 2 points of breakpoint byte + word (breakpoints: as stored) | (shown = stored / 1024) | High, carried from the P30 type |
 | `0x632E` | Acceleration Enrichment Decay Thresholds and Rate | grid, 9 x 3 words | as stored | High, carried from the P30 type |
-| `0x6364` | Tip-In Fuel Decay Rate vs Coolant Temperature | curve, 6 points of breakpoint byte + word (breakpoints: temperature byte, °C) | as stored | Medium |
-| `0x6376` | Tip-In Fuel Decay Rate vs Coolant Temp (Mid Band) | curve, 6 points of breakpoint byte + word (breakpoints: temperature byte, °C) | as stored | Medium |
+| `0x6364` | Tip-In Fuel Decay Rate vs Coolant Temperature | curve, 6 points of breakpoint byte + word (breakpoints: temperature byte, °C) | x (shown = stored / 256) | Medium |
+| `0x6376` | Tip-In Fuel Decay Rate vs Coolant Temp (Mid Band) | curve, 6 points of breakpoint byte + word (breakpoints: temperature byte, °C) | x (shown = stored / 256) | Medium |
 | `0x6388` | Throttle Closing Fuel Reduction vs Closing Rate (Gear 3 and Up, Below 2400 rpm) | curve, 2 points of breakpoint byte + word (breakpoints: as stored) | as stored | High, carried from the P30 type |
 | `0x638E` | Throttle Closing Fuel Reduction vs Closing Rate (Gear 1-2, Below 2400 rpm) | curve, 2 points of breakpoint byte + word (breakpoints: as stored) | as stored | High, carried from the P30 type |
 | `0x6394` | Throttle Closing Fuel Reduction vs Closing Rate (Gear 3 and Up, From 2400 rpm) | curve, 2 points of breakpoint byte + word (breakpoints: as stored) | as stored | High, carried from the P30 type |
 | `0x639A` | Throttle Closing Fuel Reduction vs Closing Rate (Gear 1-2, From 2400 rpm) | curve, 2 points of breakpoint byte + word (breakpoints: as stored) | as stored | High, carried from the P30 type |
 | `0x63A0` | Tip-In Fuel Barometric Factor | curve, 2 points of breakpoint byte + byte (breakpoints: barometric pressure (MAP code scale), kPa) | (shown = stored / 128) | Medium, carried from the P30 type |
-| `0x63A4` | Fuel Resume Enrichment RPM Drop Threshold vs RPM | curve, 7 points of breakpoint byte + word (breakpoints: low-cam rpm code, RPM) | as stored | High, carried from the P30 type |
+| `0x63A4` | Fuel Resume Enrichment RPM Drop Threshold vs RPM | curve, 7 points of breakpoint byte + word (breakpoints: low-cam rpm code, RPM) | as stored (period counts over 3 samples) | High, carried from the P30 type |
 | `0x63C8` | MAP Rise Fuel Gain vs Coolant Temp | curve, 7 points of breakpoint byte + byte (breakpoints: temperature byte, °C) | as stored | Medium, carried from the P30 type |
 | `0x63D6` | MAP Rise Fuel Gain vs Coolant Temp (Automatic) | curve, 7 points of breakpoint byte + byte (breakpoints: temperature byte, °C) | as stored | Medium, carried from the P30 type |
 | `0x63E4` | MAP Fall Fuel Gain vs Coolant Temp | curve, 7 points of breakpoint byte + byte (breakpoints: temperature byte, °C) | as stored | Medium, carried from the P30 type |
@@ -439,7 +439,7 @@ Fuel multiplier by intake air temperature. 1.00 changes nothing; more is richer.
 
 **`0x6187` After-Start Enrichment Decay Rates (Manual)**
 
-The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 4 little-endian words, each an 8.8 fixed-point amount subtracted per pass from the after-start factor 160h (2000h = 1.0): word 0 while above the first level 162h, word 1 while above the second level 164h, word 2 below that when intake air is cool (0C0h &gt;= 48h), word 3 below that when intake air is hot. Carried from the table at 0x608F of the P30 type, whose code this was read from (the tables were paired by code 4, order); the RAM addresses named are that ROM's. Values shown as stored.
+The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 4 little-endian words, each an 8.8 fixed-point amount subtracted per pass from the after-start factor 160h (2000h = 1.0): word 0 while above the first level 162h, word 1 while above the second level 164h, word 2 below that when intake air is cool (0C0h &gt;= 48h), word 3 below that when intake air is hot. Carried from the table at 0x608F of the P30 type, whose code this was read from (the tables were paired by code 4, order); the RAM addresses named are that ROM's. Values shown as stored. Shown as the step taken off the after-start factor (172h, 2000h = 1.00) on each pass of the engine calculation, once per firing; the word is 256 times finer than the factor, its low byte coming off the fraction byte 171h (0x1655 to 0x165A).
 
 Code: 1513 selects it when the automatic flag 116h.3 is clear; 1522-153F pick the word by 160h against 162h/164h and by IAT 0C0h; 1540-1552 subtract it from 160h:15Fh until 2000h, and 1575 stores the factor in 14Ah, multiplied into the pulse at 1D66. The start value comes from the coolant table 60A7 at 149F (eCtune PostfuelTable).
 
@@ -537,7 +537,7 @@ Code: 3FC2..3FC8 VCAL 0 on 0A4h, stored in 156h; 1C99..1CB6 multiplies it by the
 
 **`0x62D7` Barometric Fuel Correction Gain vs MAP**
 
-Values: gain on the barometric correction, gain = (128 + byte) / 128 (stock 00h from code 70h up, 15h at 50h, 26h at 30h, E0h at 10h, FFh at 00h). Breakpoints: MAP code 132h, 6 points. Values shown as stored.
+Values: gain on the barometric correction, gain = (128 + byte) / 128 (stock 00h from code 70h up, 15h at 50h, 26h at 30h, E0h at 10h, FFh at 00h). Breakpoints: MAP code 132h, 6 points. Values shown as stored. Shown as the gain itself, (128 + byte) / 128.
 
 Code: Same table as the P30 type's 61CA (by order, between 62CBh and 62E3h; similar bytes). 1ED8-1EF7: LB A,132h ; MOV X1,#tbl\_62d7 ; CAL 5839 ; ADD A,#80h ; multiplied by the barometric factor 169h (table 62CBh) ; SLL / ROL ; ADD A,#200h ; ST A,160h, a fuel factor of the pulse calculation. The scaling differs from the P30 type (there 1 + byte / 512). Placeholder gave no input: it is MAP.
 
@@ -609,7 +609,7 @@ Code: 1377-13B7: when no new tip-in, 13Ah is compared with word 0 (1387) and wor
 
 **`0x6364` Tip-In Fuel Decay Rate vs Coolant Temperature**
 
-Values: 6 triplets (coolant byte, word): decay step factor, 004Dh cold to 0100h hot. Breakpoints: coolant temperature (0D9h). Values shown as stored.
+Values: 6 triplets (coolant byte, word): decay step factor, 004Dh cold to 0100h hot. Breakpoints: coolant temperature (0D9h). Values shown as stored. Shown as a factor on the decay step, 1.00 when hot.
 
 Code: Same table as the P30 type's 6257 (same bytes; the hints 6050 and 653A are wrong). 46B5-46BA: LB A,r2 (0D9h) ; MOV X1,#tbl\_6364 ; VCAL 0 (the triplet lookup of this ROM) ; stored to 186h, which 1499 loads into er0 for the decay of the throttle-opening enrichment 142h (P30 1E6h at 13A4). Placeholder input is right.
 
@@ -754,8 +754,8 @@ While the engine is cranking or stalled (flag 217h.5), the fuel factor 182h is t
 | `0x678A` | Torque Reduction Ignition Retard vs RPM (Stage 2) (Knock Retard Above 7Fh) | curve, 22 points of breakpoint byte + byte (breakpoints: low-cam rpm code, RPM) | ° (shown = stored / 4) | Medium |
 | `0x67D1` | Torque Reduction Base Ignition vs RPM (High Cam) | curve, 22 points of breakpoint byte + byte (breakpoints: linear rpm code, RPM) | ° BTDC (shown = stored x 0.25 - 6) | Medium, carried from the P30 type |
 | `0x67FD` | Torque Reduction Base Ignition vs RPM (Low Cam) | curve, 22 points of breakpoint byte + byte (breakpoints: low-cam rpm code, RPM) | ° BTDC (shown = stored x 0.25 - 6) | Medium, carried from the P30 type |
-| `0x6C7A` | Ignition Dwell vs RPM | curve, 8 points of breakpoint byte + byte (breakpoints: linear rpm code, RPM) | as stored | High, carried from the P30 type |
-| `0x6C8A` | Ignition Dwell Battery Voltage Factor | curve, 9 points of breakpoint byte + byte (breakpoints: battery voltage, V) | (shown = stored / 64) | High, carried from the P30 type |
+| `0x6C7A` | Ignition Dwell vs RPM | curve, 8 points of breakpoint byte + byte (breakpoints: linear rpm code, RPM) | ° crank (shown = stored x 45 / 64) | High, carried from the P30 type |
+| `0x6C8A` | Ignition Dwell Battery Voltage Factor | curve, 9 points of breakpoint byte + byte (breakpoints: battery voltage, V) | x (shown = stored / 64) | High, carried from the P30 type |
 | `0x6C9E` | Ignition Delay Compensation Advance vs RPM | curve, 7 points of breakpoint byte + byte (breakpoints: linear rpm code, RPM) | ° (shown = stored / 4) | High, carried from the P30 type |
 | `0x6CAC` | Part Load Ignition Retard vs Coolant Temperature | curve, 6 points of breakpoint byte + byte (breakpoints: temperature byte, °C) | ° (shown = stored / 4) | Hand-named, read from the code |
 | `0x6CB8` | Part Load Ignition Retard MAP Fade Points | grid, 1 x 2 bytes | kPa (shown = stored x 0.36105 + 11.43) | Hand-named, read from the code |
@@ -818,13 +818,13 @@ Code: 0B83..0B8C: with 21Dh.4 set and 21Fh.1 clear (low cam) LB A,236h ; MOV X1,
 
 **`0x6C7A` Ignition Dwell vs RPM**
 
-Values: dwell angle factor, unknown units: 10h up to 387 rpm rising to B8h at 8976 rpm; multiplied by the battery voltage factor 24Bh (from 69F6h, 3EE2) to give the dwell angle 24Ch/24Dh. Breakpoints: engine speed, linear rpm code 0AAh (35.21 rpm per step), 8 points. Carried from the table at 0x69E6 of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored.
+Values: dwell angle factor, unknown units: 10h up to 387 rpm rising to B8h at 8976 rpm; multiplied by the battery voltage factor 24Bh (from 69F6h, 3EE2) to give the dwell angle 24Ch/24Dh. Breakpoints: engine speed, linear rpm code 0AAh (35.21 rpm per step), 8 points. Carried from the table at 0x69E6 of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored. Shown as crank degrees of coil charge with the battery factor at 1.00: the dwell angle is this value x the battery factor. Measured in the emulator from 800 to 3500 rpm, the coil charged for table x battery factor x 45/4096 degrees to within 0.4% (the battery factor is 40h, 1.00, at 14 V); at 5400 rpm it came out 7% shorter.
 
 Code: 0E87..0EB0: LB A,0AAh ; MOV X1,#tbl\_69e6 ; VCAL 0 ; STB A,24Ah ; MULB with 24Bh ; CAL 532d ; ST A,24Ch (and half of it to 24Dh), which CAL 4e2f at 0FB9/0FD9/0FF9 turns into the coil-on timer values next to the spark angle. eCtune names the same table DwellRpm2Table (6A56h, read at 0DC4 of base273) and the battery one DwellBatteryTable. Placeholder input is right.
 
 **`0x6C8A` Ignition Dwell Battery Voltage Factor**
 
-Values: dwell multiplier byte; 8 real pairs (FF..3F), the remaining 10 pairs are padding repeating 00,D9. Breakpoints: battery voltage (0C3h). Carried from the table at 0x69F6 of the P30 type, whose code this was read from (the tables were paired by code 8); the RAM addresses named are that ROM's.
+Values: dwell multiplier byte; 8 real pairs (FF..3F), the remaining 10 pairs are padding repeating 00,D9. Breakpoints: battery voltage (0C3h). Carried from the table at 0x69F6 of the P30 type, whose code this was read from (the tables were paired by code 8); the RAM addresses named are that ROM's. Shown as a factor, 40h = 1.00 (about 14 V).
 
 Code: 3EDC..3EE2 VCAL 0 on 0C3h, stored in 24Bh; 0E8F..0E9A multiplies it by the rpm dwell curve tbl\_69e6 (24Ah) and stores the dwell word 24Ch. eCtune DwellBatteryTable follows DwellRpm2Table in the same order.
 
@@ -949,22 +949,22 @@ Ignition advance by throttle position added to the ignition sum (0x7C83 to 0x7C8
 | `0x68E0` | Idle Speed vs Coolant Temperature (After Start) | curve, 7 points of breakpoint byte + word (breakpoints: temperature byte, °C) | RPM (shown = 1875000 / stored) | Hand-named, read from the code |
 | `0x6911` | Off-Idle Engine Speed vs Coolant, Lower (After Start) | curve, 7 points of breakpoint byte + byte (breakpoints: temperature byte, °C) | RPM (low-cam rpm code) | Medium, carried from the P30 type |
 | `0x691F` | Off-Idle Engine Speed vs Coolant, Upper (After Start) | curve, 7 points of breakpoint byte + byte (breakpoints: temperature byte, °C) | RPM (low-cam rpm code) | Medium, carried from the P30 type |
-| `0x692D` | Idle Feedback Small Error Limit vs Target (Below Target) | grid, 7 x 2 words | as stored | High |
-| `0x6949` | Idle Feedback Small Error Limit vs Target (Above Target) | grid, 7 x 2 words | as stored | High |
-| `0x6965` | Idle Feedback High Speed Error Threshold vs Idle Target | grid, 7 x 2 words | as stored | High |
-| `0x6981` | Idle Feedback Gains (Small RPM Error) | grid, 1 x 3 words | as stored | High, carried from the P30 type |
-| `0x6987` | Idle Feedback Gains (Large RPM Error) | grid, 1 x 3 words | as stored | High, carried from the P30 type |
-| `0x698D` | Idle Feedback Gains (After Start, RPM Above Target) | grid, 1 x 3 words | as stored | Medium, carried from the P30 type |
-| `0x6993` | Idle Feedback Gains (Vehicle Moving or RPM High) | grid, 1 x 3 words | as stored | Medium, carried from the P30 type |
-| `0x6999` | Idle Feedback Gains (Default) | grid, 1 x 3 words | as stored | Medium, carried from the P30 type |
-| `0x699F` | Idle Feedback Gains (After Brake Release) | grid, 1 x 3 words | as stored | Medium, carried from the P30 type |
+| `0x692D` | Idle Feedback Small Error Limit vs Target (Below Target) | grid, 7 x 2 words | per column: Idle target (RPM): RPM; Error limit (period counts): as stored | High |
+| `0x6949` | Idle Feedback Small Error Limit vs Target (Above Target) | grid, 7 x 2 words | per column: Idle target (RPM): RPM; Error limit (period counts): as stored | High |
+| `0x6965` | Idle Feedback High Speed Error Threshold vs Idle Target | grid, 7 x 2 words | per column: Idle target (RPM): RPM; Error threshold (period counts): as stored | High |
+| `0x6981` | Idle Feedback Gains (Small RPM Error) | grid, 1 x 3 words | valve counts per period count (shown = stored / 65536) | High, carried from the P30 type |
+| `0x6987` | Idle Feedback Gains (Large RPM Error) | grid, 1 x 3 words | valve counts per period count (shown = stored / 65536) | High, carried from the P30 type |
+| `0x698D` | Idle Feedback Gains (After Start, RPM Above Target) | grid, 1 x 3 words | valve counts per period count (shown = stored / 65536) | Medium, carried from the P30 type |
+| `0x6993` | Idle Feedback Gains (Vehicle Moving or RPM High) | grid, 1 x 3 words | valve counts per period count (shown = stored / 65536) | Medium, carried from the P30 type |
+| `0x6999` | Idle Feedback Gains (Default) | grid, 1 x 3 words | valve counts per period count (shown = stored / 65536) | Medium, carried from the P30 type |
+| `0x699F` | Idle Feedback Gains (After Brake Release) | grid, 1 x 3 words | valve counts per period count (shown = stored / 65536) | Medium, carried from the P30 type |
 | `0x69A5` | Idle Valve Open-Loop Air Addition vs Intake Air Temp | curve, 6 points of breakpoint byte + word (breakpoints: temperature byte, °C) | % (shown = stored / 163.83) | Medium |
 | `0x69B7` | Idle Valve Open-Loop Air Addition vs Intake Temp (A/C On) | curve, 6 points of breakpoint byte + word (breakpoints: temperature byte, °C) | % (shown = stored / 163.83) | Medium |
-| `0x69C9` | Idle Learning Vacuum Threshold Offset vs Barometer | curve, 2 points of breakpoint byte + byte (breakpoints: barometric pressure (MAP code scale), kPa) | as stored | Medium, carried from the P30 type |
+| `0x69C9` | Idle Learning Vacuum Threshold Offset vs Barometer | curve, 2 points of breakpoint byte + byte (breakpoints: barometric pressure (MAP code scale), kPa) | kPa (shown = stored x 0.36105) | Medium, carried from the P30 type |
 | `0x69CD` | Idle Speed Drop Catch Speed vs Coolant Temperature | curve, 7 points of breakpoint byte + byte (breakpoints: temperature byte, °C) | RPM (low-cam rpm code) | High, carried from the P30 type |
-| `0x69DB` | Idle Speed Drop Catch Minimum Drop Rate vs Coolant Temp | curve, 7 points of breakpoint byte + word (breakpoints: temperature byte, °C) | as stored | High, carried from the P30 type |
-| `0x69F0` | Idle Speed Drop Catch Window vs Coolant Temperature | curve, 7 points of breakpoint byte + byte (breakpoints: temperature byte, °C) | as stored | Medium |
-| `0x69FE` | Idle Speed Drop Catch Gain vs Coolant Temperature | curve, 7 points of breakpoint byte + byte (breakpoints: temperature byte, °C) | as stored | High |
+| `0x69DB` | Idle Speed Drop Catch Minimum Drop Rate vs Coolant Temp | curve, 7 points of breakpoint byte + word (breakpoints: temperature byte, °C) | as stored (period counts over 3 samples) | High, carried from the P30 type |
+| `0x69F0` | Idle Speed Drop Catch Window vs Coolant Temperature | curve, 7 points of breakpoint byte + byte (breakpoints: temperature byte, °C) | ms (shown = stored x 10.24) | Medium |
+| `0x69FE` | Idle Speed Drop Catch Gain vs Coolant Temperature | curve, 7 points of breakpoint byte + byte (breakpoints: temperature byte, °C) | as stored (valve counts per period count) | High |
 | `0x6A0C` | Idle Speed Drop Catch Gain vs Coolant Temp (A/C On) | curve, 7 points of breakpoint byte + byte (breakpoints: temperature byte, °C) | as stored | High |
 | `0x6A1A` | Alternator Load Speed Factor (ELD, Idle Target Low) | curve, 6 points of breakpoint byte + byte (breakpoints: low-cam rpm code, RPM) | (shown = stored / 128) | High, carried from the P30 type |
 | `0x6A26` | Alternator Load Speed Factor (ELD, Idle Target Mid) | curve, 6 points of breakpoint byte + byte (breakpoints: low-cam rpm code, RPM) | (shown = stored / 128) | High, carried from the P30 type |
@@ -988,16 +988,16 @@ Ignition advance by throttle position added to the ignition sum (0x7C83 to 0x7C8
 | `0x6B4A` | Idle Valve Opening on Deceleration vs Speed (High Cam) | curve, 8 points of breakpoint byte + word (breakpoints: linear rpm code, RPM) | % (shown = stored / 163.83) | Medium |
 | `0x6B62` | Idle Valve Opening on Deceleration vs Speed (Low Cam) | curve, 8 points of breakpoint byte + word (breakpoints: low-cam rpm code, RPM) | % (shown = stored / 163.83) | Medium, carried from the P30 type |
 | `0x6B7A` | Idle Valve After-Start Air vs Coolant Temperature | curve, 6 points of breakpoint byte + word (breakpoints: temperature byte, °C) | % (shown = stored / 163.83) | High, carried from the P30 type |
-| `0x6B8C` | Idle Valve After-Start Air Decay Step (Fast) | curve, 6 points of breakpoint byte + word (breakpoints: temperature byte, °C) | as stored | High, carried from the P30 type |
-| `0x6B9E` | Idle Valve After-Start Air Decay Step (Slow) | curve, 6 points of breakpoint byte + word (breakpoints: temperature byte, °C) | as stored | High, carried from the P30 type |
+| `0x6B8C` | Idle Valve After-Start Air Decay Step (Fast) | curve, 6 points of breakpoint byte + word (breakpoints: temperature byte, °C) | % per firing (shown = stored / 163.83) | High, carried from the P30 type |
+| `0x6B9E` | Idle Valve After-Start Air Decay Step (Slow) | curve, 6 points of breakpoint byte + word (breakpoints: temperature byte, °C) | % per firing (shown = stored / 163.83) | High, carried from the P30 type |
 | `0x6BB0` | Idle Valve Air Addition vs Intake Air Temperature | curve, 6 points of breakpoint byte + word (breakpoints: temperature byte, °C) | % (shown = stored / 163.83) | Medium |
 | `0x6BC2` | Idle Valve Barometric Correction Factor | curve, 2 points of breakpoint byte + byte (breakpoints: barometric pressure (MAP code scale), kPa) | (shown = stored / 128) | High, carried from the P30 type |
 | `0x6BC6` | Idle Valve Altitude Air Reference vs Coolant (Manual) | curve, 9 points of breakpoint byte + word (breakpoints: temperature byte, °C) | % (shown = stored / 163.83) | Medium, carried from the P30 type |
 | `0x6BE1` | Idle Valve Altitude Air Reference vs Coolant (Automatic) | curve, 9 points of breakpoint byte + word (breakpoints: temperature byte, °C) | % (shown = stored / 163.83) | Medium, carried from the P30 type |
-| `0x6BFC` | Idle Valve Target Current vs Valve Command | grid, 8 x 2 words | as stored | High, carried from the P30 type |
-| `0x6C1C` | Idle Valve Current Sense Scale vs PWM On-Time | grid, 8 x 2 words | as stored | High, carried from the P30 type |
-| `0x6CFC` | Idle Ignition Correction vs Speed Error (Below Target) | grid, 4 x 2 words | as stored | High, carried from the P30 type |
-| `0x6D0C` | Idle Ignition Correction vs Speed Error (Above Target) | grid, 4 x 2 words | as stored | High, carried from the P30 type |
+| `0x6BFC` | Idle Valve Target Current vs Valve Command | grid, 8 x 2 words | per column: Valve command (%): %; Target current (counts): as stored | High, carried from the P30 type |
+| `0x6C1C` | Idle Valve Current Sense Scale vs PWM On-Time | grid, 8 x 2 words | per column: On-time (counts): as stored; Factor: stored/32768 | High, carried from the P30 type |
+| `0x6CFC` | Idle Ignition Correction vs Speed Error (Below Target) | grid, 4 x 2 words | per column: Speed error (period counts): as stored; Correction (degrees): ° | High, carried from the P30 type |
+| `0x6D0C` | Idle Ignition Correction vs Speed Error (Above Target) | grid, 4 x 2 words | per column: Speed error (period counts): as stored; Correction (degrees): ° | High, carried from the P30 type |
 | `0x794D` | Dashpot Step Gear Factor (Manual) | grid, 1 x 6 bytes | (shown = stored / 128) | Hand-named, read from the code |
 | `0x7E11` | Idle Valve Base Opening Addition vs Coolant | curve, 9 points of breakpoint byte + word (breakpoints: temperature byte, °C) | % (shown = stored / 163.83) | Hand-named, read from the code |
 
@@ -1077,7 +1077,7 @@ Code: 34D4..34EB: MOV X1,#6965h ; L A,25Ch ; CAL 58D3 ; JBR 21Ah.4 ; CMP A,0CAh 
 
 **`0x6981` Idle Feedback Gains (Small RPM Error)**
 
-The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 3 words, low byte first: derivative gain (x crank-period change 0B0h), proportional gain (x crank-period error 0B2h), integral gain (x 0B2h, summed into 284h:288h); each word / 65536 valve-command counts per period count. Carried from the table at 0x6747 of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored.
+The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 3 words, low byte first: derivative gain (x crank-period change 0B0h), proportional gain (x crank-period error 0B2h), integral gain (x 0B2h, summed into 284h:288h); each word / 65536 valve-command counts per period count. Carried from the table at 0x6747 of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored. Shown as word / 65536: valve command counts per count of crank period error (or change, for the derivative).
 
 Code: Selected at 2F6E when period error 0B2h is within the 5D4C/5D68 threshold (5D41..2F6C), the steady idle case; consumed by 2FED..300D into integrator 284h and command 25Ch.
 
@@ -1125,7 +1125,7 @@ Code: 3569..356E: JBR 21Bh.0 ; LB A,#32h ; MOV X1,#69B7h: taken with timer value
 
 **`0x69C9` Idle Learning Vacuum Threshold Offset vs Barometer**
 
-The layout and the labels of the rows and columns are those found in the P30 type's code. Values: counts subtracted from the manifold-vacuum (0A6h) threshold A8h (automatic) or B8h (manual). Breakpoints: barometric sample 0A4h (2 points, clamped). Carried from the table at 0x676B of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored.
+The layout and the labels of the rows and columns are those found in the P30 type's code. Values: counts subtracted from the manifold-vacuum (0A6h) threshold A8h (automatic) or B8h (manual). Breakpoints: barometric sample 0A4h (2 points, clamped). Carried from the table at 0x676B of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored. Shown in kPa: the manifold vacuum 0A6h is a difference of two readings on the MAP code's scale.
 
 Code: 5A11 loads 0A4h, VCAL 2 at 308F leaves the result in r6, 3090..309F subtract it from A8h/B8h and compare with 0A6h to pick the step (40h or 10h) with which 4F51 at 30BC moves the learned idle valve position 30Ch; the purpose of the vacuum test is inferred.
 
@@ -1143,7 +1143,7 @@ Code: 2DF0/2DF5: VCAL 1 with 0C1h, compared with 0B0h at 2DF6 (only while speed 
 
 **`0x69F0` Idle Speed Drop Catch Window vs Coolant Temperature**
 
-Values: 7 pairs (temperature byte, timer byte): reload of countdown 2C2h, timer ticks; stock FFh throughout. Breakpoints: coolant temperature (0D9h). Values shown as stored.
+Values: 7 pairs (temperature byte, timer byte): reload of countdown 2C2h, timer ticks; stock FFh throughout. Breakpoints: coolant temperature (0D9h). Values shown as stored. Shown in milliseconds: the value reloads countdown 2C2h, which the 10.24 ms timer task counts down.
 
 Code: Same table as the P30 type's 6792h, which the hint gave to 69FEh. 4584..458C: MOV X1,#69F0h ; LB A,0D9h ; CAL 5839 ; STB A,298h, next to the catch speed 69CDh (458E); 333F copies 298h to 2C2h whenever the catch is not active. Tick length not traced. Placeholder shape is wrong: it is a curve.
 
@@ -1293,7 +1293,7 @@ Code: 30C2..30CA: while cranking/stalled (217h.5) VCAL 1 with 0C1h loads the wor
 
 **`0x6B8C` Idle Valve After-Start Air Decay Step (Fast)**
 
-Values: word subtracted from the after-start air 27Ch per pass. Breakpoints: coolant temperature. Carried from the table at 0x68F8 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored.
+Values: word subtracted from the after-start air 27Ch per pass. Breakpoints: coolant temperature. Carried from the table at 0x68F8 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored. Shown on the idle valve opening's scale, taken off the after-start air on each pass of the engine calculation (0x3688).
 
 Code: 30D3..30E8: with run timer 0E8h &lt; 0Ch, VCAL 1 with 0C1h gives the step subtracted from 27Ch; this table is used when feedback is active (228h.5) and rpm code 236h &gt;= 292h. The placeholder input is wrong: 236h only selects the table, the breakpoints are coolant temperature (30E2).
 
@@ -1365,7 +1365,7 @@ Idle valve opening added to both base openings (264h and 266h) by coolant temper
 | Address | Item | Shape | Units | Confidence |
 |---|---|---|---|---|
 | `0x60EB` | Oxygen Sensor Enabled | switch (00 off, FF on) | on / off | Medium |
-| `0x61B7` | Long Term Fuel Trim Learning Rates | grid, 3 x 2 words | as stored | Medium, carried from the P30 type |
+| `0x61B7` | Long Term Fuel Trim Learning Rates | grid, 3 x 2 words | as stored (gain (word)) | Medium, carried from the P30 type |
 | `0x61C3` | Closed Loop Min Coolant Temp vs Intake Temp (Stopped) | curve, 2 points of breakpoint byte + byte (breakpoints: temperature byte, °C) | °C (temperature byte) | Medium |
 | `0x61C7` | Closed Loop Min Coolant Temp vs Intake Temp (Moving) | curve, 2 points of breakpoint byte + byte (breakpoints: temperature byte, °C) | °C (temperature byte) | Medium |
 | `0x61CB` | Closed Loop Min Coolant Temp vs Intake Temp (Above 56 km/h) | curve, 2 points of breakpoint byte + byte (breakpoints: temperature byte, °C) | °C (temperature byte) | Medium |
@@ -1449,8 +1449,8 @@ Code: 4122 selects it instead of 63A3 when the automatic flag 216h.3 is set; sam
 |---|---|---|---|---|
 | `0x60F9` | Fan Output Coolant Temperature Control Disable | switch (00 off, FF on) | on / off | Low |
 | `0x6535` | EGR Command Scaling by Analog Input | grid, 1 x 5 bytes | (shown = stored / 128) | Low, carried from the P30 type |
-| `0x653A` | EGR Map Switch-On Delay vs MAP | curve, 2 points of breakpoint byte + byte (breakpoints: MAP code, kPa) | as stored | Medium, carried from the P30 type |
-| `0x653E` | EGR Map Switch-Off Delay vs MAP | curve, 2 points of breakpoint byte + byte (breakpoints: MAP code, kPa) | as stored | Medium, carried from the P30 type |
+| `0x653A` | EGR Map Switch-On Delay vs MAP | curve, 2 points of breakpoint byte + byte (breakpoints: MAP code, kPa) | as stored (firings) | Medium, carried from the P30 type |
+| `0x653E` | EGR Map Switch-Off Delay vs MAP | curve, 2 points of breakpoint byte + byte (breakpoints: MAP code, kPa) | as stored (firings) | Medium, carried from the P30 type |
 | `0x76E0` | EGR Valve Lift Target Map | map, 20 rows x 10 columns (rows: RPM at 0x703C; columns: MAP kPa at 0x700A) | (shown = cell x 1) | Hand-named, read from the code |
 
 **`0x60F9` Fan Output Coolant Temperature Control Disable**
@@ -1467,7 +1467,7 @@ Code: 2190-21A3 build the index from the multiplexed analog sample 3C4h and read
 
 **`0x653A` EGR Map Switch-On Delay vs MAP**
 
-Values: delay in passes of the engine calculation (counted down once per pass at 0A8A), loaded into 386h; stock FFh at both points (VCAL 2 layout: x high, y, x low, y). Breakpoints: MAP code 235h, two points (FFh and 00h). Carried from the table at 0x641C of the P30 type, whose code this was read from (the tables were paired by code 12, order); the RAM addresses named are that ROM's. Values shown as stored.
+Values: delay in passes of the engine calculation (counted down once per pass at 0A8A), loaded into 386h; stock FFh at both points (VCAL 2 layout: x high, y, x low, y). Breakpoints: MAP code 235h, two points (FFh and 00h). Carried from the table at 0x641C of the P30 type, whose code this was read from (the tables were paired by code 12, order); the RAM addresses named are that ROM's. Values shown as stored. Counted down at 0x0AB8, in the engine calculation (0x0A9A ran twice per revolution in the emulator).
 
 Code: 0A72..0A83: on a change of 226h.5 (EGR lift 2F2h above the inline threshold at 0A48, FFh in this calibration) with 226h.5 now set, LB A,235h ; VCAL 2 loads timer 386h; while it runs 219h.6 keeps its old state (0A84..0A8F). 219h.6 selects the 11-row alternative fuel and ignition maps 71D6h/73DEh (1259, 0B61). Only runs with 216h.7 (option 6009h, 00 here) and 216h.3 set. EGR is inferred from ADCR3H -&gt; 2F5h/2F2h (29A1..29E6), code 12 and the wiki's name for 6009h. Placeholder input is right.
 
@@ -1487,8 +1487,8 @@ How far the EGR valve is asked to open at each engine speed and load, with axes 
 | Address | Item | Shape | Units | Confidence |
 |---|---|---|---|---|
 | `0x60FC` | Automatic Gearbox | switch (00 off, FF on) | on / off | High |
-| `0x6197` | After-Start Enrichment Decay Rates (Auto, In Gear) | grid, 1 x 4 words | as stored | Medium, carried from the P30 type |
-| `0x652D` | Gear Detection Thresholds | grid, 1 x 4 words | as stored | High, carried from the P30 type |
+| `0x6197` | After-Start Enrichment Decay Rates (Auto, In Gear) | grid, 1 x 4 words | per firing (shown = stored / 2097152) | Medium, carried from the P30 type |
+| `0x652D` | Gear Detection Thresholds | grid, 1 x 4 words | km/h per 1000 rpm (shown = stored x 256000 / 1875000) | High, carried from the P30 type |
 | `0x656A` | Lock-Up Throttle Line Margin vs Road Speed | curve, 7 points of breakpoint byte + byte (breakpoints: road speed, km/h) | V (shown = stored x 5 / 256) | Medium, carried from the P30 type |
 | `0x6578` | A/T Gear Estimate 4-3 Downshift Speed vs Throttle | curve, 9 points of breakpoint byte + byte (breakpoints: throttle position, V) | km/h (shown = stored) | High |
 | `0x658A` | A/T Gear Estimate 3-4 Upshift Speed vs Throttle | curve, 9 points of breakpoint byte + byte (breakpoints: throttle position, V) | km/h (shown = stored) | High |
@@ -1501,8 +1501,8 @@ How far the EGR valve is asked to open at each engine speed and load, with axes 
 | `0x660C` | Lock-Up Re-Engage Throttle vs Road Speed (D3) | curve, 12 points of breakpoint byte + byte (breakpoints: road speed, km/h) | V (shown = stored x 5 / 256) | High, carried from the P30 type |
 | `0x6624` | Lock-Up Release Throttle vs Road Speed (D4) | curve, 12 points of breakpoint byte + byte (breakpoints: road speed, km/h) | V (shown = stored x 5 / 256) | High |
 | `0x663C` | Lock-Up Re-Engage Throttle vs Road Speed (D4) | curve, 12 points of breakpoint byte + byte (breakpoints: road speed, km/h) | V (shown = stored x 5 / 256) | High |
-| `0x6654` | Lock-Up Throttle Open Threshold vs Road Speed (Clear) | curve, 5 points of breakpoint byte + byte (breakpoints: road speed, km/h) | as stored | High, carried from the P30 type |
-| `0x665E` | Lock-Up Throttle Open Threshold vs Road Speed (Set) | curve, 5 points of breakpoint byte + byte (breakpoints: road speed, km/h) | as stored | High, carried from the P30 type |
+| `0x6654` | Lock-Up Throttle Open Threshold vs Road Speed (Clear) | curve, 5 points of breakpoint byte + byte (breakpoints: road speed, km/h) | as stored (throttle counts above closed) | High, carried from the P30 type |
+| `0x665E` | Lock-Up Throttle Open Threshold vs Road Speed (Set) | curve, 5 points of breakpoint byte + byte (breakpoints: road speed, km/h) | as stored (throttle counts above closed) | High, carried from the P30 type |
 | `0x6668` | Lock-Up Slip Duty Addition vs Throttle (3rd Gear) | curve, 5 points of breakpoint byte + word (breakpoints: as stored) | as stored | Medium |
 | `0x6677` | Lock-Up Slip Duty Addition vs Throttle (4th Gear) | curve, 5 points of breakpoint byte + word (breakpoints: as stored) | as stored | Medium |
 | `0x6686` | Lock-Up Slip Control Throttle Low Limit (3rd Gear) | curve, 7 points of breakpoint byte + byte (breakpoints: road speed, km/h) | V (shown = stored x 5 / 256) | Medium, carried from the P30 type |
@@ -1512,7 +1512,7 @@ How far the EGR valve is asked to open at each engine speed and load, with axes 
 | `0x66BE` | A/T Torque Reduction Ignition Factor vs Road Speed | curve, 4 points of breakpoint byte + byte (breakpoints: road speed, km/h) | (shown = stored / 256) | Medium |
 | `0x66C6` | A/T Torque Reduction Ignition Recovery Step vs Speed | curve, 4 points of breakpoint byte + byte (breakpoints: road speed, km/h) | as stored | Medium |
 | `0x6AE2` | Idle Valve In-Gear Addition vs Coolant Temp (Automatic) | curve, 9 points of breakpoint byte + word (breakpoints: temperature byte, °C) | % (shown = stored / 163.83) | High, carried from the P30 type |
-| `0x6AFD` | Idle Valve In-Gear Addition vs Idle Target (Automatic) | grid, 5 x 2 words | as stored | High, carried from the P30 type |
+| `0x6AFD` | Idle Valve In-Gear Addition vs Idle Target (Automatic) | grid, 5 x 2 words | per column: Idle target (RPM): RPM; Opening (%): % | High, carried from the P30 type |
 | `0x6C3C` | Shift-Up Indicator Condition Thresholds | grid, 11 x 2 bytes | as stored | Medium, carried from the P30 type |
 | `0x6C52` | Shift-Up Indicator Road Speed by Gear and Condition | grid, 10 x 4 bytes | km/h (shown = stored) | Medium, carried from the P30 type |
 | `0x6DA0` | Tip-In Ignition Retard Hold Count by Gear (Gear Index 1 to 5) | grid, 1 x 5 bytes | as stored | High |
@@ -1533,7 +1533,7 @@ Code: 151F selects it when 116h.3 (automatic) is set and input flag 111h.5 is cl
 
 **`0x652D` Gear Detection Thresholds**
 
-The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 4 words, ascending: road speed km/h x crank period / 256 (about 7324 x km/h per rpm); upper limits of gears 1 to 4, above the last = gear 5. Carried from the table at 0x6403 of the P30 type, whose code this was read from (the tables were paired by code 12, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored.
+The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 4 words, ascending: road speed km/h x crank period / 256 (about 7324 x km/h per rpm); upper limits of gears 1 to 4, above the last = gear 5. Carried from the table at 0x6403 of the P30 type, whose code this was read from (the tables were paired by code 12, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored. Shown as road speed per 1000 rpm: the stored word is km/h x crank period / 256, and rpm = 1875000 / period.
 
 Code: 3EB6..3ECB multiplies 0B4h by crank period 0ACh and counts the words it exceeds; 3ED4 stores gear number 1..5 in 24Fh (wiki 'Current gear'). eCtune GearRatioTable (4 words) agrees. Skipped (gear 1) on speed-sensor fault flags 217h.5/214h.0; automatic (216h.3) forces 5.
 
@@ -1771,8 +1771,8 @@ Ticked: the engine computer runs exhaust gas recirculation (wiki, for the P30 ty
 | `0x6103` | Debug Mode: No A/T Lock-Up Control | switch (00 off, FF on) | on / off | Medium, carried from the P30 type |
 | `0x6104` | O2 Feedback Inhibit (Debug Mode) or Strap Enable | switch (00 off, FF on) | on / off | Medium |
 | `0x6105` | Debug Mode: Serial Data Link Enable | switch (00 off, FF on) | on / off | Medium, carried from the P30 type |
-| `0x6DE0` | Idle Valve Fault Check Upper Current vs Battery | curve, 2 points of breakpoint byte + word (breakpoints: battery voltage, V) | as stored | High, carried from the P30 type |
-| `0x6DE6` | Idle Valve Fault Check Lower Current vs Battery | curve, 2 points of breakpoint byte + word (breakpoints: battery voltage, V) | as stored | High, carried from the P30 type |
+| `0x6DE0` | Idle Valve Fault Check Upper Current vs Battery | curve, 2 points of breakpoint byte + word (breakpoints: battery voltage, V) | as stored (current counts) | High, carried from the P30 type |
+| `0x6DE6` | Idle Valve Fault Check Lower Current vs Battery | curve, 2 points of breakpoint byte + word (breakpoints: battery voltage, V) | as stored (current counts) | High, carried from the P30 type |
 | `0x6DEC` | Idle Valve Fault Fuel Cut RPM vs Throttle | curve, 2 points of breakpoint byte + byte (breakpoints: throttle position, V) | RPM (low-cam rpm code) | Medium, carried from the P30 type |
 | `0x6E18` | Serial Link RAM Address List | grid, 16 x 8 words | as stored | High, carried from the P30 type |
 | `0x6F18` | RAM Start-Up Values (1ADh to 1B8h) | grid, 1 x 12 bytes | as stored | High, carried from the P30 type |

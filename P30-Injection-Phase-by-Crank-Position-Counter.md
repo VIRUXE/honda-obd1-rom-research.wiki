@@ -6,7 +6,7 @@
 | Units | ° crank (shown = stored x 30) |
 | How sure | High |
 
-Indexed by the crank position count (0 to 23), plus 6 when the cylinder index is odd, so 30 entries. Shown in crank degrees: the stored phase 0 to 11 is a twelfth of a revolution, 30 degrees, each. Values: 30 bytes: phase 0..11 within one crank revolution for crank position count 0..23 (index = 12Ah, plus 6 when cylinder index 134h is odd); value = (index + 7) mod 12.
+Indexed by the crank position count (0 to 23), plus 6 when the cylinder index is odd, so 30 entries: the row gives the first index, the column what to add. Shown in crank degrees: the stored phase 0 to 11 is a twelfth of a revolution, 30 degrees, each. Values: 30 bytes: phase 0..11 within one crank revolution for crank position count 0..23 (index = 12Ah, plus 6 when cylinder index 134h is odd); value = (index + 7) mod 12.
 
 ## In the code
 

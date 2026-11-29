@@ -12,4 +12,8 @@
 
 int\_serial\_rx 0211..0225: index = tx byte counter r5 (37Dh, 3 for the first data byte, 266E..2673) + request offset r3 (37Bh), doubled and added to 6B56, LC A,[DP] gives the address and LB A,[DP] the byte sent to STBUF (0228). First real entry is therefore 6B5C. Entries 20h.. are 320h..34Fh, the stored faults and freeze frame.
 
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 4 configurations tried.
+
 The same table in the other firmware type: [[P30 Serial Link RAM Address List|P30-Serial-Link-RAM-Address-List]].

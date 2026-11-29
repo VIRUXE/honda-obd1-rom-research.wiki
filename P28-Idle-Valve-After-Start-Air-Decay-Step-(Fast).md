@@ -12,4 +12,8 @@ Values: word subtracted from the after-start air 27Ch per pass. Breakpoints: coo
 
 30D3..30E8: with run timer 0E8h &lt; 0Ch, VCAL 1 with 0C1h gives the step subtracted from 27Ch; this table is used when feedback is active (228h.5) and rpm code 236h &gt;= 292h. The placeholder input is wrong: 236h only selects the table, the breakpoints are coolant temperature (30E2).
 
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives.
+
 The same table in the other firmware type: [[P30 Idle Valve After-Start Air Decay Step (Fast)|P30-Idle-Valve-After-Start-Air-Decay-Step-(Fast)]].

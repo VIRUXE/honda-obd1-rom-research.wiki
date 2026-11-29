@@ -12,4 +12,8 @@ Values: gain byte multiplying the MAP change 0A9h. Breakpoints: coolant temperat
 
 4028..4032 VCAL 0 (input is r2 = 0C1h, which the placeholder lacked), stored in 174h; 1DAF loads it when MAP is falling (11Bh.5 clear), x min(0A9h, 10h), then VCAL 7 at 1DC2 (taken to be a negation), stored in 13Eh. Kept when 216h.3 is set (402B).
 
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives.
+
 The same table in the other firmware type: [[P30 MAP Fall Fuel Gain vs Coolant Temp (Automatic)|P30-MAP-Fall-Fuel-Gain-vs-Coolant-Temp-(Automatic)]].

@@ -12,4 +12,8 @@ Values: triplets (temperature byte, little-endian word): idle valve opening word
 
 2B30 selects it when 216h.3 is clear (manual); same use as 665Eh: VCAL 1 with 0C1h at 2B38 stores 276h.
 
+## In the emulator
+
+With its values raised by a quarter: idle valve duty +1.0 points at tepid idle (cold drive) and +1.0 points at cold tip in (cold drive) (and in 4 more legs).
+
 The same table in the other firmware type: [[P30 Idle Valve Base Opening vs Coolant Temp (Manual)|P30-Idle-Valve-Base-Opening-vs-Coolant-Temp-(Manual)]].

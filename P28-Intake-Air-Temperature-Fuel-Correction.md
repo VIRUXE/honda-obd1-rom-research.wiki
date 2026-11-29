@@ -8,4 +8,8 @@
 
 Fuel multiplier by intake air temperature. 1.00 changes nothing; more is richer.
 
+## In the emulator
+
+With its values raised by a quarter: injector time +26 % at cold tip in (cold drive) and +25 % at cold pull (cold drive) (and in 39 more legs).
+
 The same table in the other firmware type: [[P30 Intake Air Temperature Fuel Correction|P30-Intake-Air-Temperature-Fuel-Correction]].

@@ -11,3 +11,7 @@ Values: 4 pairs (speed, step byte): amount added to the ignition factor 247h on 
 ## In the code
 
 2C60..2C65: LB A,0CCh ; MOV X1,#66C6h ; CAL 5839 ; STB A,2ACh (2C79). 2C3F..2C46: LB A,2ACh ; ADDB A,247h, on carry 22Ch.4 is cleared (2C4C), else the sum is the new 247h. Same gating as 66BEh (227h.0). In the listing 2ACh is also written by the lock-up code at 37F1.
+
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 4 configurations tried.

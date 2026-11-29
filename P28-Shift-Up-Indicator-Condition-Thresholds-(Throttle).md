@@ -12,4 +12,8 @@ Values: 11 hysteresis pairs (release byte, set byte): 4 x manifold vacuum 0A6h (
 
 45EC: X1 = table, DP = 22Dh, CAL 5277 with r2 = 0A6h (inverted) x4, 574F r2 = 235h, 5755 r2 = 0B9h, 4608 r2 = 236h x2, 4610 DP = 22Eh r2 = 0B4h x3. Reached only when 227h.3 is set and 216h.3 (automatic) is clear; the flags feed the gear/speed logic 4649-47E8 that ends in MB P0.5,C. 'Shift-up indicator' is inferred from that logic (gear, speed per gear, neutral and brake switches).
 
+## In the emulator
+
+Changing it changed no output in the second warm drive. The code never read this table in any of the 4 configurations tried.
+
 The same table in the other firmware type: [[P30 Shift-Up Indicator Condition Thresholds (Throttle)|P30-Shift-Up-Indicator-Condition-Thresholds-(Throttle)]].

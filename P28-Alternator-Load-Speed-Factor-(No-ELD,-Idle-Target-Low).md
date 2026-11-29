@@ -12,4 +12,8 @@ Values: pairs (rpm code, factor byte); factor / 128 multiplies the alternator FR
 
 2C1D: used when 217h.6 is clear and 258h is 964h or more (target 780 rpm or less); same use as 67C6h. Stock bytes equal 67BAh.
 
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 4 configurations tried.
+
 The same table in the other firmware type: [[P30 Alternator Load Speed Factor (No ELD, Idle Target Low)|P30-Alternator-Load-Speed-Factor-(No-ELD,-Idle-Target-Low)]].

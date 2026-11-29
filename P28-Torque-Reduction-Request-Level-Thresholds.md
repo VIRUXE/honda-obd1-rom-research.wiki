@@ -12,4 +12,8 @@ Values: 7 rows of 4 bytes: thresholds for the analog request 0D7h (ADCR5H); the 
 
 1152..11A2: r0 = column, ADD A,#66EAh ; MOV DP,A ; LB A,0D7h ; CMPCB A,[DP] ; ADD DP,#4 repeated up to 7 rows with r1 counting; above row 0 sets 0B8h.6 (1175), rows 2 on need 11Ah.3 and 11Ah.7 clear, row 4 is skipped by the coolant test at 1199. The level goes to 19Ch (11F9) and selects the cylinder pattern 67B6h (1211) and the retard curves 6706h/675Eh. The P30 type keeps these thresholds in its code area (584Dh). The inline CMPB 0D7h,#FFh at 115F makes the table unreachable in stock.
 
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 4 configurations tried.
+
 The same table in the other firmware type: [[P30 Torque Reduction Request Level Thresholds|P30-Torque-Reduction-Request-Level-Thresholds]].

@@ -7,3 +7,7 @@
 | How sure | Hand-named, read from the code |
 
 Eleven rows the ROM uses in place of the first rows of the high-cam ignition map while exhaust gas recirculation is flowing. In the factory ROM EGR is switched off.
+
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives.

@@ -8,4 +8,8 @@
 
 The Part Load Ignition Retard is whole at the lower manifold pressure and below, and gone at the upper one and above (0x0C5C, blend at 0x5821). Unlike the P30 type, the two bytes are next to each other.
 
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives.
+
 The same table in the other firmware type: [[P30 Part Load Ignition Retard MAP Fade Points|P30-Part-Load-Ignition-Retard-MAP-Fade-Points]].

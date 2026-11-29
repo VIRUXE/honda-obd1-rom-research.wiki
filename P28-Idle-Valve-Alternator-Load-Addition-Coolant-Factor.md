@@ -12,4 +12,8 @@ Values: 5 pairs (temperature byte, factor byte): factor / 128 multiplies the alt
 
 459D..45A5: MOV X1,#6AB0h ; LB A,0D9h ; CAL 5839 ; STB A,[37Ah]. 3109..3117: after the triplet lookup of the alternator load addition (6A56h..6A9Eh via X2, VCAL 0), MOVB r1,[37Ah] ; MUL ; doubled high word = addition x factor / 128, which goes on to 268h. Placeholder input is right. No such table in the P30 type's data area.
 
+## In the emulator
+
+With its values raised by a quarter: spark +0.6° at stall test (automatic drive); idle valve duty +0.5 points at idle brake (second warm drive) and +0.5 points at idle (and in 4 more legs).
+
 The same table in the other firmware type: [[P30 Idle Valve Alternator Load Addition Coolant Factor|P30-Idle-Valve-Alternator-Load-Addition-Coolant-Factor]].

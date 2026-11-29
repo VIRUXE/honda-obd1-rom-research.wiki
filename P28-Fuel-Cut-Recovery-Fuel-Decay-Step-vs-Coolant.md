@@ -12,4 +12,8 @@ Values: word, amount subtracted per step from the added fuel 1DEh (4Bh cold, 7Dh
 
 3FB9..3FBF VCAL 1 (word result, stored at 1E0h); 1E6F..1E77 subtracts 1E0h from 1DEh every fourth pass (counter 17Eh); 1DEh is loaded at 1E8D..1EAD after a fuel cut (counter 17Dh, set from 11Ch.2) and copied to 142h. 3-byte entries: breakpoint, word.
 
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives.
+
 The same table in the other firmware type: [[P30 Fuel Cut Recovery Fuel Decay Step vs Coolant|P30-Fuel-Cut-Recovery-Fuel-Decay-Step-vs-Coolant]].

@@ -12,4 +12,8 @@ Values: MAP code threshold (kPa = code x 0.36105 + 11.43), lowered by the barome
 
 15F6 uses it instead of the main threshold only when option flag 116h.1 is set, rpm is above about 3900 (127h.0), coolant is not hot (127h.2) and 118h.6 is clear; 1600-1616 compare it with MAP 12Ch into 128h.4/128h.5, which run the delay counters 185h-187h at 162D-1670 and gate enrichment at 16BE. Identical to the main table in stock; what 118h.6 stands for was not traced.
 
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives.
+
 The same table in the other firmware type: [[P30 Open Loop MAP Threshold vs RPM (High RPM, Delayed)|P30-Open-Loop-MAP-Threshold-vs-RPM-(High-RPM,-Delayed)]].

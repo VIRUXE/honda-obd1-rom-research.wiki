@@ -12,4 +12,8 @@ The layout and the labels of the rows and columns are those found in the P30 typ
 
 Selected at 2F83 when 21Ah.3 is set (road speed above 5 km/h, 2AAB/5E0E), when the throttle is open with rpm above target (2F3B), or when rpm is above target by more than curve 5D8F with countdown 296h running (2F74..2F82); consumed by 2FED..300D.
 
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives.
+
 The same table in the other firmware type: [[P30 Idle Feedback Gains (Vehicle Moving or RPM High)|P30-Idle-Feedback-Gains-(Vehicle-Moving-or-RPM-High)]].

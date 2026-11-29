@@ -12,4 +12,8 @@ Values: 49 bytes, one per fault index (index 0 unused); countdown ticks a fault 
 
 49D3: LCB A,tbl\_6c68[ACC] with ACC = fault index r7 (bit number in 98h..9Bh + 1, loop 49A5-49BF), stored to the debounce timer [DP] = 2C1h; when the timer runs out (49CA) the fault is taken at 4A39. Emulator notes (CPU\_CORE.md, CHECK.md) describe the same table.
 
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives.
+
 The same table in the other firmware type: [[P30 Fault Confirmation Delay per Fault Index|P30-Fault-Confirmation-Delay-per-Fault-Index]].

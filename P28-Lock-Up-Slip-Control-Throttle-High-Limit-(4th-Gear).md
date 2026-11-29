@@ -12,4 +12,8 @@ Values: throttle sensor byte 0B9h, upper edge of the slip-control window. Breakp
 
 3248..324D: input is road speed (r4 = 0B4h), stored in 2A2h; upper bound of 22Fh.4 at 324F and read at 3543 for the solenoid B duty when 22Fh.7 is clear.
 
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox.
+
 The same table in the other firmware type: [[P30 Lock-Up Slip Control Throttle High Limit (4th Gear)|P30-Lock-Up-Slip-Control-Throttle-High-Limit-(4th-Gear)]].

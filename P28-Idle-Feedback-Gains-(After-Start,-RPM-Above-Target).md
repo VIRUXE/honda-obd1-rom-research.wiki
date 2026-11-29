@@ -12,4 +12,8 @@ The layout and the labels of the rows and columns are those found in the P30 typ
 
 Selected at 2F4F when the car is stationary (21Ah.3 clear), 21Ah.0 clear, run timer 0E9h &lt; 14h and crank period below target 258h (21Ah.5); consumed by 2FED..300D like the other gain sets.
 
+## In the emulator
+
+With its values raised by a quarter: spark +0.5° at stall test (automatic drive).
+
 The same table in the other firmware type: [[P30 Idle Feedback Gains (After Start, RPM Above Target)|P30-Idle-Feedback-Gains-(After-Start,-RPM-Above-Target)]].

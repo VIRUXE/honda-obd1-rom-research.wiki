@@ -12,4 +12,8 @@ Values: gain byte (0 at F8h and above, 32h at 90h and below). Breakpoints: barom
 
 3FC2..3FC8 VCAL 0 on 0A4h, stored in 156h; 1C99..1CB6 multiplies it by the MAP curve tbl\_61ca and adds 200h to form the fuel multiplier word 14Eh used at 1D31. eCtune has a BaroFuelTable (stride 2). Placeholder input is right.
 
+## In the emulator
+
+With its values raised by a quarter: injector time +1 % at lift off (automatic drive); spark +0.6° at stall test (automatic drive).
+
 The same table in the other firmware type: [[P30 Barometric Fuel Correction Gain|P30-Barometric-Fuel-Correction-Gain]].

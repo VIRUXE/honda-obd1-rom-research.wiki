@@ -12,4 +12,8 @@ The layout and the labels of the rows and columns are those found in the P30 typ
 
 5A11 loads 0A4h, VCAL 2 at 308F leaves the result in r6, 3090..309F subtract it from A8h/B8h and compare with 0A6h to pick the step (40h or 10h) with which 4F51 at 30BC moves the learned idle valve position 30Ch; the purpose of the vacuum test is inferred.
 
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only in the cold drive.
+
 The same table in the other firmware type: [[P30 Idle Learning Vacuum Threshold Offset vs Barometer|P30-Idle-Learning-Vacuum-Threshold-Offset-vs-Barometer]].

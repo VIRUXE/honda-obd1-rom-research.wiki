@@ -12,4 +12,8 @@ Values: gain byte multiplying the MAP change 0A9h. Breakpoints: coolant temperat
 
 Same use as 62F1 (174h, 1DAF); 402E selects it when 216h.3 is clear. Input is coolant temperature (r2 = 0C1h).
 
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives.
+
 The same table in the other firmware type: [[P30 MAP Fall Fuel Gain vs Coolant Temp|P30-MAP-Fall-Fuel-Gain-vs-Coolant-Temp]].

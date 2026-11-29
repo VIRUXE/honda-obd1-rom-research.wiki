@@ -95,7 +95,7 @@ The same profiles measure how often each part of the code runs. Dividing an inst
 ## What was not run
 
 - 24 P30 tables were never read in the first ten set-ups. A second round of set-ups reached all but the serial link's list and one run of filler; [[Status and limits|Status-and-limits]] lists them and what they corrected.
-- The P28 type runs in the emulator too. Its surveys, with the same drives and car settings as the P30 type's, were started on 2026-11-29 and are not yet read. The P28-type definition has no emulator notes yet.
+- The P28 type was surveyed with the same four drives and profiled; see [[Status and limits|Status-and-limits]]. It has no coverage set-ups of its own yet.
 
 ## Where a table's value goes
 

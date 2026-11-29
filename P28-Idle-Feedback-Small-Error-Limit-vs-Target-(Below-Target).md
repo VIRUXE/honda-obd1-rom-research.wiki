@@ -12,4 +12,8 @@ Seven points of two words (read at 0x34C9 with the word-pair lookup at 0x58D3): 
 
 34BB..34D1: MOV DP,#6987h ; MOV X1,#692Dh (6949h when 21Ah.4 is set) ; L A,25Ch ; CAL 58D3 (word-pair lookup) ; CMP A,0CAh ; JLT ; MOV DP,#6981h. The P30 type does the same with a curve in its code area (5D4Ch). 21Ah.4 clear = engine speed below target (as for 6CFCh/6D0Ch at 0BE6). Placeholder shape is wrong: it is a curve.
 
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives.
+
 The same table in the other firmware type: [[P30 Idle Feedback Small Error Limit vs Target (Below Target)|P30-Idle-Feedback-Small-Error-Limit-vs-Target-(Below-Target)]].

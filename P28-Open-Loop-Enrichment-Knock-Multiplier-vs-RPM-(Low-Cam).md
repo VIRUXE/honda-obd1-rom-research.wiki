@@ -12,4 +12,8 @@ Read at 0x185A by low-cam rpm code 133h while flag 127h.1 is clear. Values: fuel
 
 Same table as the P30 type's 616A (hint confirmed). 1858-1872: LB A,133h ; MOV X1,#tbl\_6277 kept when the high-cam flag 127h.1 is clear ; CAL 5839 ; MOVB r0,r2 ; MULB ; SLLB ; ROLB multiplies the factor r2 (map value x coolant multiplier 17Fh, 1832-183F) by it / 128, clamped to FFh and limited to 56h at 1874. A 6-pair curve, not plain data.
 
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 4 configurations tried.
+
 The same table in the other firmware type: [[P30 Open Loop Enrichment Knock Multiplier vs RPM (Low Cam)|P30-Open-Loop-Enrichment-Knock-Multiplier-vs-RPM-(Low-Cam)]].

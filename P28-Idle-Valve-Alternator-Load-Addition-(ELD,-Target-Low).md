@@ -12,4 +12,8 @@ Values: triplets (load byte, little-endian word): idle valve opening word (same 
 
 2C0C/2C36: VCAL 1 on the product from 67AEh, then as 680Eh (5E23, 2C3A, 268h).
 
+## In the emulator
+
+With its values raised by a quarter: idle valve duty +0.5 points at idle brake (second warm drive) and +0.4 points at stop in gear (automatic drive) (and in 2 more legs).
+
 The same table in the other firmware type: [[P30 Idle Valve Alternator Load Addition (ELD, Target Low)|P30-Idle-Valve-Alternator-Load-Addition-(ELD,-Target-Low)]].

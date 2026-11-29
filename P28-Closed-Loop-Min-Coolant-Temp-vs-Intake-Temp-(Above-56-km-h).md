@@ -11,3 +11,7 @@ Values: coolant sensor byte the coolant must be below (57h at DDh, 94h at A9h). 
 ## In the code
 
 Third curve of the set, not in the P30 type (it has two): 492D-4933 select it when road speed 0CCh is 38h (56 km/h) or more; same use as 61C3h (VCAL 1 on 0D8h at 4938, CMPB 0D9h,A, 219h.1 at 493C).
+
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives.

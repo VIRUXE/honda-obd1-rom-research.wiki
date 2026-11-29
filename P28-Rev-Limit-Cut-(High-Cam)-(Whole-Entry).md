@@ -12,4 +12,8 @@ Values: 3 little-endian words as the low-cam entry: threshold on 0B6h, crank per
 
 3F42 selects it instead of 6379 when 21Fh.1 is set; result in 180h. Wiki: 6387 High Cam Rev Limit Set; README binds 6387 as the rev limiter period.
 
+## In the emulator
+
+With every byte raised by 2: idle valve duty -3.6 points at lift off and -1.9 points at coast 2 (second warm drive); number of injections 1537 to 1011 at full throttle (second warm drive) and 1504 to 1032 at full throttle.
+
 The same table in the other firmware type: [[P30 Rev Limit Cut (High Cam) (Whole Entry)|P30-Rev-Limit-Cut-(High-Cam)-(Whole-Entry)]].

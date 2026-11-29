@@ -12,4 +12,8 @@ Values: 6 triplets (coolant byte, word): decay step factor, 004Dh cold to 0100h 
 
 Same table as the P30 type's 6257 (same bytes; the hints 6050 and 653A are wrong). 46B5-46BA: LB A,r2 (0D9h) ; MOV X1,#tbl\_6364 ; VCAL 0 (the triplet lookup of this ROM) ; stored to 186h, which 1499 loads into er0 for the decay of the throttle-opening enrichment 142h (P30 1E6h at 13A4). Placeholder input is right.
 
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives.
+
 The same table in the other firmware type: [[P30 Tip-In Fuel Decay Rate vs Coolant Temperature (Middle Band)|P30-Tip-In-Fuel-Decay-Rate-vs-Coolant-Temperature-(Middle-Band)]].

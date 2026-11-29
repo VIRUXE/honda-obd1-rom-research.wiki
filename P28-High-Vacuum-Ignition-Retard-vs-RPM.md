@@ -12,4 +12,8 @@ Values: ignition retard, byte / 4 deg: 0 up to 2500 rpm, 0Dh at 2750..2906, 11h 
 
 0D7B..0D9A: when manifold vacuum 0A6h (barometric minus MAP) is at or above 49h/51h (222h.3), coolant 0C1h &lt; 2Eh and 21Dh.5 clear: LB A,236h ; MOV X1,#tbl\_6af5 ; VCAL 0 ; STB A,23Dh, a retard term summed at 0EE9. Why Honda retards in this band at light load is not shown. Placeholder input is right.
 
+## In the emulator
+
+With its values raised by a quarter: spark -0.9° at cruise 100 (automatic drive) and -0.6° at lift off (automatic drive) (and in 23 more legs).
+
 The same table in the other firmware type: [[P30 High Vacuum Ignition Retard vs RPM|P30-High-Vacuum-Ignition-Retard-vs-RPM]].

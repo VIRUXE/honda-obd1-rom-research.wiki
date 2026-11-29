@@ -11,3 +11,7 @@ Values: road speed km/h above which the estimate goes to 2nd gear (3Ah at full t
 ## In the code
 
 3934-394C: used when the estimated gear 2B1h is below 2 ; LB A,0D1h ; CAL 5839 ; CMPB A,0CCh ; JLT 3952 with r6 = 2. Hysteresis partner of 65C0h. Not in the P30 type.
+
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox.

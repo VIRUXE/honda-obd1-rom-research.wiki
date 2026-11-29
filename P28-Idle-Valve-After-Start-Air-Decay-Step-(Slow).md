@@ -12,4 +12,8 @@ Values: word subtracted from the after-start air 27Ch per pass. Breakpoints: coo
 
 30DF..30E8: same lookup as the fast table (0C1h, VCAL 1, subtracted from 27Ch), chosen when idle feedback is off (228h.5 clear) or rpm code 236h is below 292h.
 
+## In the emulator
+
+With its values raised by a quarter: idle valve duty -1.2 points at cold idle (cold drive) and -1.1 points at idle in gear (automatic drive) (and in 16 more legs).
+
 The same table in the other firmware type: [[P30 Idle Valve After-Start Air Decay Step (Slow)|P30-Idle-Valve-After-Start-Air-Decay-Step-(Slow)]].

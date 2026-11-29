@@ -12,4 +12,8 @@ Values: crank period error word (units of 0CAh): with the speed above target by 
 
 34D4..34EB: MOV X1,#6965h ; L A,25Ch ; CAL 58D3 ; JBR 21Ah.4 ; CMP A,0CAh ; JGE ; LB A,29Ah ; JEQ ; SUBB A,#1 ; MOV DP,#6993h with 29Ah counted down. P30 type: code-area curve 5D8Fh (2F74..2F82 there).
 
+## In the emulator
+
+With its values raised by a quarter: idle valve duty +1.0 points at idle neutral 2 (automatic drive).
+
 The same table in the other firmware type: [[P30 Idle Feedback High Speed Error Threshold vs Idle Target|P30-Idle-Feedback-High-Speed-Error-Threshold-vs-Idle-Target]].

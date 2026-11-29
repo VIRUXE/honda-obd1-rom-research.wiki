@@ -8,4 +8,8 @@
 
 Injector time while the starter turns the engine, by coolant temperature.
 
+## In the emulator
+
+With its values raised by a quarter: injector time +23 % at cranking (cold drive) and +22 % at cranking (automatic drive) (and in 6 more legs).
+
 The same table in the other firmware type: [[P30 Cranking Fuel vs Coolant Temperature|P30-Cranking-Fuel-vs-Coolant-Temperature]].

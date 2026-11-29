@@ -12,4 +12,8 @@ Values: triplets (rpm code, little-endian word): upper limit of the dashpot term
 
 2D81/2D86: VCAL 1 with 236h into DP; 2DA6/2DC9 and 5D29 clamp the dashpot term 262h to it. 262h is added to the valve command at 3049 when idle feedback is off (228h.5 clear).
 
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives.
+
 The same table in the other firmware type: [[P30 Dashpot Maximum Opening vs Engine Speed|P30-Dashpot-Maximum-Opening-vs-Engine-Speed]].

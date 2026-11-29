@@ -12,4 +12,8 @@ Values: MAP code threshold (kPa = code x 0.36105 + 11.43), lowered by the barome
 
 176D selects it while the decel fuel cut is active (11Ch.2 set); 8 counts higher than the entry table, so fuel resumes at a higher manifold pressure. Same compare at 1772-5984 into 126h.0. Also read at 1930 while the decel lean-out flag 123h.5 is set.
 
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives.
+
 The same table in the other firmware type: [[P30 Decel Fuel Cut MAP Threshold vs RPM (Cut Active)|P30-Decel-Fuel-Cut-MAP-Threshold-vs-RPM-(Cut-Active)]].

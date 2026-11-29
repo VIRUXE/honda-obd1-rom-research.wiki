@@ -11,3 +11,7 @@ Used in place of Closed Loop Integral Step while flag 216h.0 is clear (0x1D57 ad
 ## In the code
 
 1B89 selects it when the sensor state has just changed (125h.1 set, 1B86) and PSWL.5 is clear; same index, offset and read at 1B93-1BA2, added or subtracted at 1BF5/1BFF, result in 148h at 1C68.
+
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives.

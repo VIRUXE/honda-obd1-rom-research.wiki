@@ -12,4 +12,8 @@ Values: 5 triplets (temperature byte, little-endian word): idle valve opening wo
 
 Same table as the P30 type's 6853h (hint confirmed). 7D3C MOV X1,#6AC9h is kept when 216h.3 is clear (manual, 7DCC -&gt; 31DB) and, in this firmware, also for an automatic in park/neutral (211h.5 set, 31D5); same use as 6ABAh. Placeholder gives no input; it is intake air temperature.
 
+## In the emulator
+
+With its values raised by a quarter: idle valve duty +0.6 points at idle ac.
+
 The same table in the other firmware type: [[P30 Idle Valve A/C Addition vs Intake Air Temp (Manual)|P30-Idle-Valve-A-C-Addition-vs-Intake-Air-Temp-(Manual)]].

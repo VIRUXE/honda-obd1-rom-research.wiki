@@ -12,4 +12,8 @@ Values: 6 triplets (temperature byte, little-endian word): word added to the idl
 
 Same table as the P30 type's 691Ch. 46D9..46DE and 7E2C..7E2D: LB A,0D8h ; MOV X1,#6BB0h ; VCAL 0 ; stored in 27Eh, the term the P30 type adds to the valve command sum; every value is 0000h so the effect cannot be observed. Placeholder shape is wrong: it is a curve by intake air temperature.
 
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives.
+
 The same table in the other firmware type: [[P30 Idle Valve Air Addition vs Intake Air Temperature|P30-Idle-Valve-Air-Addition-vs-Intake-Air-Temperature]].

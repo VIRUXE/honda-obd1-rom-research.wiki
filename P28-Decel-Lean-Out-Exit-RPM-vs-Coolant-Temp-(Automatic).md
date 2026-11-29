@@ -12,4 +12,8 @@ Values: low-cam rpm code. Breakpoints: coolant temperature (0C1h). Carried from 
 
 Same use as 6190 (1EAh, 18F5); 3F14 selects it when 216h.3 is set.
 
+## In the emulator
+
+With its values raised by a quarter: injector time +1 % at stop in gear (automatic drive). The code read this table only with the automatic gearbox.
+
 The same table in the other firmware type: [[P30 Decel Lean-Out Exit RPM vs Coolant Temp (Automatic)|P30-Decel-Lean-Out-Exit-RPM-vs-Coolant-Temp-(Automatic)]].

@@ -12,4 +12,8 @@ Values: dwell angle factor, unknown units: 10h up to 387 rpm rising to B8h at 89
 
 0E87..0EB0: LB A,0AAh ; MOV X1,#tbl\_69e6 ; VCAL 0 ; STB A,24Ah ; MULB with 24Bh ; CAL 532d ; ST A,24Ch (and half of it to 24Dh), which CAL 4e2f at 0FB9/0FD9/0FF9 turns into the coil-on timer values next to the spark angle. eCtune names the same table DwellRpm2Table (6A56h, read at 0DC4 of base273) and the battery one DwellBatteryTable. Placeholder input is right.
 
+## In the emulator
+
+With its values raised by a quarter: spark +1.1° at stall test (automatic drive); dwell +27 % at idle in gear (automatic drive) and +27 % at stop in gear (automatic drive) (and in 39 more legs).
+
 The same table in the other firmware type: [[P30 Ignition Dwell vs RPM|P30-Ignition-Dwell-vs-RPM]].

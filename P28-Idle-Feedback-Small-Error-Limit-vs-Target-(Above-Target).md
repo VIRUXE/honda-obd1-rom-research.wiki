@@ -12,4 +12,8 @@ Values: crank period error word (units of 0CAh): limit between the small-error g
 
 34C1..34C4: JBR 21Ah.4 ; MOV X1,#6949h selects it when the engine speed is above target; same use as 692Dh (CAL 58D3 at 34C9, CMP A,0CAh at 34CC). P30 type: code-area curve 5D68h.
 
+## In the emulator
+
+With its values raised by a quarter: injector time +248 % at cold lift off (cold drive); fuel cut stop 3802 resume 2519 became stop 3893 resume 2519 rpm at cold lift off (cold drive).
+
 The same table in the other firmware type: [[P30 Idle Feedback Small Error Limit vs Target (Above Target)|P30-Idle-Feedback-Small-Error-Limit-vs-Target-(Above-Target)]].

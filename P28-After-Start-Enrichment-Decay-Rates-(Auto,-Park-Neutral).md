@@ -12,4 +12,8 @@ The layout and the labels of the rows and columns are those found in the P30 typ
 
 1519 selects it when 116h.3 (automatic) is set and input flag 111h.5 is set; used by 1522-1552 exactly as the manual table. That 111h.5 set means park/neutral comes from the pgmfi.org wiki (A/T gear position input), not from this code. Identical to the manual table in stock.
 
+## In the emulator
+
+With its values raised by a quarter: injector time -1 % at after start (automatic drive) and -1 % at idle neutral (automatic drive). The code read this table only with the automatic gearbox.
+
 The same table in the other firmware type: [[P30 After-Start Enrichment Decay Rates (Auto, Park/Neutral)|P30-After-Start-Enrichment-Decay-Rates-(Auto,-Park-Neutral)]].

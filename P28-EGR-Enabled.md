@@ -8,4 +8,8 @@
 
 Ticked: the engine computer runs exhaust gas recirculation (wiki, for the P30 type). Off in ROMs for engines without it.
 
+## In the emulator
+
+With the switch the other way: spark +0.6° at stall test (automatic drive).
+
 The same table in the other firmware type: [[P30 EGR Enabled|P30-EGR-Enabled]].

@@ -12,4 +12,8 @@ Values: 6 pairs (throttle byte, factor byte): factor / 128 scales the tip-in ret
 
 0F8A..0FA0: when 220h.1 is set (retard running, 0ED5), LB A,0D1h ; MOV X1,#6DA5h ; CAL 5839 ; MOVB r0,239h ; MULB ; SLL ; high byte into r6 (er3), the start of the retard sum that 0FA3..0FAF add to. The P30 type keeps this curve in its code area (5B34h). Placeholder gives no input; it is throttle position.
 
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives.
+
 The same table in the other firmware type: [[P30 Tip-In Ignition Retard Throttle Factor|P30-Tip-In-Ignition-Retard-Throttle-Factor]].

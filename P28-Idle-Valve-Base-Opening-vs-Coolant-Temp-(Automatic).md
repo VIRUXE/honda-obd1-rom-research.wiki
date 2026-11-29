@@ -12,4 +12,8 @@ Values: triplets (temperature byte, little-endian word): idle valve opening word
 
 2B27 keeps it when 216h.3 (automatic) is set; VCAL 1 with 0C1h at 2B38 stores 276h, the base term of the valve command once the after-start phase is over (21Ah.0 set: 2EE7, 2FC2, 2E8D).
 
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives.
+
 The same table in the other firmware type: [[P30 Idle Valve Base Opening vs Coolant Temp (Automatic)|P30-Idle-Valve-Base-Opening-vs-Coolant-Temp-(Automatic)]].

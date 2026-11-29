@@ -55,7 +55,7 @@ Which type suits a given car depends on the engine and the board, not on these l
 ## How sure this is
 
 - The P30 definition was checked in the emulator: four drives, every item changed in turn, and ten configurations profiled. In TunerPro, typed values were checked to land on the right bytes.
-- The P28 definition was read from its own code and carried over from the P30 type where the tables pair. Its emulator surveys were started on 2026-11-29 (`build/emu/survey-p28.sh`, results in `build/emu/p28-*`). Until those are read, a carried name is only as good as the pairing. Several carried names were already found wrong from the code and corrected: the "zero filler" that is the second closed-loop set, the ignition temperature curves, and the idle curves.
+- The P28 definition was read from its own code and carried over from the P30 type where the tables pair. Several carried names were found wrong from the code and corrected (the "zero filler" that is the second closed-loop set, the ignition temperature curves, the idle curves). Its emulator surveys (four drives, every item changed in turn) contradict none of the carried names; see [[Status and limits|Status-and-limits]].
 
 ## How the lists were made
 

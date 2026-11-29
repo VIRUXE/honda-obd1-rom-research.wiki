@@ -11,3 +11,7 @@ Values: 5 triplets (rpm code, little-endian word): lowest value of the dashpot o
 ## In the code
 
 32E9..3303: manual only (216h.3 clear), with 21Ah.2 (high engine speed flag) and 218h.2 set: MOV X1,#6B2Ch ; LB A,238h ; VCAL 0 ; the dashpot value is raised to the curve (CMP A,er3 ; L A,er3), then capped by the maximum from 6B1Dh (3304) and stored in 26Ch (3309). Used with the A/C switch 211h.2 off. Not in the P30 type's data area. Placeholder input is right.
+
+## In the emulator
+
+With its values raised by a quarter: idle valve duty +0.8 points at steady load (second warm drive) and +0.8 points at cold pull (cold drive) (and in 9 more legs).

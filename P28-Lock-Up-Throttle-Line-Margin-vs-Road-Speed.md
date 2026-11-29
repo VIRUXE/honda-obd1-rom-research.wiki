@@ -12,4 +12,8 @@ Values: throttle sensor counts (0B9h) subtracted from the lock-up throttle lines
 
 31DE..31E4 look it up with 0B4h into r4; 3200/3220 subtract it from the D3/D4 throttle lines before comparing with 0B9h to set 22Eh.4/22Eh.6, which reload hold timer 2CEh at 33BB..33C6 in the lock-up solenoid routine (P0.4 at 3387).
 
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox.
+
 The same table in the other firmware type: [[P30 Lock-Up Throttle Line Margin vs Road Speed|P30-Lock-Up-Throttle-Line-Margin-vs-Road-Speed]].

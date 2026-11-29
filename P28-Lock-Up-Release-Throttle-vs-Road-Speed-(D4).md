@@ -12,4 +12,8 @@ Values: throttle sensor byte 0D1h above which lock-up is released (FAh = never).
 
 Same table as the P30 type's 64BE (hint confirmed). 37C1-37D8: LB A,0CCh ; MOV X1,#tbl\_6624 ; CAL 5839 ; STB A,r3, used while 22Eh.7 is clear (JBS 22Eh.7 skips LB A,r3) ; CMPB A,r5 with r5 = throttle 0D1h (378E) ; MB 22Eh.7,C, the same flag and order as P30 3205-3218. Placeholder input is right.
 
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox.
+
 The same table in the other firmware type: [[P30 Lock-Up Release Throttle vs Road Speed (D4)|P30-Lock-Up-Release-Throttle-vs-Road-Speed-(D4)]].

@@ -12,4 +12,8 @@ Values: 7 pairs (temperature byte, gain byte): valve opening per count of crank 
 
 Same table as the P30 type's 67A0h (the hint said 6792h; the code says otherwise). 3315 MOV X2,#69FEh, kept when 21Bh.0 is clear (A/C clutch off); 334E..335C: MOV X1,X2 ; LB A,0D9h ; CAL 5839 ; r0 x 0C8h (MUL), clamped to 2000h, after the drop-rate test against 69DBh at 3334..333D.
 
+## In the emulator
+
+With its values raised by a quarter: idle valve duty +2.2 points at idle neutral 2 (automatic drive).
+
 The same table in the other firmware type: [[P30 Idle Speed Drop Catch Gain vs Coolant Temperature|P30-Idle-Speed-Drop-Catch-Gain-vs-Coolant-Temperature]].

@@ -8,4 +8,8 @@
 
 The manifold pressure VTEC needs between the two On speeds, by engine speed. Goes with Copy 1 of VTEC Switch Points.
 
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives.
+
 The same table in the other firmware type: [[P30 VTEC Load Threshold (Copy 1)|P30-VTEC-Load-Threshold-(Copy-1)]].

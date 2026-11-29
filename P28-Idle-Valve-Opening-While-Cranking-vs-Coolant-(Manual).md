@@ -12,4 +12,8 @@ Values: triplets (temperature byte, little-endian word): idle valve opening word
 
 2E62 selects it when 216h.3 is clear (manual); same use as 6694h (27Ah at 2E68).
 
+## In the emulator
+
+With its values raised by a quarter: injector time +248 % at cold lift off (cold drive); idle valve duty +3.5 points at cranking (cold drive) and +3.1 points at after start (cold drive) (and in 5 more legs); fuel cut stop 3802 resume 2519 became stop 3893 resume 2519 rpm at cold lift off (cold drive).
+
 The same table in the other firmware type: [[P30 Idle Valve Opening While Cranking vs Coolant (Manual)|P30-Idle-Valve-Opening-While-Cranking-vs-Coolant-(Manual)]].

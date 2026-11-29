@@ -12,4 +12,8 @@ The layout and the labels of the rows and columns are those found in the P30 typ
 
 2D39: reached only for an automatic (2D12) with the park/neutral input 211h.5 clear (5CF8); VCAL 1 with 0C1h; the result, or the larger value from 6887h when warm, is stored in 264h and added to the command at 30F5.
 
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox.
+
 The same table in the other firmware type: [[P30 Idle Valve In-Gear Addition vs Coolant Temp (Automatic)|P30-Idle-Valve-In-Gear-Addition-vs-Coolant-Temp-(Automatic)]].

@@ -12,4 +12,8 @@ The layout and the labels of the rows and columns are those found in the P30 typ
 
 1513 selects it when the automatic flag 116h.3 is clear; 1522-153F pick the word by 160h against 162h/164h and by IAT 0C0h; 1540-1552 subtract it from 160h:15Fh until 2000h, and 1575 stores the factor in 14Ah, multiplied into the pulse at 1D66. The start value comes from the coolant table 60A7 at 149F (eCtune PostfuelTable).
 
+## In the emulator
+
+With its values raised by a quarter: injector time -13 % at cold tip in (cold drive) and -6 % at cold cruise (cold drive) (and in 5 more legs).
+
 The same table in the other firmware type: [[P30 After-Start Enrichment Decay Rates (Manual)|P30-After-Start-Enrichment-Decay-Rates-(Manual)]].

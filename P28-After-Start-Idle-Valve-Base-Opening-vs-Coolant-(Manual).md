@@ -12,4 +12,8 @@ Values: triplets (temperature byte, little-endian word): idle valve opening word
 
 2B33 selects it when 216h.3 is clear (manual); same use as 66CAh: VCAL 1 with 0C1h at 2B3F stores 278h, the base term while 21Ah.0 is clear.
 
+## In the emulator
+
+With its values raised by a quarter: idle valve duty +0.5 points at idle ac.
+
 The same table in the other firmware type: [[P30 After-Start Idle Valve Base Opening vs Coolant (Manual)|P30-After-Start-Idle-Valve-Base-Opening-vs-Coolant-(Manual)]].

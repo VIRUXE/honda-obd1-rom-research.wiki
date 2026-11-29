@@ -12,4 +12,8 @@ Values: triplets (temperature byte, little-endian word): crank period increase o
 
 2DF0/2DF5: VCAL 1 with 0C1h, compared with 0B0h at 2DF6 (only while speed is falling, 21Bh.7 clear); a faster drop goes to 2E0A, which opens the valve.
 
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives.
+
 The same table in the other firmware type: [[P30 Idle Speed Drop Catch Minimum Drop Rate vs Coolant Temp|P30-Idle-Speed-Drop-Catch-Minimum-Drop-Rate-vs-Coolant-Temp]].

@@ -7,3 +7,7 @@
 | How sure | Filler |
 
 Filler, all 00h: the layout found for the table at 0x6110 does not read these bytes.
+
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives.

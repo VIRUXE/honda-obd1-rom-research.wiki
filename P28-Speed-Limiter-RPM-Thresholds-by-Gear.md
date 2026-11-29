@@ -11,3 +11,7 @@ Values: 6 byte pairs indexed by the detected gear 251h (0..5): byte 0 = low-cam 
 ## In the code
 
 Not in the P30 type. 4813-4827: LB A,251h ; SLLB ; LC A,tbl\_64a9[ACC] ; CMPB ACC (or ACCH),238h ; MB 234h.3,C. Block 47DC-486C runs only with 60F2h = 0 and strap bit 3C9h.7 set and no faults: with 234h.1 (speed word 0CEh against the inline FFFFh at 47F1/47F7) and 234h.2 (0D4h against [311h] + FFh) set it sets 234h.4, which adds FFh to the ignition retard sum at 0FBF, and with 234h.3 as well it sets 12Dh.4, which cuts fuel at 1937 -&gt; 19AC. All inline thresholds are FFh in stock, so the feature is off; calling it a speed limiter rests on the 60F2h gate.
+
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 4 configurations tried.

@@ -8,4 +8,8 @@
 
 When the spark fires at each engine speed (rows) and engine load (columns) while VTEC is off, in degrees before the piston reaches the top. A bigger number means an earlier spark.
 
+## In the emulator
+
+With its values raised by a quarter: spark +11.1° at cruise 100 (automatic drive) and +9.9° at cruise rich (and in 38 more legs); dwell +2 % at cold tip in (cold drive) and +2 % at after start (cold drive) (and in 1 more leg).
+
 The same table in the other firmware type: [[P30 Ignition Map (Low Cam)|P30-Ignition-Map-(Low-Cam)]].

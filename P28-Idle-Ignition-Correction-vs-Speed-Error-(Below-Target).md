@@ -12,4 +12,8 @@ The layout and the labels of the rows and columns are those found in the P30 typ
 
 0BA0..0BB4: X1 = tbl\_6a79 when 21Ah.5 is clear (engine slower than the target idle period 258h) ; CAL 4efe ; min(r6,8) ; stored unnegated in 240h and added at 0EFA. eCtune IdleIgnCorrectionTable (6AECh in its ROM) is read at the same point.
 
+## In the emulator
+
+With its values raised by a quarter: spark +0.5° at stall test (automatic drive) and +0.4° at tepid idle (cold drive); dwell -1 % at tepid idle (cold drive).
+
 The same table in the other firmware type: [[P30 Idle Ignition Correction vs Speed Error (Below Target)|P30-Idle-Ignition-Correction-vs-Speed-Error-(Below-Target)]].

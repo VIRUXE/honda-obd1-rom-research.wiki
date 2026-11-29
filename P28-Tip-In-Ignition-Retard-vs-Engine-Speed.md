@@ -12,4 +12,8 @@ Its last byte, 0x6D9F, is also the hold count for gear index 0 of Tip-In Ignitio
 
 Same table as the P30 type's 6AE7h (hint confirmed). 0E7D..0E92: MOV X1,#6D92h ; LB A,238h ; CAL 5839 ; MOVB r0,252h (gear factor from 6DCFh, 47B6) ; MULB ; SLL ; high byte to 239h (0ED3). Manual only (0E2D), coolant warm, 5..120 km/h, rpm code 40h..C0h. Placeholder length 13 is one short: the pair lookup reads 14 bytes.
 
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives.
+
 The same table in the other firmware type: [[P30 Tip-In Ignition Retard vs Engine Speed|P30-Tip-In-Ignition-Retard-vs-Engine-Speed]].

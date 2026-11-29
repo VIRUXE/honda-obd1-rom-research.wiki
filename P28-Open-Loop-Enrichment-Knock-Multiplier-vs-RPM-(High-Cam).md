@@ -12,4 +12,8 @@ Read at 0x1862 by the linear rpm code 0C2h while flag 127h.1 is set. Values: fue
 
 Same table as the P30 type's 6176 (hint confirmed). 185D-1862: with the high-cam flag 127h.1 set, LB A,0C2h ; MOV X1,#tbl\_6283 ; then the same CAL 5839 and multiply at 1865-1872 as 6277h. A 6-pair curve, not plain data.
 
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 4 configurations tried.
+
 The same table in the other firmware type: [[P30 Open Loop Enrichment Knock Multiplier vs RPM (High Cam)|P30-Open-Loop-Enrichment-Knock-Multiplier-vs-RPM-(High-Cam)]].

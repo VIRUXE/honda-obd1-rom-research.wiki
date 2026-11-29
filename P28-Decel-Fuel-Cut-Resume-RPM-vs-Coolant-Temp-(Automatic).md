@@ -12,4 +12,8 @@ Values: low-cam rpm code. Breakpoints: coolant temperature (0C1h). Carried from 
 
 Same use as 632D (17Ah, read at 1783); 3EF6 selects it when the automatic flag 216h.3 is set.
 
+## In the emulator
+
+With its values raised by a quarter: fuel cut stop 3370 resume 911 became stop 3370 resume 1075 rpm at lift off (automatic drive); number of injections 38 to 58 at lift off (automatic drive). The code read this table only with the automatic gearbox.
+
 The same table in the other firmware type: [[P30 Decel Fuel Cut Resume RPM vs Coolant Temp (Automatic)|P30-Decel-Fuel-Cut-Resume-RPM-vs-Coolant-Temp-(Automatic)]].

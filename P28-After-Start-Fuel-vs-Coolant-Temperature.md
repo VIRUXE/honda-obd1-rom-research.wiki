@@ -8,4 +8,8 @@
 
 Extra fuel just after the engine starts, by coolant temperature. A bigger number is more fuel; the scale is CROME's (stored value / 1024).
 
+## In the emulator
+
+With its values raised by a quarter: injector time +18 % at after start (cold drive) and +14 % at cold tip in (cold drive) (and in 13 more legs).
+
 The same table in the other firmware type: [[P30 After-Start Fuel vs Coolant Temperature|P30-After-Start-Fuel-vs-Coolant-Temperature]].

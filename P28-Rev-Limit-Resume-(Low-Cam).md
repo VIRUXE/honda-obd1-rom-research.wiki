@@ -8,4 +8,8 @@
 
 Fuel comes back below this engine speed while VTEC is off. Keep it below the cut.
 
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives.
+
 The same table in the other firmware type: [[P30 Rev Limit Resume (Low Cam)|P30-Rev-Limit-Resume-(Low-Cam)]].

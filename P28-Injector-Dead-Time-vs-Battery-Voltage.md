@@ -12,4 +12,8 @@ Values: word added to the injector pulse width, timer ticks (64h at FFh, 280h at
 
 414C..4152 VCAL 1 on 0C3h, word stored in 13Ch; added to the computed pulse width at 140E, 1EFD and 1F9B. eCtune InjectorBatteryOffsetTable (3 bytes per entry) is the same shape. Placeholder input is right.
 
+## In the emulator
+
+With its values raised by a quarter: injector time +8 % at low battery and +8 % at lift off (automatic drive) (and in 41 more legs).
+
 The same table in the other firmware type: [[P30 Injector Dead Time vs Battery Voltage|P30-Injector-Dead-Time-vs-Battery-Voltage]].

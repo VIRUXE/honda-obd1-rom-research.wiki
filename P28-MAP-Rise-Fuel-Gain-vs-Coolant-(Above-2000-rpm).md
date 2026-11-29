@@ -12,4 +12,8 @@ Values: gain byte multiplying the MAP change 0C1h (limited to 18h): 80h cold to 
 
 Manual partner of 6400h: 46AA-46AD select it when 216h.3 is clear; same use (CAL 5839 at 46B0, 18Dh, 1FE2-2006, 146h). Not a table of the P30 type.
 
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives.
+
 The same table in the other firmware type: [[P30 MAP Rise Fuel Gain vs Coolant (Above 2000 rpm)|P30-MAP-Rise-Fuel-Gain-vs-Coolant-(Above-2000-rpm)]].

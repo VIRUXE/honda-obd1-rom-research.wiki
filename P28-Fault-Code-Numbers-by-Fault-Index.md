@@ -12,4 +12,8 @@ Values: 49 bytes, one per internal fault index (r7): the Honda code number store
 
 LCB A,tbl\_6c99[ACC] with A = fault index r7 at 4A62 gives r6, the number passed to the fault store CAL 5341; 23B2 and 4A8A re-read it to verify r6 (BRK 43h on mismatch). Firmware plumbing, companion of 6C68h.
 
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 4 configurations tried.
+
 The same table in the other firmware type: [[P30 Fault Code Numbers by Fault Index|P30-Fault-Code-Numbers-by-Fault-Index]].

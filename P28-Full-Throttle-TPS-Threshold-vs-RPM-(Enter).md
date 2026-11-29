@@ -12,4 +12,8 @@ Values: throttle position threshold, same units as throttle byte 0B9h. Breakpoin
 
 15B1 selects it while the full-throttle flag 127h.6 is clear (higher values than the exit table, so the pair is a hysteresis); VCAL 0 at 15B4, compared with 0B9h at 15B5, result to 127h.6, used at 16A9. eCtune CloseLoopParamA is the same table (read at its 1622).
 
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives.
+
 The same table in the other firmware type: [[P30 Full Throttle TPS Threshold vs RPM (Enter)|P30-Full-Throttle-TPS-Threshold-vs-RPM-(Enter)]].

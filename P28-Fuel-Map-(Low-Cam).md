@@ -8,4 +8,8 @@
 
 How much fuel the engine gets at each engine speed (rows) and engine load (columns) while VTEC is off. A bigger number means more fuel.
 
+## In the emulator
+
+With its values raised by a quarter: injector time +23 % at stall test (automatic drive) and +23 % at kick down (automatic drive) (and in 37 more legs); spark +0.5° at stall test (automatic drive).
+
 The same table in the other firmware type: [[P30 Fuel Map (Low Cam)|P30-Fuel-Map-(Low-Cam)]].

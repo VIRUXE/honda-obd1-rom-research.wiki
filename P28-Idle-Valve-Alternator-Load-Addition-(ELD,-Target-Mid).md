@@ -12,4 +12,8 @@ Values: triplets (load byte, little-endian word): idle valve opening word (same 
 
 2C01/2C36: VCAL 1 on the product from 67BAh, then as 680Eh (5E23, 2C3A, 268h).
 
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives.
+
 The same table in the other firmware type: [[P30 Idle Valve Alternator Load Addition (ELD, Target Mid)|P30-Idle-Valve-Alternator-Load-Addition-(ELD,-Target-Mid)]].

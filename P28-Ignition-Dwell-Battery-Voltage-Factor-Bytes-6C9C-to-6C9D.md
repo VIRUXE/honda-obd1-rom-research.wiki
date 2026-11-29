@@ -7,3 +7,7 @@
 | How sure | Leftover bytes of a named table |
 
 The part of this table that its layout does not account for, as stored.
+
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives.

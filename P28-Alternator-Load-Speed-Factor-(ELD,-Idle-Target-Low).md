@@ -12,4 +12,8 @@ Values: pairs (rpm code, factor byte); factor / 128 multiplies the alternator FR
 
 2C09: chosen when 258h is A08h or more (target 730 rpm or less) and 217h.6 is set; same use as 67C6h (2C25, 2C29).
 
+## In the emulator
+
+With its values raised by a quarter: spark +0.5° at stall test (automatic drive); idle valve duty +0.8 points at low battery and +0.6 points at hot air (and in 11 more legs).
+
 The same table in the other firmware type: [[P30 Alternator Load Speed Factor (ELD, Idle Target Low)|P30-Alternator-Load-Speed-Factor-(ELD,-Idle-Target-Low)]].

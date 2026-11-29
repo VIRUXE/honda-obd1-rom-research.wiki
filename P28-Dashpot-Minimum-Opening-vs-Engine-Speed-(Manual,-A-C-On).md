@@ -11,3 +11,7 @@ Values: 5 triplets (rpm code, little-endian word): lowest value of the dashpot o
 ## In the code
 
 32F6..32F9: JBR 211h.2 ; MOV X1,#6B3Bh replaces 6B2Ch when the A/C switch input 211h.2 is on; same use (VCAL 0 at 32FE, 26Ch at 3309).
+
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 4 configurations tried.

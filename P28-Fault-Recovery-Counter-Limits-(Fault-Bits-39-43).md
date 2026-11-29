@@ -12,4 +12,8 @@ Values: 5 count limits, one byte each, for debounce counters 1AFh..1B3h (same va
 
 36E8..3711: every 2 ticks of timer 2AEh each counter 1AFh..1B3h is incremented up to its limit and the pending fault index 0EAh (27h..2Bh) is released; the fault pass at 49EE..4A16 counts the same bytes down. Fault-system plumbing, not a tuning value.
 
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives.
+
 The same table in the other firmware type: [[P30 Fault Recovery Counter Limits (Fault Bits 39-43)|P30-Fault-Recovery-Counter-Limits-(Fault-Bits-39-43)]].

@@ -12,4 +12,8 @@ The layout and the labels of the rows and columns are those found in the P30 typ
 
 286D loads 0C8h, CAL 4efe interpolates the word pairs, 2875 multiplies by 0CCh and stores the measured valve current in 3CEh; 2889 compares it with the target current 25Ah to move the on-time 0C8h (added to TMR1 at 0148). The wiki lists 6988h as 'something to do with IACV pulse'.
 
+## In the emulator
+
+With its values raised by a quarter: idle valve duty -4.8 points at lift off and -4.6 points at after start (cold drive) (and in 43 more legs).
+
 The same table in the other firmware type: [[P30 Idle Valve Current Sense Scale vs PWM On-Time|P30-Idle-Valve-Current-Sense-Scale-vs-PWM-On-Time]].

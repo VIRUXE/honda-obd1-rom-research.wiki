@@ -11,3 +11,7 @@ Values: 5 triplets (byte, little-endian word): word added to the learned lock-up
 ## In the code
 
 3C55..3C64: when gear byte 2B2h is above 3, LB A,2AEh ; MOVB r0,2AFh ; MOV X1,#6677h and DP = 318h replace the 3rd-gear set; same use as 6668h (VCAL 0 at 3C71, ADD A,[DP], 2A8h at 3C98).
+
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 4 configurations tried.

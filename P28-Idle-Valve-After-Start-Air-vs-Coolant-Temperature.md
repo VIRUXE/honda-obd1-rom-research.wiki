@@ -12,4 +12,8 @@ Values: word added to the idle valve command (same units as 25Ch, 3FFFh = full s
 
 30C2..30CA: while cranking/stalled (217h.5) VCAL 1 with 0C1h loads the word into 27Ch, which 3104 adds to the valve command sum 280h; after start it is decayed by the two step tables.
 
+## In the emulator
+
+With its values raised by a quarter: idle valve duty +1.9 points at cranking (cold drive) and +1.7 points at after start (cold drive) (and in 12 more legs).
+
 The same table in the other firmware type: [[P30 Idle Valve After-Start Air vs Coolant Temperature|P30-Idle-Valve-After-Start-Air-vs-Coolant-Temperature]].

@@ -12,4 +12,8 @@ Values: triplets (temperature byte, little-endian word): idle valve opening word
 
 2E56: while 217h.5 (cranking or stalled) is set; 2E5C when 216h.3 is set, VCAL 1 with 0C1h at 2E67 into 27Ah, plus 700h/500h from CAL 516b, stored as the command 25Eh (2EC1). 27Ah also seeds the feedback term after the start (2FAA).
 
+## In the emulator
+
+With its values raised by a quarter: idle valve duty +0.8 points at idle neutral (automatic drive) and +0.7 points at after start (automatic drive) (and in 1 more leg).
+
 The same table in the other firmware type: [[P30 Idle Valve Opening While Cranking vs Coolant (Automatic)|P30-Idle-Valve-Opening-While-Cranking-vs-Coolant-(Automatic)]].

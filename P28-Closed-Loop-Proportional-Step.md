@@ -12,4 +12,8 @@ This ROM keeps two sets of the closed-loop steps: this one is used while flag 21
 
 1B89 selects it when the sensor state has just changed (125h.1 set, 1B86) and PSWL.5 is clear; same index, offset and read at 1B93-1BA2, added or subtracted at 1BF5/1BFF, result in 148h at 1C68.
 
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives.
+
 The same table in the other firmware type: [[P30 Closed Loop Proportional Step|P30-Closed-Loop-Proportional-Step]].

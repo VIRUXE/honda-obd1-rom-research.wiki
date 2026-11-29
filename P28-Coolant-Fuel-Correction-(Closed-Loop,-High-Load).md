@@ -8,4 +8,8 @@
 
 Fuel multiplier by coolant temperature at high manifold pressure in closed loop (kept in 16Dh).
 
+## In the emulator
+
+With its values raised by a quarter: injector time +21 % at load and +20 % at tip in (and in 5 more legs).
+
 The same table in the other firmware type: [[P30 Coolant Fuel Correction (Closed Loop, High Load)|P30-Coolant-Fuel-Correction-(Closed-Loop,-High-Load)]].

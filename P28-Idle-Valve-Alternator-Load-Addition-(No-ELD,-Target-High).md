@@ -12,4 +12,8 @@ Values: triplets (load byte, little-endian word): idle valve opening word (same 
 
 2C15/2C36: VCAL 1 on the product from 67DEh, then as 680Eh. The placeholder input (engine speed) is wrong: the breakpoints are the FR signal times the speed factor.
 
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 4 configurations tried.
+
 The same table in the other firmware type: [[P30 Idle Valve Alternator Load Addition (No ELD, Target High)|P30-Idle-Valve-Alternator-Load-Addition-(No-ELD,-Target-High)]].

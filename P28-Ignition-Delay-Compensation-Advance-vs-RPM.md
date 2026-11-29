@@ -12,4 +12,8 @@ Values: ignition advance, byte / 4 deg, added after all limits: 0 up to 669 rpm,
 
 0E7F..0E85: LB A,0AAh ; MOV X1,#tbl\_6a1a ; VCAL 0 ; STB A,245h; 0F9E and 0FAB add 245h to the final advance to give 246h/247h, the angles passed to the timer set-up (CAL 4e2f). CROME lists 0x6A1A for rtP30 as 'Base Ignition Table ... added ALL THE TIME'; eCtune reads its counterpart (6A7Ah, DwellRpmTable) at 0DBA of base273. 'Delay compensation' is my reading of the linear-in-rpm values. Placeholder input is right.
 
+## In the emulator
+
+With its values raised by a quarter: spark +2.0° at full throttle and +1.9° at full throttle (second warm drive) (and in 36 more legs); dwell -1 % at tepid idle (cold drive).
+
 The same table in the other firmware type: [[P30 Ignition Delay Compensation Advance vs RPM|P30-Ignition-Delay-Compensation-Advance-vs-RPM]].

@@ -11,3 +11,7 @@ Values: road speed km/h; while the estimate is 2nd or higher, 2nd is kept as lon
 ## In the code
 
 3934-394C: MOV X1,#tbl\_65d2 ; CMPB 2B1h,#2 ; JLT ; MOV X1,#tbl\_65c0 ; LB A,0D1h ; CAL 5839 ; MOVB r6,#2 ; CMPB A,0CCh ; JLT 3952 takes 2nd, else r6 = 1 (394E). Not in the P30 type.
+
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox.

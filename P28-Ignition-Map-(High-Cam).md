@@ -8,4 +8,8 @@
 
 When the spark fires at each engine speed (rows) and engine load (columns) while VTEC is on, in degrees before the piston reaches the top. A bigger number means an earlier spark.
 
+## In the emulator
+
+With its values raised by a quarter: spark +4.9° at full throttle (second warm drive) and +4.5° at full throttle (and in 2 more legs).
+
 The same table in the other firmware type: [[P30 Ignition Map (High Cam)|P30-Ignition-Map-(High-Cam)]].

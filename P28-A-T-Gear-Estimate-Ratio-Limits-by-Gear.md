@@ -11,3 +11,7 @@ Values: 8 little-endian words. Words 0-3 for estimated gear 4, 3, 2, 1: the esti
 ## In the code
 
 38F3 MOV DP,#tbl\_65e4, INC DP twice per gear stepped down (392D, 3947, 3950). 3958-39B1, only with 218h.2 set, timer 2E2h run out and 22Eh.2 set: LC A,8[DP] ; DIV with 0CEh ; CMP 0C4h,A ; JGE 39A7 raises r7 ; else LC A,[DP] ; DIV ; CMP 0C4h,A ; JGE keeps ; DECB r7. r7 is stored as 2B2h (39B5), tested by the lock-up logic at 3A08. That 0CEh is the road speed pulse period is inferred from this use. Not in the P30 type.
+
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox.

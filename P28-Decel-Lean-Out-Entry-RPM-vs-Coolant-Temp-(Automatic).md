@@ -12,4 +12,8 @@ Values: low-cam rpm code. Breakpoints: coolant temperature (0C1h). Carried from 
 
 Same use as 6182 (1EBh, 18FC); 3F17 selects it when 216h.3 is set.
 
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox.
+
 The same table in the other firmware type: [[P30 Decel Lean-Out Entry RPM vs Coolant Temp (Automatic)|P30-Decel-Lean-Out-Entry-RPM-vs-Coolant-Temp-(Automatic)]].

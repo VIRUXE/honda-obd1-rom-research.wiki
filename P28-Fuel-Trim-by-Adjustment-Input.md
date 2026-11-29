@@ -12,4 +12,8 @@ The layout and the labels of the rows and columns are those found in the P30 typ
 
 4079..40A8: analog input 3C2h (wiki 'unused analog input'; F0h and above read as 76h) is split by DIVB 30h; 223h.1 (rpm code above AAh/B0h, about 3400 rpm) picks the half; the word goes to 150h and multiplies the fuel at 1D2B. Bypassed (8000h, input used as ignition trim 241h instead) when bit 1 of option 6000 is set; stock 6000 = 0.
 
+## In the emulator
+
+With its values raised by a quarter: injector time +329 % at cold lift off (cold drive) and +24 % at coast 2 (second warm drive) (and in 39 more legs); fuel cut stop 3802 resume 2519 became stop 3893 resume 2519 rpm at cold lift off (cold drive).
+
 The same table in the other firmware type: [[P30 Fuel Trim by Adjustment Input|P30-Fuel-Trim-by-Adjustment-Input]].

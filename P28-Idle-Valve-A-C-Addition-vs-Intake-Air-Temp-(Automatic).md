@@ -12,4 +12,8 @@ Values: 5 triplets (temperature byte, little-endian word): idle valve opening wo
 
 Same table as the P30 type's 6844h (hint confirmed). 7D39: only while 226h.4 is set (A/C on, set at 4C28); 7DCC/31D5: used for an automatic (216h.3) with the park/neutral input 211h.5 clear; LB A,0D8h ; VCAL 0 at 31DB..31DD, times 6AD8h at 31ED, plus the switch-on step [37Eh], stored in 282h (3224).
 
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 4 configurations tried.
+
 The same table in the other firmware type: [[P30 Idle Valve A/C Addition vs Intake Air Temp (Automatic)|P30-Idle-Valve-A-C-Addition-vs-Intake-Air-Temp-(Automatic)]].

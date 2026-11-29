@@ -12,4 +12,8 @@ Values: ignition advance, byte / 4 deg; stock identical to 6AC1. Breakpoints: en
 
 0D28..0D31: same code as 6AC1; JBR 21Eh.3 keeps tbl\_6ac1, otherwise tbl\_6acd. 21Eh.3 copies 11Eh.3, set at 1673 once MAP has stayed above the lower open-loop threshold for the delay counted in 185h/187h (162D..1670), or always when option flag 116h.1 is clear.
 
+## In the emulator
+
+With its values raised by a quarter: spark +0.7° at steady load (second warm drive) and +0.6° at full throttle (second warm drive).
+
 The same table in the other firmware type: [[P30 Open-Loop Ignition Advance vs RPM (Sustained Load)|P30-Open-Loop-Ignition-Advance-vs-RPM-(Sustained-Load)]].

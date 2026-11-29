@@ -12,4 +12,8 @@ The layout and the labels of the rows and columns are those found in the P30 typ
 
 13E2-13E8 looks it up with 0A4h while cranking and stores 152h; 13EA-13F2 multiplies it into the cranking pulse together with 153h and 138h.
 
+## In the emulator
+
+With its values raised by a quarter: injector time +24 % at cranking (cold drive) and +22 % at cranking (automatic drive) (and in 6 more legs).
+
 The same table in the other firmware type: [[P30 Cranking Fuel Factor vs Barometric Pressure|P30-Cranking-Fuel-Factor-vs-Barometric-Pressure]].

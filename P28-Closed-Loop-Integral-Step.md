@@ -12,4 +12,8 @@ The layout and the labels of the rows and columns are those found in the P30 typ
 
 1B5A-1B6C and 781F-782E build the index, 1B7F selects this table when the sensor has not just switched, 1B93-1BA2 add the automatic offset and read the word, 1BF5/1BFF add or subtract it from er1, limited at 1C07-5F58 and stored in 148h at 1C68. With 116h.0 clear the code reads a second copy 1713h bytes higher (1B9D). The base ROM of eCtune has the same step logic at 1BC0-1C20.
 
+## In the emulator
+
+With its values raised by a quarter: injector time -4 % at tip in and +4 % at low battery (and in 11 more legs); spark +0.5° at stall test (automatic drive).
+
 The same table in the other firmware type: [[P30 Closed Loop Integral Step|P30-Closed-Loop-Integral-Step]].

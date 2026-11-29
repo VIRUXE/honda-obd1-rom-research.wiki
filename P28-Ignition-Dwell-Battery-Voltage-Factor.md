@@ -12,4 +12,8 @@ Values: dwell multiplier byte; 8 real pairs (FF..3F), the remaining 10 pairs are
 
 3EDC..3EE2 VCAL 0 on 0C3h, stored in 24Bh; 0E8F..0E9A multiplies it by the rpm dwell curve tbl\_69e6 (24Ah) and stores the dwell word 24Ch. eCtune DwellBatteryTable follows DwellRpm2Table in the same order.
 
+## In the emulator
+
+With its values raised by a quarter: spark +1.0° at stall test (automatic drive); dwell +25 % at cold cruise (cold drive) and +25 % at cruise 100 (automatic drive) (and in 39 more legs).
+
 The same table in the other firmware type: [[P30 Ignition Dwell Battery Voltage Factor|P30-Ignition-Dwell-Battery-Voltage-Factor]].

@@ -12,4 +12,8 @@ Values: gain byte multiplying the MAP change 0A9h. Breakpoints: coolant temperat
 
 Same use as 62D5 (173h, 5B5D, 1DBA); 4021 selects it when the automatic flag 216h.3 is clear.
 
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives.
+
 The same table in the other firmware type: [[P30 MAP Rise Fuel Gain vs Coolant Temp|P30-MAP-Rise-Fuel-Gain-vs-Coolant-Temp]].

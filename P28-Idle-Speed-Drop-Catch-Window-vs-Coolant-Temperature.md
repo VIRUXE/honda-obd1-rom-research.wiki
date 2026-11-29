@@ -12,4 +12,8 @@ Values: 7 pairs (temperature byte, timer byte): reload of countdown 2C2h, timer 
 
 Same table as the P30 type's 6792h, which the hint gave to 69FEh. 4584..458C: MOV X1,#69F0h ; LB A,0D9h ; CAL 5839 ; STB A,298h, next to the catch speed 69CDh (458E); 333F copies 298h to 2C2h whenever the catch is not active. Tick length not traced. Placeholder shape is wrong: it is a curve.
 
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives.
+
 The same table in the other firmware type: [[P30 Idle Speed Drop Catch Window vs Coolant Temperature|P30-Idle-Speed-Drop-Catch-Window-vs-Coolant-Temperature]].

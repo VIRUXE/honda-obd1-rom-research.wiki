@@ -8,4 +8,8 @@
 
 Fuel multiplier by coolant temperature at light load in closed loop (kept in 16Ch).
 
+## In the emulator
+
+With its values raised by a quarter: injector time +15 % at cruise 60 (automatic drive) and +2 % at stop in gear (automatic drive) (and in 1 more leg).
+
 The same table in the other firmware type: [[P30 Coolant Fuel Correction (Closed Loop, Light Load)|P30-Coolant-Fuel-Correction-(Closed-Loop,-Light-Load)]].

@@ -12,4 +12,8 @@ Values: one byte of flag bits (stock 00): bit 1 = use analog input 3C2h directly
 
 4071, 40BF and 40D2 load the byte and shift bits 1, 0, 2 and 3 into carry to pick the source of 150h/241h, 137h, 2F1h and 282h (282h is added to the idle valve command at 31A3). The listed first reference, 2996, is not a table read: MOV er0,#6000h is the filter coefficient (0.375) of the ELD average 0F6h.
 
+## In the emulator
+
+With every byte raised by 2: spark +29.8° at stop in gear (automatic drive) and +29.8° at idle again (second warm drive) (and in 38 more legs); dwell +5 % at cruise (second warm drive) and +3 % at full throttle (second warm drive) (and in 21 more legs).
+
 The same table in the other firmware type: [[P30 Adjuster Input Option Bits|P30-Adjuster-Input-Option-Bits]].

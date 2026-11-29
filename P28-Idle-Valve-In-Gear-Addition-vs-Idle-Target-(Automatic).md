@@ -12,4 +12,8 @@ The layout and the labels of the rows and columns are those found in the P30 typ
 
 2D44: when coolant 0C1h is below 34h (warm), CAL 4efe interpolates the word pairs with 258h; 2D4C keeps the larger of this and the 686Ch value, stored in 264h (2D51).
 
+## In the emulator
+
+With its values raised by a quarter: spark +0.5° at stall test (automatic drive); idle valve duty +1.5 points at stop in gear (automatic drive) and +1.5 points at idle in gear (automatic drive) (and in 6 more legs). The code read this table only with the automatic gearbox.
+
 The same table in the other firmware type: [[P30 Idle Valve In-Gear Addition vs Idle Target (Automatic)|P30-Idle-Valve-In-Gear-Addition-vs-Idle-Target-(Automatic)]].

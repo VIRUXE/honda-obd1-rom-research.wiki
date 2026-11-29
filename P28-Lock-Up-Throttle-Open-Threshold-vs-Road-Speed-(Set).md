@@ -12,4 +12,8 @@ Values: scaled throttle counts (0BCh) above the learned closed position [311h]. 
 
 3263..326F: used while 22Eh.3 is clear (the higher, switch-on side of the hysteresis); value + [311h] compared with 0BCh sets 22Eh.3, tested at 3335.
 
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox.
+
 The same table in the other firmware type: [[P30 Lock-Up Throttle Open Threshold vs Road Speed (Set)|P30-Lock-Up-Throttle-Open-Threshold-vs-Road-Speed-(Set)]].

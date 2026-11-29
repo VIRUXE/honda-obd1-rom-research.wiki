@@ -11,3 +11,7 @@ Values: 6 triplets (temperature byte, little-endian word): idle valve opening wo
 ## In the code
 
 3569..356E: JBR 21Bh.0 ; LB A,#32h ; MOV X1,#69B7h: taken with timer value 32h instead of 14h when 21Bh.0 is set (A/C clutch on, set at 4C33 where P0.0 is driven); same use as 69A5h.
+
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 4 configurations tried.

@@ -8,4 +8,8 @@
 
 The high-cam partner of the Open Loop Enrichment Map (Low Cam), read at 0x17A3 while VTEC is on. 1.00 changes nothing.
 
+## In the emulator
+
+With its values raised by a quarter: injector time +14 % at lift off and +14 % at coast 2 (second warm drive) (and in 2 more legs).
+
 The same table in the other firmware type: [[P30 Open Loop Enrichment Map (High Cam)|P30-Open-Loop-Enrichment-Map-(High-Cam)]].

@@ -65,7 +65,7 @@ A table that is reached only through another table's address (an index added to 
 
 Other tables were read only in some set-ups, for example only in test mode. Their emulator sentences on [[P30-type-tables]] say so.
 
-**P28 type.** The P28 type runs in the emulator too. Its surveys were started on 2026-11-29, with the same drives and car settings as the P30 type's. They are still running and their results are not yet read. Until they are, the P28-type definition has no emulator notes, and nothing in it has been checked by running it.
+**P28 type.** Every item was changed in turn over the same four drives as the P30 type's (`build/emu/survey-p28.sh`), and the four drives were profiled; the notes are `obd1-p28.emu.toml` and end each table page's description. 52 items were never read in these drives, mostly the same features as in the P30 type before its coverage set-ups (EGR, torque reduction, the knock failsafe). Compared table by table with the P30 type, no name carried from it is contradicted: some tables move an output in one type and nothing in the other, but each of those is read in both, so the difference is what the drives reach (a limit, the barometer at sea level, a condition not met), not what the table is.
 
 ## Items still shown as stored
 

@@ -12,4 +12,8 @@ Values: fuel factor, byte / 256 (FFh = no reduction); 7 pairs; stock all FFh. Br
 
 Same table as the P30 type's 6548h. 1A4C JBS 125h.4 -&gt; 1AA8: LB A,132h ; MOV X1,#66DCh ; CAL 5839 ; stored in 166h (1ADD), which multiplies the fuel term at 1F4F..1F58. 125h.4 is the torque-reduction state set at 11FB; the feature is off in stock (inline thresholds FFh at 10FB..115F).
 
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 4 configurations tried.
+
 The same table in the other firmware type: [[P30 Torque Reduction Fuel Factor vs MAP|P30-Torque-Reduction-Fuel-Factor-vs-MAP]].

@@ -12,4 +12,8 @@ Read at 0x0990: two bytes per band of the MAP code 0BDh (B0h and up, 40h and up,
 
 095D..098E: DP = tbl\_6026 advanced by 2 per band on 0A5h (CMPB #0B0h, #040h) and by 1 when MAP is falling (21Bh.4 clear); LCB A,[DP] ; MULB with the limited MAP delta r0 ; four SRL. 0993..09A9 adds (rising) or subtracts (falling) the product to the current MAP 235h and stores it in 0A7h, the MAP code used for the fuel column. Skipped below the start rpm (21Ah.2 clear), with SCS on or MAP faults.
 
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives.
+
 The same table in the other firmware type: [[P30 MAP Prediction Gain (Rising, Falling) by MAP Band|P30-MAP-Prediction-Gain-(Rising,-Falling)-by-MAP-Band]].

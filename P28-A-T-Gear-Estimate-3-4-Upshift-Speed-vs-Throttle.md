@@ -11,3 +11,7 @@ Values: road speed km/h above which the estimate goes to 4th gear (9Eh at full t
 ## In the code
 
 3902-3918: used when the estimated gear 2B1h is below 4 (JLT 390E keeps tbl\_658a) ; LB A,0D1h ; CAL 5839 ; CMPB A,0CCh ; JLT 3952 with r6 = 4. Higher than the 4-3 line 6578h, so the pair is a hysteresis. D4 range only (211h.7 set, 38FC). Not in the P30 type.
+
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox.

@@ -11,3 +11,7 @@ Values: 5 triplets (byte, little-endian word): word added to the learned lock-up
 ## In the code
 
 3C42..3C7E: LB A,2ACh ; MOVB r0,2ADh ; MOV X1,#6668h ; DP = 316h; when the throttle 0D1h is above both limits, SUBB A,r0 ; VCAL 0 (triplet lookup at 5894 in this ROM) ; ADD A,[DP], clamp 0300h, CAL 5B75, stored in 2A8h (3C98) and 2A6h (3CBE). Used while gear byte 2B2h is 3 or less (3C51); the P30 type has no such table in its data area. That 2A6h is the solenoid duty is taken from the P30 notes on the slip-control block, not traced here.
+
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 4 configurations tried.

@@ -6,7 +6,7 @@
 | Units | as stored |
 | How sure | Medium |
 
-Values: 4 pairs (speed, step byte): amount added to the ignition factor 247h on each pass after the request ends, until it overflows and the reduction stops; stock all FFh (ends at once). Breakpoints: road speed km/h (0CCh). Values shown as stored. Note: not reached in the emulator. Besides an automatic, the block needs bit 7 of the option byte at 0x7BA6 (00 in this ROM) and a pattern on latch 4700h bits 7 and 6 that 0x5D0E..0x5D1C shift into 258h, where 0x2BCA accepts only 00h, FFh, AAh or 55h: AAh and 55h are a line that changes on every sample, a pulsed signal such as an automatic gearbox controller would send, not a selector held in one position. With the option on and the selector held in D3 or D4, the code did not read the table.
+Values: 4 pairs (speed, step byte): amount added to the ignition factor 247h on each pass after the request ends, until it overflows and the reduction stops; stock all FFh (ends at once). Breakpoints: road speed km/h (0CCh). Values shown as stored. Note: used only with an automatic gearbox controller that signals shifts on the D4 and D3 lines (latch 4700h bits 7 and 6), which 0x5D0E..0x5D1C sample into 258h; 0x2BCA accepts a state only when four samples agree (00h, FFh, AAh = D3 grounded alone, 55h = D4 grounded alone). The sequence: both lines released arms it (22Ch.4), D3 alone sets the ignition factor 247h from this table by road speed and the recovery step 2ACh, both grounded recovers the factor step by step, D4 alone keeps it armed; timer 2CAh ends it about 2.6 s after arming. It needs bit 7 of the option byte at 0x7BA6 (00 here), which also switches off the ECU's own lock-up control, and the arming test (22Ch.5 and coolant at 0x2BEE..0x2BF7, 0x2C26) is closed in this ROM's code. In the emulator (hondaecu-cli `shift` drive setting), with the option on and that test opened, the table was read in every shift; with its factors at 80h the spark came about 17 degrees later during the shift.
 
 ## In the code
 
@@ -14,4 +14,4 @@ Values: 4 pairs (speed, step byte): amount added to the ignition factor 247h on 
 
 ## In the emulator
 
-Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 26 configurations tried.
+Changing it changed no output in the warm, cold, automatic, second warm and A/T shift set-up drives. The code read this table only with the A/T controller option on, its arming opened in the code and shifts signalled on the D4 and D3 lines.

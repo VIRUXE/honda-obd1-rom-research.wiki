@@ -14,6 +14,6 @@ The layout and the labels of the rows and columns are those found in the P30 typ
 
 ## In the emulator
 
-With its values raised by a quarter: injector time -1 % at after start gear (in-gear start drive) and -1 % at idle in gear (in-gear start drive). The code read this table only with the lock-up clutch on and the throttle swept through its slip window, in a stall test at part throttle, with the automatic put in gear straight after the start.
+With its values raised by a quarter: injector time -1 % at after start gear (in-gear start drive) and -1 % at idle in gear (in-gear start drive). The code read this table only with the lock-up clutch on and the throttle swept through its slip window, in a stall test at part throttle, with the automatic put in gear straight after the start, with the A/T controller option on, its arming opened in the code and shifts signalled on the D4 and D3 lines.
 
 The same table in the other firmware type: [[P30 After-Start Enrichment Decay Rates (Auto, In Gear)|P30-After-Start-Enrichment-Decay-Rates-(Auto,-In-Gear)]].

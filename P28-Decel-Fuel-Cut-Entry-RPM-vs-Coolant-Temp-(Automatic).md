@@ -14,6 +14,6 @@ Same table as the P30 type's 633B (the align file also paired 6182 and 631F with
 
 ## In the emulator
 
-Changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox, in test mode, with EGR switched on and its thresholds in the code opened (an automatic), with the lock-up clutch on and the throttle swept through its slip window, with the automatic gearbox and the A/C on in gear, in a stall test at part throttle, with the automatic put in gear straight after the start.
+Changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox, in test mode, with EGR switched on and its thresholds in the code opened (an automatic), with the lock-up clutch on and the throttle swept through its slip window, with the automatic gearbox and the A/C on in gear, in a stall test at part throttle, with the automatic put in gear straight after the start, with the A/T controller option on, its arming opened in the code and shifts signalled on the D4 and D3 lines.
 
 The same table in the other firmware type: [[P30 Decel Fuel Cut Entry RPM vs Coolant Temp (Automatic)|P30-Decel-Fuel-Cut-Entry-RPM-vs-Coolant-Temp-(Automatic)]].

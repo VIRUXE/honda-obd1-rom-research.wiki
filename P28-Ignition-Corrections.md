@@ -6,8 +6,8 @@ The 31 tables of the category "Ignition Corrections" in `obd1-p28.xdf`. All cate
 | `0x6732` | [[P28 Torque Reduction Ignition Retard vs RPM (Knock Retard Above 7Fh)|P28-Torque-Reduction-Ignition-Retard-vs-RPM-(Knock-Retard-Above-7Fh)]] | ° (shown = stored / 4) | Medium |
 | `0x675E` | [[P28 Torque Reduction Ignition Retard vs RPM (Stage 2) (Knock Retard up to 7Fh)|P28-Torque-Reduction-Ignition-Retard-vs-RPM-(Stage-2)-(Knock-Retard-up-to-7Fh)]] | ° (shown = stored / 4) | Medium |
 | `0x678A` | [[P28 Torque Reduction Ignition Retard vs RPM (Stage 2) (Knock Retard Above 7Fh)|P28-Torque-Reduction-Ignition-Retard-vs-RPM-(Stage-2)-(Knock-Retard-Above-7Fh)]] | ° (shown = stored / 4) | Medium |
-| `0x67D1` | [[P28 Torque Reduction Base Ignition vs RPM (High Cam)|P28-Torque-Reduction-Base-Ignition-vs-RPM-(High-Cam)]] | ° BTDC (shown = stored x 0.25 - 6) | Medium, carried from the P30 type |
-| `0x67FD` | [[P28 Torque Reduction Base Ignition vs RPM (Low Cam)|P28-Torque-Reduction-Base-Ignition-vs-RPM-(Low-Cam)]] | ° BTDC (shown = stored x 0.25 - 6) | Medium, carried from the P30 type |
+| `0x67D1` | [[P28 Torque Reduction Base Ignition vs RPM (High Cam)|P28-Torque-Reduction-Base-Ignition-vs-RPM-(High-Cam)]] | ° BTDC (shown = stored x 0.25 - 6) | Medium |
+| `0x67FD` | [[P28 Torque Reduction Base Ignition vs RPM (Low Cam)|P28-Torque-Reduction-Base-Ignition-vs-RPM-(Low-Cam)]] | ° BTDC (shown = stored x 0.25 - 6) | Medium |
 | `0x6C7A` | [[P28 Ignition Dwell vs RPM|P28-Ignition-Dwell-vs-RPM]] | ° crank (shown = stored x 45 / 64) | High, carried from the P30 type |
 | `0x6C8A` | [[P28 Ignition Dwell Battery Voltage Factor|P28-Ignition-Dwell-Battery-Voltage-Factor]] | x (shown = stored / 64) | High, carried from the P30 type |
 | `0x6C9E` | [[P28 Ignition Delay Compensation Advance vs RPM|P28-Ignition-Delay-Compensation-Advance-vs-RPM]] | ° (shown = stored / 4) | High, carried from the P30 type |

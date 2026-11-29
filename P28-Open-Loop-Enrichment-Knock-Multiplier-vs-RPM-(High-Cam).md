@@ -14,6 +14,6 @@ Same table as the P30 type's 6176 (hint confirmed). 185D-1862: with the high-cam
 
 ## In the emulator
 
-Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 4 configurations tried.
+With its values raised by a quarter: injector time +14 % at lift off (knock failsafe set-up drive) and +3 % at full throttle (knock failsafe set-up drive). The code read this table only with knock control on, no knock board and the failsafe tables filled, with the P4.6 check bypassed and a knock retard above 7Fh, with the second retard curve, the P4.6 check bypassed and a knock retard above 7Fh.
 
 The same table in the other firmware type: [[P30 Open Loop Enrichment Knock Multiplier vs RPM (High Cam)|P30-Open-Loop-Enrichment-Knock-Multiplier-vs-RPM-(High-Cam)]].

@@ -14,6 +14,6 @@ Same table as the P30 type's 6844h (hint confirmed). 7D39: only while 226h.4 is 
 
 ## In the emulator
 
-Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 4 configurations tried.
+With its values raised by a quarter: idle valve duty +1.1 points at cruise ac (automatic A/C drive) and +0.6 points at idle ac in gear (automatic A/C drive). The code read this table only with the automatic gearbox and the A/C on in gear.
 
 The same table in the other firmware type: [[P30 Idle Valve A/C Addition vs Intake Air Temp (Automatic)|P30-Idle-Valve-A-C-Addition-vs-Intake-Air-Temp-(Automatic)]].

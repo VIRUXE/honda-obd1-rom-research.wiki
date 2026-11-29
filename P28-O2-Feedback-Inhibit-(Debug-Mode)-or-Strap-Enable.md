@@ -14,4 +14,4 @@ Combines the P30 type's 601A and 600D. 608F-6099: r0 non-zero -&gt; LCB A,tbl\_6
 
 ## In the emulator
 
-Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 4 configurations tried.
+With the switch the other way: injector time -28 % at cruise 100 (test-mode set-up drive) and -27 % at cruise 60 (test-mode set-up drive) (and in 6 more legs). The code read this table only in test mode, without an electrical load detector.

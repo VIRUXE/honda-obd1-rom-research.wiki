@@ -4,16 +4,16 @@
 |---|---|
 | Shape | curve, 2 points of breakpoint byte + byte (breakpoints: MAP code, kPa) |
 | Units | as stored (firings) |
-| How sure | Medium, carried from the P30 type |
+| How sure | Medium |
 
-Values: delay in passes of the engine calculation (counted down once per pass at 0A8A), loaded into 386h; stock FFh at both points (VCAL 2 layout: x high, y, x low, y). Breakpoints: MAP code 235h, two points (FFh and 00h). Carried from the table at 0x641C of the P30 type, whose code this was read from (the tables were paired by code 12, order); the RAM addresses named are that ROM's. Values shown as stored. Counted down at 0x0AB8, in the engine calculation (0x0A9A ran twice per revolution in the emulator).
+Values: delay in passes of the engine calculation, loaded into 3EEh and counted down at 0AB8 while 219h.6 keeps its old state; stock FFh at both points (VCAL 1 layout: x high, y, x low, y). Breakpoints: MAP code 235h, two points (FFh and 00h). Named from the P30 type's table at 0x641C; traced again in this ROM's code and read in the emulator (build/emu/cover-p28). Values shown as stored. Counted down at 0x0AB8, in the engine calculation (0x0A9A ran twice per revolution in the emulator).
 
 ## In the code
 
-0A72..0A83: on a change of 226h.5 (EGR lift 2F2h above the inline threshold at 0A48, FFh in this calibration) with 226h.5 now set, LB A,235h ; VCAL 2 loads timer 386h; while it runs 219h.6 keeps its old state (0A84..0A8F). 219h.6 selects the 11-row alternative fuel and ignition maps 71D6h/73DEh (1259, 0B61). Only runs with 216h.7 (option 6009h, 00 here) and 216h.3 set. EGR is inferred from ADCR3H -&gt; 2F5h/2F2h (29A1..29E6), code 12 and the wiki's name for 6009h. Placeholder input is right.
+0A77..0AB1: only with 216h.7 (option 60F0h, 00 here). 0A7F..0A83: 223h.5 = EGR lift 29Eh above the inline threshold at 0A80 (FFh in this calibration) ; when 29Ch is non-zero (0A93) or 21Dh.6 is set, X1 = tbl\_653a and DP = 3EEh while 223h.5 is set, and on a change of 223h.5 LB A,237h (MAP) ; VCAL 1 ; STB A,[DP]. 29Eh is ADCR3H minus the closed position 2A0h (2E21..2E66). Read in the EGR set-up (cover-p28/egr.bin, with the battery stepped so the lift crosses the threshold); raising it lengthened 3EEh and moved the change of maps.
 
 ## In the emulator
 
-Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 4 configurations tried.
+With its values raised by a quarter: spark -1.0° at cruise 3 (EGR set-up drive). The code read this table only with EGR switched on and its thresholds in the code opened (an automatic).
 
 The same table in the other firmware type: [[P30 EGR Map Switch-On Delay vs MAP|P30-EGR-Map-Switch-On-Delay-vs-MAP]].

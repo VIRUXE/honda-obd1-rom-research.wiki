@@ -4,16 +4,16 @@
 |---|---|
 | Shape | grid, 4 x 2 bytes |
 | Units | kPa (shown = stored x 0.36105) |
-| How sure | Medium, carried from the P30 type |
+| How sure | Medium |
 
-Values: 11 hysteresis pairs (release byte, set byte): 4 x manifold vacuum 0A6h (PA-MAP, set when below) -&gt; 22Dh.0-.3; 1 x MAP code 235h -&gt; 22Dh.4; 1 x throttle 0B9h -&gt; 22Dh.5; 2 x engine speed low-cam rpm code 236h -&gt; 22Dh.6-.7; 3 x road speed km/h 0B4h -&gt; 22Eh.0-.2; all FFh in stock (function unused). Carried from the table at 0x69A8 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's.
+Values: 11 hysteresis pairs (release byte, set byte): 4 x manifold vacuum 0BEh (barometric 0BCh minus MAP 237h, compared the other way round) -&gt; 22Dh.0-.3; 1 x MAP code 237h -&gt; 22Dh.4; 1 x throttle 0D1h -&gt; 22Dh.5; 2 x engine speed low-cam rpm code 238h -&gt; 22Dh.6-.7; 3 x road speed km/h 0CCh -&gt; 22Eh.0-.2; all FFh in stock (function unused). Named from the P30 type's table at 0x69A8; traced again in this ROM's code and read in the emulator (build/emu/cover-p28).
 
 ## In the code
 
-45EC: X1 = table, DP = 22Dh, CAL 5277 with r2 = 0A6h (inverted) x4, 574F r2 = 235h, 5755 r2 = 0B9h, 4608 r2 = 236h x2, 4610 DP = 22Eh r2 = 0B4h x3. Reached only when 227h.3 is set and 216h.3 (automatic) is clear; the flags feed the gear/speed logic 4649-47E8 that ends in MB P0.5,C. 'Shift-up indicator' is inferred from that logic (gear, speed per gear, neutral and brake switches).
+4F03..4F39: X1 = tbl\_6c3c, DP = 22Dh, CAL 5C40 with r2 = 0BEh (PSWL.4 set) x4, 237h, 0D1h, 238h x2, then DP = 22Eh and r2 = 0CCh x3. Reached only when 227h.3 is set (option 6102h in test mode, or 60F3h non-zero) and 216h.3 (automatic) is clear, with 2D1h zero and 218h.6 clear (4EDC..4EF7). Read in the shift-up set-up (cover-p28/shift.bin): lowering the MAP, throttle and rpm pairs moved 22Dh at full throttle; the indicator output did not change with the other thresholds left at FFh. 'Shift-up indicator' is inferred from the gear and speed logic that follows.
 
 ## In the emulator
 
-Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 4 configurations tried.
+Changing it changed no output in the warm, cold, automatic, second warm and shift-up indicator set-up drives. The code read this table only with the shift-up indicator switched on.
 
 The same table in the other firmware type: [[P30 Shift-Up Indicator Condition Thresholds (Vacuum)|P30-Shift-Up-Indicator-Condition-Thresholds-(Vacuum)]].

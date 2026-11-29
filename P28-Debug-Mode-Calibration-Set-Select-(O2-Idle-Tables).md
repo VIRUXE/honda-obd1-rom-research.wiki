@@ -4,16 +4,16 @@
 |---|---|
 | Shape | switch (00 off, FF on) |
 | Units | on / off |
-| How sure | Medium, carried from the P30 type |
+| How sure | Medium |
 
-Values: option byte used only when 6011 is non-zero; FF (stock) sets flag 216h.0, 00 clears it; with 6011 = 0 the flag is the inverted bit 6 of strap input 3C7h. Carried from the table at 0x6014 of the P30 type, whose code this was read from (the tables were paired by code 6, order); the RAM addresses named are that ROM's.
+Values: option byte used only when test mode 60FBh is non-zero; FF (stock) sets flag 216h.0, 00 clears it; with 60FBh = 0 the flag is set when 7BA5h is non-zero (00 here), else it is the inverted bit 6 of strap input 3CFh. Named from the P30 type's table at 0x6014; traced again in this ROM's code and read in the emulator (build/emu/cover-p28).
 
 ## In the code
 
-55F4 -&gt; 5601 MB 216h.0,C. 216h.0 (116h.0) is tested at 19A9 (O2 switch threshold 1Fh or baro-dependent 21h/1Fh), 1B9A (offset into the closed-loop table at 60EA), 1BE2 (640h or 6E0h period limit), 4125 (idle table tbl\_63a3/63d3 or +18h), 46DB-4739 (shift-up table offset), 48F8-4913 (specification code), 565B (copied to 227h.3 when 600C is set), 5691.
+5FEA..5FF3: r0 (60FBh) non-zero -&gt; LCB A,tbl\_60fe ; SLLB A ; 5FFC -&gt; 7B80 MB 216h.0,C. With r0 = 0, 7B70..7B7D: SC ; LCB A,tbl\_7ba5 ; JNE keeps C = 1, else bit 6 of r2 (strap 3CFh) inverted at 5FF9. What 216h.0 selects was read in the P30 type (O2 switch threshold, closed-loop table offset, idle tables, shift-up table offset). In the test-mode set-up (build/emu/cover-p28/tm.bin) flipping it moved many RAM bytes and the injector time only slightly.
 
 ## In the emulator
 
-Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 4 configurations tried.
+Changing it changed no output in the warm, cold, automatic, second warm and test-mode set-up drives. The code read this table only in test mode.
 
 The same table in the other firmware type: [[P30 Debug Mode: Calibration Set Select (O2/Idle Tables)|P30-Debug-Mode-Calibration-Set-Select-(O2-Idle-Tables)]].

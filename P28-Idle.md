@@ -32,13 +32,13 @@ The 61 tables of the category "Idle" in `obd1-p28.xdf`. All categories: [[P28 ty
 | `0x6A1A` | [[P28 Alternator Load Speed Factor (ELD, Idle Target Low)|P28-Alternator-Load-Speed-Factor-(ELD,-Idle-Target-Low)]] | (shown = stored / 128) | High, carried from the P30 type |
 | `0x6A26` | [[P28 Alternator Load Speed Factor (ELD, Idle Target Mid)|P28-Alternator-Load-Speed-Factor-(ELD,-Idle-Target-Mid)]] | (shown = stored / 128) | High, carried from the P30 type |
 | `0x6A32` | [[P28 Alternator Load Speed Factor (ELD, Idle Target High)|P28-Alternator-Load-Speed-Factor-(ELD,-Idle-Target-High)]] | (shown = stored / 128) | High, carried from the P30 type |
-| `0x6A3E` | [[P28 Alternator Load Speed Factor (No ELD, Idle Target Low)|P28-Alternator-Load-Speed-Factor-(No-ELD,-Idle-Target-Low)]] | (shown = stored / 128) | High, carried from the P30 type |
-| `0x6A4A` | [[P28 Alternator Load Speed Factor (No ELD, Idle Target High)|P28-Alternator-Load-Speed-Factor-(No-ELD,-Idle-Target-High)]] | (shown = stored / 128) | High, carried from the P30 type |
+| `0x6A3E` | [[P28 Alternator Load Speed Factor (No ELD, Idle Target Low)|P28-Alternator-Load-Speed-Factor-(No-ELD,-Idle-Target-Low)]] | (shown = stored / 128) | High |
+| `0x6A4A` | [[P28 Alternator Load Speed Factor (No ELD, Idle Target High)|P28-Alternator-Load-Speed-Factor-(No-ELD,-Idle-Target-High)]] | (shown = stored / 128) | High |
 | `0x6A56` | [[P28 Idle Valve Alternator Load Addition (ELD, Target Low)|P28-Idle-Valve-Alternator-Load-Addition-(ELD,-Target-Low)]] | % (shown = stored / 163.83) | High, carried from the P30 type |
 | `0x6A68` | [[P28 Idle Valve Alternator Load Addition (ELD, Target Mid)|P28-Idle-Valve-Alternator-Load-Addition-(ELD,-Target-Mid)]] | % (shown = stored / 163.83) | High, carried from the P30 type |
 | `0x6A7A` | [[P28 Idle Valve Alternator Load Addition (ELD, Target High)|P28-Idle-Valve-Alternator-Load-Addition-(ELD,-Target-High)]] | % (shown = stored / 163.83) | High, carried from the P30 type |
-| `0x6A8C` | [[P28 Idle Valve Alternator Load Addition (No ELD, Target Low)|P28-Idle-Valve-Alternator-Load-Addition-(No-ELD,-Target-Low)]] | % (shown = stored / 163.83) | High, carried from the P30 type |
-| `0x6A9E` | [[P28 Idle Valve Alternator Load Addition (No ELD, Target High)|P28-Idle-Valve-Alternator-Load-Addition-(No-ELD,-Target-High)]] | % (shown = stored / 163.83) | High, carried from the P30 type |
+| `0x6A8C` | [[P28 Idle Valve Alternator Load Addition (No ELD, Target Low)|P28-Idle-Valve-Alternator-Load-Addition-(No-ELD,-Target-Low)]] | % (shown = stored / 163.83) | High |
+| `0x6A9E` | [[P28 Idle Valve Alternator Load Addition (No ELD, Target High)|P28-Idle-Valve-Alternator-Load-Addition-(No-ELD,-Target-High)]] | % (shown = stored / 163.83) | High |
 | `0x6AB0` | [[P28 Idle Valve Alternator Load Addition Coolant Factor|P28-Idle-Valve-Alternator-Load-Addition-Coolant-Factor]] | (shown = stored / 128) | High |
 | `0x6ABA` | [[P28 Idle Valve A/C Addition vs Intake Air Temp (Automatic)|P28-Idle-Valve-A-C-Addition-vs-Intake-Air-Temp-(Automatic)]] | % (shown = stored / 163.83) | High |
 | `0x6AC9` | [[P28 Idle Valve A/C Addition vs Intake Air Temp (Manual)|P28-Idle-Valve-A-C-Addition-vs-Intake-Air-Temp-(Manual)]] | % (shown = stored / 163.83) | High |

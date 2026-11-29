@@ -14,6 +14,6 @@ Same table as the P30 type's 6015 (hint confirmed): 5FFF-6019 r0 non-zero -&gt; 
 
 ## In the emulator
 
-Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 4 configurations tried.
+With the switch the other way: spark +3.4° at idle in gear (test-mode set-up drive) and +1.9° at stop in gear (test-mode set-up drive) (and in 1 more leg); idle valve duty +3.7 points at idle in gear (test-mode set-up drive) and +2.2 points at stop in gear (test-mode set-up drive) (and in 7 more legs); fuel cut stop 3370 resume 911 became stop 3370 resume 986 rpm at lift off (test-mode set-up drive); 1 more kinds of output changed. The code read this table only in test mode.
 
 The same table in the other firmware type: [[P30 Debug Mode: Electrical Load Detector Fitted|P30-Debug-Mode-Electrical-Load-Detector-Fitted]].

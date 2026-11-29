@@ -13,21 +13,21 @@ The 33 tables of the category "Firmware and Options" in `obd1-p28.xdf`. All cate
 | `0x60F6` | [[P28 Serial Data Idle Valve Byte Half Scale|P28-Serial-Data-Idle-Valve-Byte-Half-Scale]] | as stored | Medium |
 | `0x60F8` | [[P28 Individual Cylinder Fuel Trim Enable|P28-Individual-Cylinder-Fuel-Trim-Enable]] | on / off | High |
 | `0x60FB` | [[P28 Test Mode|P28-Test-Mode]] | on / off | Medium |
-| `0x60FE` | [[P28 Debug Mode: Calibration Set Select (O2/Idle Tables)|P28-Debug-Mode-Calibration-Set-Select-(O2-Idle-Tables)]] | on / off | Medium, carried from the P30 type |
+| `0x60FE` | [[P28 Debug Mode: Calibration Set Select (O2/Idle Tables)|P28-Debug-Mode-Calibration-Set-Select-(O2-Idle-Tables)]] | on / off | Medium |
 | `0x60FF` | [[P28 Debug Mode: Electrical Load Detector Fitted|P28-Debug-Mode-Electrical-Load-Detector-Fitted]] | on / off | High |
-| `0x6100` | [[P28 Debug Mode: Torque Reduction Input Fitted (A/D Channel 5)|P28-Debug-Mode-Torque-Reduction-Input-Fitted-(A-D-Channel-5)]] | on / off | Low, carried from the P30 type |
-| `0x6101` | [[P28 Debug Mode: Unused Strap Substitute (No Effect)|P28-Debug-Mode-Unused-Strap-Substitute-(No-Effect)]] | on / off | Medium, carried from the P30 type |
-| `0x6102` | [[P28 Debug Mode: Shift-Up Indicator Enable|P28-Debug-Mode-Shift-Up-Indicator-Enable]] | on / off | Medium, carried from the P30 type |
-| `0x6103` | [[P28 Debug Mode: No A/T Lock-Up Control|P28-Debug-Mode-No-A-T-Lock-Up-Control]] | on / off | Medium, carried from the P30 type |
+| `0x6100` | [[P28 Debug Mode: Torque Reduction Input Fitted (A/D Channel 5)|P28-Debug-Mode-Torque-Reduction-Input-Fitted-(A-D-Channel-5)]] | on / off | Low |
+| `0x6101` | [[P28 Debug Mode: Unused Strap Substitute (No Effect)|P28-Debug-Mode-Unused-Strap-Substitute-(No-Effect)]] | on / off | Medium |
+| `0x6102` | [[P28 Debug Mode: Shift-Up Indicator Enable|P28-Debug-Mode-Shift-Up-Indicator-Enable]] | on / off | Medium |
+| `0x6103` | [[P28 Debug Mode: No A/T Lock-Up Control|P28-Debug-Mode-No-A-T-Lock-Up-Control]] | on / off | Medium |
 | `0x6104` | [[P28 O2 Feedback Inhibit (Debug Mode) or Strap Enable|P28-O2-Feedback-Inhibit-(Debug-Mode)-or-Strap-Enable]] | on / off | Medium |
-| `0x6105` | [[P28 Debug Mode: Serial Data Link Enable|P28-Debug-Mode-Serial-Data-Link-Enable]] | on / off | Medium, carried from the P30 type |
+| `0x6105` | [[P28 Debug Mode: Serial Data Link Enable|P28-Debug-Mode-Serial-Data-Link-Enable]] | on / off | Medium |
 | `0x6DE0` | [[P28 Idle Valve Fault Check Upper Current vs Battery|P28-Idle-Valve-Fault-Check-Upper-Current-vs-Battery]] | V at the sense input (shown = stored x 5 / 65536) | High, carried from the P30 type |
 | `0x6DE6` | [[P28 Idle Valve Fault Check Lower Current vs Battery|P28-Idle-Valve-Fault-Check-Lower-Current-vs-Battery]] | V at the sense input (shown = stored x 5 / 65536) | High, carried from the P30 type |
-| `0x6DEC` | [[P28 Idle Valve Fault Fuel Cut RPM vs Throttle|P28-Idle-Valve-Fault-Fuel-Cut-RPM-vs-Throttle]] | RPM (low-cam rpm code) | Medium, carried from the P30 type |
+| `0x6DEC` | [[P28 Idle Valve Fault Fuel Cut RPM vs Throttle|P28-Idle-Valve-Fault-Fuel-Cut-RPM-vs-Throttle]] | RPM (low-cam rpm code) | Medium |
 | `0x6E18` | [[P28 Serial Link RAM Address List|P28-Serial-Link-RAM-Address-List]] | as stored | High, carried from the P30 type |
 | `0x6F18` | [[P28 RAM Start-Up Values (1ADh to 1B8h)|P28-RAM-Start-Up-Values-(1ADh-to-1B8h)]] | as stored | High, carried from the P30 type |
 | `0x6F24` | [[P28 Fault Confirmation Delay per Fault Index|P28-Fault-Confirmation-Delay-per-Fault-Index]] | as stored | High, carried from the P30 type |
-| `0x6F55` | [[P28 Fault Code Numbers by Fault Index|P28-Fault-Code-Numbers-by-Fault-Index]] | as stored | High, carried from the P30 type |
+| `0x6F55` | [[P28 Fault Code Numbers by Fault Index|P28-Fault-Code-Numbers-by-Fault-Index]] | as stored | High |
 | `0x6F86` | [[P28 Data Link Identification Bytes|P28-Data-Link-Identification-Bytes]] | as stored | Low |
 | `0x6F89` | [[P28 EGR Valve Command vs RPM (Test Mode)|P28-EGR-Valve-Command-vs-RPM-(Test-Mode)]] | V of lift above closed (shown = stored x 5 / 256) | Medium, carried from the P30 type |
 | `0x6F95` | [[P28 Fault Recovery Counter Limits (Fault Bits 39-43)|P28-Fault-Recovery-Counter-Limits-(Fault-Bits-39-43)]] | as stored | High, carried from the P30 type |

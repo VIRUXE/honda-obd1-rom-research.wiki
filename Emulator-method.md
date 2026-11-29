@@ -95,7 +95,7 @@ The same profiles measure how often each part of the code runs. Dividing an inst
 ## What was not run
 
 - 24 P30 tables were never read in the first ten set-ups. A second round of set-ups reached all but the serial link's list and one run of filler; [[Status and limits|Status-and-limits]] lists them and what they corrected.
-- The P28 type was surveyed with the same four drives and profiled; see [[Status and limits|Status-and-limits]]. It has no coverage set-ups of its own yet.
+- The P28 type was surveyed with the same four drives and has coverage set-ups of its own; see [[Status and limits|Status-and-limits]].
 
 ## Where a table's value goes
 

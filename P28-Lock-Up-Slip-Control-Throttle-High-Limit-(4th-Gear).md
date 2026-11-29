@@ -14,6 +14,6 @@ Values: throttle sensor byte 0B9h, upper edge of the slip-control window. Breakp
 
 ## In the emulator
 
-Changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox.
+Changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox, in test mode, with EGR switched on and its thresholds in the code opened (an automatic), with the lock-up clutch on and the throttle swept through its slip window, with the automatic gearbox and the A/C on in gear, in a stall test at part throttle, with the automatic put in gear straight after the start.
 
 The same table in the other firmware type: [[P30 Lock-Up Slip Control Throttle High Limit (4th Gear)|P30-Lock-Up-Slip-Control-Throttle-High-Limit-(4th-Gear)]].

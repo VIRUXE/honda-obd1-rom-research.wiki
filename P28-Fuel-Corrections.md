@@ -59,7 +59,7 @@ The 64 tables of the category "Fuel Corrections" in `obd1-p28.xdf`. All categori
 | `0x643B` | [[P28 Cranking Fuel Factor vs Barometric Pressure|P28-Cranking-Fuel-Factor-vs-Barometric-Pressure]] | (shown = stored / 128) | High, carried from the P30 type |
 | `0x64B5` | [[P28 Fuel Trim by Adjustment Input|P28-Fuel-Trim-by-Adjustment-Input]] | (shown = stored / 32768) | Medium, carried from the P30 type |
 | `0x6DD7` | [[P28 MAP Sensor Failure Substitute MAP vs Throttle|P28-MAP-Sensor-Failure-Substitute-MAP-vs-Throttle]] | kPa (shown = stored x 0.36105 + 11.43) | High, carried from the P30 type |
-| `0x6DDB` | [[P28 Substitute Coolant Temperature While Cranking|P28-Substitute-Coolant-Temperature-While-Cranking]] | °C (temperature byte) | High, carried from the P30 type |
+| `0x6DDB` | [[P28 Substitute Coolant Temperature While Cranking|P28-Substitute-Coolant-Temperature-While-Cranking]] | °C (temperature byte) | High |
 | `0x78B1` | [[P28 Coolant Fuel Correction MAP Blend Points|P28-Coolant-Fuel-Correction-MAP-Blend-Points]] | kPa (shown = stored x 0.36105 + 11.43) | Hand-named, read from the code |
 | `0x78BD` | [[P28 Coolant Fuel Correction (Open Loop, Mid Load)|P28-Coolant-Fuel-Correction-(Open-Loop,-Mid-Load)]] | (shown = stored / 64) | Hand-named, read from the code |
 | `0x78CB` | [[P28 Coolant Fuel Correction (Closed Loop, Mid Load)|P28-Coolant-Fuel-Correction-(Closed-Loop,-Mid-Load)]] | (shown = stored / 64) | Hand-named, read from the code |

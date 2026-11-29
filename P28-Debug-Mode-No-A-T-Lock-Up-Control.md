@@ -4,16 +4,16 @@
 |---|---|
 | Shape | switch (00 off, FF on) |
 | Units | on / off |
-| How sure | Medium, carried from the P30 type |
+| How sure | Medium |
 
-Values: option byte used only when 6011 is non-zero; 00 (stock) clears flag 227h.2; with 6011 = 0 the flag is bit 6 of strap input 3BFh. Carried from the table at 0x6019 of the P30 type, whose code this was read from (the tables were paired by code 6, order); the RAM addresses named are that ROM's.
+Values: option byte used only when test mode 60FBh is non-zero; 00 (stock) clears flag 227h.2; with 60FBh = 0 the flag is bit 6 of strap input 3C7h; either way it is forced on when 227h.0 (option 7BA6h on an automatic) is set. Named from the P30 type's table at 0x6019; traced again in this ROM's code and read in the emulator (build/emu/cover-p28).
 
 ## In the code
 
-5666 -&gt; 566F MB 227h.2,C. 227h.2 set skips, on automatics (216h.3), the 09Eh.3 branch to 31DB (26B8), the lock-up feedback check 99h.6 (3C8F) and the lock-up solenoid B routine and its fault 9Ch.7 (3CA9); CHECK.md lists the same gate.
+607E..6087: r0 (60FBh) non-zero -&gt; LCB A,tbl\_6103 ; SLLB A ; 608C -&gt; 7B9A JBR 227h.0 ; SC ; 7B9E MB 227h.2,C. With r0 = 0 C is PSWL.4 (bit 6 of strap 3C7h, 6060..6063). In the test-mode survey (automatic car) setting it stopped the lock-up solenoid (on 71 % of the lift-off leg before, never after) and cleared the lock-up RAM 2AAh..2AFh.
 
 ## In the emulator
 
-Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 4 configurations tried.
+With the switch the other way: output lock-up high 71 to 0 % of the time at lift off (test-mode set-up drive). The code read this table only in test mode.
 
 The same table in the other firmware type: [[P30 Debug Mode: No A/T Lock-Up Control|P30-Debug-Mode-No-A-T-Lock-Up-Control]].

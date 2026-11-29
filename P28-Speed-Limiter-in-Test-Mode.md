@@ -14,4 +14,4 @@ Same table as the P30 type's 6013 (the align file paired 6013 with 6100h, which 
 
 ## In the emulator
 
-Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 4 configurations tried.
+Changing it changed no output in the warm, cold, automatic, second warm and test-mode set-up drives. The code read this table only in test mode.

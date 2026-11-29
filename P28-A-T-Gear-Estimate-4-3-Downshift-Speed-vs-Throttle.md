@@ -14,4 +14,4 @@ Not in the P30 type (new block 38E3-39B5, D4 range 211h.7). 3902-3918: MOV X1,#t
 
 ## In the emulator
 
-With its values raised by a quarter: output lock-up high 71 to 76 % of the time at lift off (automatic drive). The code read this table only with the automatic gearbox.
+With its values raised by a quarter: output lock-up high 71 to 76 % of the time at lift off (automatic drive). The code read this table only with the automatic gearbox, in test mode, with the lock-up clutch on and the throttle swept through its slip window, with the automatic gearbox and the A/C on in gear.

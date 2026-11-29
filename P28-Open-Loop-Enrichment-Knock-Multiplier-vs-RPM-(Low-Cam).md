@@ -14,6 +14,6 @@ Same table as the P30 type's 616A (hint confirmed). 1858-1872: LB A,133h ; MOV X
 
 ## In the emulator
 
-Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 4 configurations tried.
+With its values raised by a quarter: injector time +14 % at lift off (knock failsafe set-up without VTEC drive) and +3 % at full throttle (knock failsafe set-up without VTEC drive). The code read this table only with knock control on, no knock board and the failsafe tables filled, with knock control on, no knock board, the failsafe tables filled and VTEC off, with the P4.6 check bypassed and a knock retard above 7Fh, with the second retard curve, the P4.6 check bypassed and a knock retard above 7Fh.
 
 The same table in the other firmware type: [[P30 Open Loop Enrichment Knock Multiplier vs RPM (Low Cam)|P30-Open-Loop-Enrichment-Knock-Multiplier-vs-RPM-(Low-Cam)]].

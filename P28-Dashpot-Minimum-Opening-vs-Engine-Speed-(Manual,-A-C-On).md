@@ -14,4 +14,4 @@ Values: 5 triplets (rpm code, little-endian word): lowest value of the dashpot o
 
 ## In the emulator
 
-Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 4 configurations tried.
+With its values raised by a quarter: idle valve duty +0.7 points at cruise ac (A/C drive). The code read this table only with the A/C on through a lift-off and back to idle.

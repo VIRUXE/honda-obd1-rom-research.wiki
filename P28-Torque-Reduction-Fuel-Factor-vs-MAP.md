@@ -14,6 +14,6 @@ Same table as the P30 type's 6548h. 1A4C JBS 125h.4 -&gt; 1AA8: LB A,132h ; MOV 
 
 ## In the emulator
 
-Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 4 configurations tried.
+With its values raised by a quarter: injector time -25 % at load (torque reduction level-2 set-up with the P4.6 check bypassed drive) and -24 % at tip in (torque reduction level-2 set-up with the P4.6 check bypassed drive) (and in 4 more legs). The code read this table only with torque reduction requested at level 2 and the P4.6 check bypassed.
 
 The same table in the other firmware type: [[P30 Torque Reduction Fuel Factor vs MAP|P30-Torque-Reduction-Fuel-Factor-vs-MAP]].

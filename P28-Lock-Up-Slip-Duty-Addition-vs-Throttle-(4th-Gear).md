@@ -14,4 +14,4 @@ Values: 5 triplets (byte, little-endian word): word added to the learned lock-up
 
 ## In the emulator
 
-Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 4 configurations tried.
+Changing it changed no output in the warm, cold, automatic, second warm and lock-up slip drives. The code read this table only with EGR switched on and its thresholds in the code opened (an automatic), with the lock-up clutch on and the throttle swept through its slip window.

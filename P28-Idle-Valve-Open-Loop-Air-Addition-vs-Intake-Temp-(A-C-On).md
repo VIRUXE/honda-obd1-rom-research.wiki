@@ -14,4 +14,4 @@ Values: 6 triplets (temperature byte, little-endian word): idle valve opening wo
 
 ## In the emulator
 
-Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 4 configurations tried.
+Changing it changed no output in the warm, cold, automatic, second warm and A/C drives. The code read this table only with the A/C on through a lift-off and back to idle, with the automatic gearbox and the A/C on in gear.

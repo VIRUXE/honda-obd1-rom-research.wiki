@@ -25,5 +25,5 @@ The 25 tables of the category "Limits" in `obd1-p28.xdf`. All categories: [[P28 
 | `0x66CE` | [[P28 Coolant Fuel Correction (Cylinder Cut Mode)|P28-Coolant-Fuel-Correction-(Cylinder-Cut-Mode)]] | (shown = stored / 64) | Medium |
 | `0x66DC` | [[P28 Torque Reduction Fuel Factor vs MAP|P28-Torque-Reduction-Fuel-Factor-vs-MAP]] | (shown = stored / 256) | Medium |
 | `0x66EA` | [[P28 Torque Reduction Request Level Thresholds|P28-Torque-Reduction-Request-Level-Thresholds]] | V (shown = stored x 5 / 256) | Medium |
-| `0x67B6` | [[P28 Torque Reduction Fuel Cut Cylinder Pattern|P28-Torque-Reduction-Fuel-Cut-Cylinder-Pattern]] | as stored | Medium, carried from the P30 type |
+| `0x67B6` | [[P28 Torque Reduction Fuel Cut Cylinder Pattern|P28-Torque-Reduction-Fuel-Cut-Cylinder-Pattern]] | as stored | Medium |
 | `0x67BC` | [[P28 Cylinder Cut Recovery Fuel vs Coolant Temperature|P28-Cylinder-Cut-Recovery-Fuel-vs-Coolant-Temperature]] | ms (shown = stored x 0.0032) | Medium, carried from the P30 type |

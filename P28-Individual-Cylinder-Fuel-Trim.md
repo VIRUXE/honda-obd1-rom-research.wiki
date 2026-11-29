@@ -10,6 +10,6 @@ Fuel multiplier for each injector: the injector time is multiplied by byte / 128
 
 ## In the emulator
 
-Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 4 configurations tried.
+With its values raised by a quarter: injector time +23 % at load (cylinder trim set-up drive) and +23 % at tip in (cylinder trim set-up drive) (and in 9 more legs). The code read this table only with the individual cylinder fuel trim switched on.
 
 The same table in the other firmware type: [[P30 Individual Cylinder Fuel Trim|P30-Individual-Cylinder-Fuel-Trim]].

@@ -1,0 +1,15 @@
+**obd1-p28.xdf**, category [[P28 Closed Loop|P28-Closed-Loop]]. Address `0x64FD` in `304stock.bin (ROM number 304)`.
+
+| | |
+|---|---|
+| Shape | grid, 4 x 6 words |
+| Units | % (shown = stored / 327.68) |
+| How sure | Medium, carried from the P30 type |
+
+The layout and the labels of the rows and columns are those found in the P30 type's code. Values: same layout as the manual table: two 12-word sets by 216h.0, each 6 words by input / 48 and 6 by folded remainder; step / 32768. Carried from the table at 0x63D3 of the P30 type, whose code this was read from (the tables were paired by code 12, order); the RAM addresses named are that ROM's.
+
+## In the code
+
+4122 selects it instead of 63A3 when the automatic flag 216h.3 is set; same path to 166h/168h and 1BEB..1BF5. Bytes identical to 63A3.
+
+The same table in the other firmware type: [[P30 Closed Loop Step by Adjustment Input (Automatic)|P30-Closed-Loop-Step-by-Adjustment-Input-(Automatic)]].

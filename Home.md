@@ -42,4 +42,4 @@ The fingerprint covers the code of the main maps only. Every other item in the d
 - **The scripts in the repository:** [[Tools]].
 - **What is still uncertain:** [[Status-and-limits]].
 
-The full record of the work is `README.md` in the repository. These pages explain the same record for a first-time reader.
+The full record of the work is [[Research record|Research-record]]; the pages above explain it for a first-time reader.

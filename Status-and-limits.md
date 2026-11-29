@@ -86,8 +86,7 @@ Other tables were read only in some set-ups, for example only in test mode. Thei
 
 Some items have no conversion yet, so TunerPro shows the stored number. About 27 per type have no physical unit at all: fault tables, bit masks, filler, identification bytes, the serial link's address list, RAM start-up values, the crank-position tables, and the whole six-byte rev limit entries. Most of the rest are steps per pass, delays counted in passes, gains and thresholds. They stay "per pass" until it is known which part of the code makes the pass and how often it runs ([[Encodings]], "Clocks").
 
-- `docs/clocks-and-units.md` counted 86 such items in the P30 type and 89 in the P28 type.
-- Since then, `[[units]]` entries of the extra files gave units to 43 P30-type and 40 P28-type items, from the code evidence and from clocks and a dwell measurement in the emulator: 45 and 51 are left, about 27 of each with no physical unit at all. `docs/clocks-and-units.md` lists every unit and where it came from.
+- At first 86 such items in the P30 type and 89 in the P28 type had no unit. Units traced through the code and measured in the emulator leave 22 and 23, all of which have no physical unit (fault tables, bit masks, filler, identification bytes, address lists, start-up values, whole rev-limit entries) or must stay as stored (the low-cam rpm breakpoints, which TunerPro cannot store through their scale). See [[Units and clocks|Units-and-clocks]].
 - `unit_hints.py` gives a clock for each read of the P30-type items without a unit: 17 per firing, 27 background loop, 2 per crank tooth, 3 fixed timer, 19 not run in any profiled set-up, 14 unclear. The clock of the read is not always the clock of the use, so these are hints.
 
 ## Other limits

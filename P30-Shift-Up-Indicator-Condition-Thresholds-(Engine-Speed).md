@@ -1,0 +1,19 @@
+**obd1-p30.xdf**, category [[P30 Automatic Gearbox|P30-Automatic-Gearbox]]. Address `0x69B4` in `P28-230.bin (ROM number 230)`.
+
+| | |
+|---|---|
+| Shape | grid, 2 x 2 bytes |
+| Units | RPM (low-cam rpm code) |
+| How sure | Medium |
+
+Values: 11 hysteresis pairs (release byte, set byte): 4 x manifold vacuum 0A6h (PA-MAP, set when below) -&gt; 22Dh.0-.3; 1 x MAP code 235h -&gt; 22Dh.4; 1 x throttle 0B9h -&gt; 22Dh.5; 2 x engine speed low-cam rpm code 236h -&gt; 22Dh.6-.7; 3 x road speed km/h 0B4h -&gt; 22Eh.0-.2; all FFh in stock (function unused).
+
+## In the code
+
+45EC: X1 = table, DP = 22Dh, CAL 5277 with r2 = 0A6h (inverted) x4, 574F r2 = 235h, 5755 r2 = 0B9h, 4608 r2 = 236h x2, 4610 DP = 22Eh r2 = 0B4h x3. Reached only when 227h.3 is set and 216h.3 (automatic) is clear; the flags feed the gear/speed logic 4649-47E8 that ends in MB P0.5,C. 'Shift-up indicator' is inferred from that logic (gear, speed per gear, neutral and brake switches).
+
+## In the emulator
+
+Changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the shift-up indicator switched on.
+
+The same table in the other firmware type: [[P28 Shift-Up Indicator Condition Thresholds (Engine Speed)|P28-Shift-Up-Indicator-Condition-Thresholds-(Engine-Speed)]].

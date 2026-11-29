@@ -1,0 +1,15 @@
+**obd1-p28.xdf**, category [[P28 Automatic Gearbox|P28-Automatic-Gearbox]]. Address `0x6624` in `304stock.bin (ROM number 304)`.
+
+| | |
+|---|---|
+| Shape | curve, 12 points of breakpoint byte + byte (breakpoints: road speed, km/h) |
+| Units | V (shown = stored x 5 / 256) |
+| How sure | High |
+
+Values: throttle sensor byte 0D1h above which lock-up is released (FAh = never). Breakpoints: road speed km/h (0CCh), 12 points.
+
+## In the code
+
+Same table as the P30 type's 64BE (hint confirmed). 37C1-37D8: LB A,0CCh ; MOV X1,#tbl\_6624 ; CAL 5839 ; STB A,r3, used while 22Eh.7 is clear (JBS 22Eh.7 skips LB A,r3) ; CMPB A,r5 with r5 = throttle 0D1h (378E) ; MB 22Eh.7,C, the same flag and order as P30 3205-3218. Placeholder input is right.
+
+The same table in the other firmware type: [[P30 Lock-Up Release Throttle vs Road Speed (D4)|P30-Lock-Up-Release-Throttle-vs-Road-Speed-(D4)]].

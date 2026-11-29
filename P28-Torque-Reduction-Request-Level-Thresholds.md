@@ -1,0 +1,15 @@
+**obd1-p28.xdf**, category [[P28 Limits|P28-Limits]]. Address `0x66EA` in `304stock.bin (ROM number 304)`.
+
+| | |
+|---|---|
+| Shape | grid, 7 x 4 bytes |
+| Units | V (shown = stored x 5 / 256) |
+| How sure | Medium |
+
+Values: 7 rows of 4 bytes: thresholds for the analog request 0D7h (ADCR5H); the request level is 1 plus the number of rows whose threshold it exceeds. Column = 0, +2 when 131h.6 is set (rpm code 133h above an inline limit), +1 when 131h.7 is set (MAP 132h above an inline limit). Stock all FFh. Values shown as stored. Shown as the voltage of the torque reduction request input 0D7h (A/D channel 5, top eight bits of 5 V).
+
+## In the code
+
+1152..11A2: r0 = column, ADD A,#66EAh ; MOV DP,A ; LB A,0D7h ; CMPCB A,[DP] ; ADD DP,#4 repeated up to 7 rows with r1 counting; above row 0 sets 0B8h.6 (1175), rows 2 on need 11Ah.3 and 11Ah.7 clear, row 4 is skipped by the coolant test at 1199. The level goes to 19Ch (11F9) and selects the cylinder pattern 67B6h (1211) and the retard curves 6706h/675Eh. The P30 type keeps these thresholds in its code area (584Dh). The inline CMPB 0D7h,#FFh at 115F makes the table unreachable in stock.
+
+The same table in the other firmware type: [[P30 Torque Reduction Request Level Thresholds|P30-Torque-Reduction-Request-Level-Thresholds]].

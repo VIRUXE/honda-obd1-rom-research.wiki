@@ -1,0 +1,19 @@
+**obd1-p30.xdf**, category [[P30 Fuel Corrections|P30-Fuel-Corrections]]. Address `0x6287` in `P28-230.bin (ROM number 230)`.
+
+| | |
+|---|---|
+| Shape | curve, 2 points of breakpoint byte + word (breakpoints: throttle fall per firing, V per firing) |
+| Units | x (shown = stored / 256) |
+| How sure | High |
+
+Values: 4 entries of 6 bytes (VCAL 3 two-point: rate high, word at high, rate low, word at low). Low byte of the result = fuel factor / 256, 00 (from word 0100h) = no reduction. Entry 0: gear 3 and up, rpm code below 8Dh; 1: gear 1-2, below 8Dh; 2: gear 3 and up, 8Dh and above; 3: gear 1-2, 8Dh and above. Breakpoints: throttle closing rate (TPS change 0BDh/0BEh). Values shown as stored.
+
+## In the code
+
+1346-1365 needs rpm code 12Dh &gt;= 66h, closing flag 124h.1 and 11Bh.3, picks the entry by current gear 24Fh (&lt; 3 adds 6) and rpm (&gt;= 8Dh adds 12); VCAL 3 at 136A, low byte to 155h at 13BA, which multiplies the correction factor at 1D13-1D1C and recovers by 3 per pass at 1373. The base ROM of eCtune reads its tip-out table the same way at 1357-136F.
+
+## In the emulator
+
+With its values raised by a quarter: injector time -45 % at coast (second warm drive) and -37 % at lift off (automatic drive) (and in 1 more leg).
+
+The same table in the other firmware type: [[P28 Throttle Closing Fuel Reduction vs Closing Rate (Gear 3 and Up, From 2400 rpm)|P28-Throttle-Closing-Fuel-Reduction-vs-Closing-Rate-(Gear-3-and-Up,-From-2400-rpm)]].

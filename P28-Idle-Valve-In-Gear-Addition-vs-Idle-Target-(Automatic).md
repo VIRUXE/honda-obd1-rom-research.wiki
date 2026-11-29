@@ -1,0 +1,15 @@
+**obd1-p28.xdf**, category [[P28 Automatic Gearbox|P28-Automatic-Gearbox]]. Address `0x6AFD` in `304stock.bin (ROM number 304)`.
+
+| | |
+|---|---|
+| Shape | grid, 5 x 2 words |
+| Units | per column: Idle target (RPM): RPM; Opening (%): % |
+| How sure | High, carried from the P30 type |
+
+The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 5 pairs of little-endian words (target period descending, value): idle valve opening word (same units as the valve command 25Ch, which is limited to 3FFFh). Breakpoints: idle target crank period, word 258h (rpm = 1875000 / value). Carried from the table at 0x6887 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored.
+
+## In the code
+
+2D44: when coolant 0C1h is below 34h (warm), CAL 4efe interpolates the word pairs with 258h; 2D4C keeps the larger of this and the 686Ch value, stored in 264h (2D51).
+
+The same table in the other firmware type: [[P30 Idle Valve In-Gear Addition vs Idle Target (Automatic)|P30-Idle-Valve-In-Gear-Addition-vs-Idle-Target-(Automatic)]].

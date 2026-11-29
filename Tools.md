@@ -7,7 +7,7 @@ The scripts in the repository, what each one does, and how they fit together. Th
 | File | What it holds |
 |---|---|
 | `obd1-p30.maps.toml`, `obd1-p28.maps.toml` | The main maps of each type: address, size, axes and scale of the fuel and ignition maps, the checksum, and the fingerprint code that identifies the type. |
-| `obd1-p30.extra.toml`, `obd1-p28.extra.toml` | Everything else that was named by hand: switches, single values, curves, grids, more maps, `[[shape]]` entries for tables with an unusual layout, `[[units]]` entries, and an `[inputs]` table of which RAM byte feeds which lookup. |
+| `obd1-p30.extra.toml`, `obd1-p28.extra.toml` | Everything else that was named by hand: switches, single values, curves, grids, more maps, `shape` entries for tables with an unusual layout, `units` entries, and an `[inputs]` table of which RAM byte feeds which lookup. |
 | `obd1-p30.names.tsv`, `obd1-p28.names.tsv` | One line per table: address, name, what the breakpoints are, what the values are, how sure (high, medium, low) and the evidence in the code. Optional fields: units, and a remark. |
 | `obd1-p30.auto.toml`, `obd1-p28.auto.toml` | Made by `survey_tables.py`: every remaining table of the listing, named from the names file. Not edited by hand. |
 | `obd1-p30.emu.toml` | Made by `emu_notes.py`: one emulator sentence per item. Not edited by hand. |
@@ -80,7 +80,7 @@ carry_names.py <names.tsv> <alignment.tsv> > <names of the second ROM.tsv>
 carry_names.py --shapes <extra.toml> <alignment.tsv> <listing 1> <lo> <hi> <listing 2> <lo> <hi> > <shapes.toml>
 ```
 
-Carries a name only over a sure pairing, and only to a table that no other sure pairing claims. Each carried line ends in a remark that says where the name came from, and that the RAM addresses in the text are the first ROM's. The second form carries the `[[shape]]` layouts the same way, between tables of the same length (`build/shapes-carried-304.toml`).
+Carries a name only over a sure pairing, and only to a table that no other sure pairing claims. Each carried line ends in a remark that says where the name came from, and that the RAM addresses in the text are the first ROM's. The second form carries the `shape` layouts the same way, between tables of the same length (`build/shapes-carried-304.toml`).
 
 ## The emulator
 
@@ -140,14 +140,15 @@ Starts a second TunerPro on a Windows desktop that is never shown, with its own 
 ### `wiki_tables.py`
 
 ```
-python -B wiki_tables.py
+git clone https://github.com/VIRUXE/honda-obd1-rom-research.wiki.git
+python -B wiki_tables.py <the wiki clone>
 ```
 
-Makes the reference pages of this wiki from the definition files: an index page per firmware type and one page per category (P30-Fuel, P30-Idle, ...), and the reference part of the sidebar. The wiki's pages are kept in the repository under `docs/wiki/`; after a change, run the script, commit, and copy the committed pages to the wiki.
+Writes the table pages of this wiki into a clone of it: one page per table, one per category and one per firmware type (every page whose name starts with "P30 " or "P28 "). The other pages are written by hand here in the wiki. After a change to the definition files, run it, then commit and push the wiki clone.
 
 ## Repeating the whole work
 
-From the repository's README:
+From [[Research record|Research-record]]:
 
 ```
 rasm66k dasm 304stock.bin build/304stock.asm

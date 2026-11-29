@@ -99,7 +99,7 @@ The same profiles measure how often each part of the code runs. Dividing an inst
 
 ## What is left to try
 
-The repository's `docs/clocks-and-units.md` lists three next steps:
+[[Units and clocks|Units-and-clocks]] lists three next steps:
 
 1. **Measure units directly.** Change a table by a known amount and measure the output that moves (dwell in microseconds, injector microseconds per count, idle valve duty, the length of a decay). A second, smaller change would show whether the response is linear.
 2. **Trace reads in the emulator.** A `record` option that logs every read of an address range, with the instruction and the RAM the value is then stored to, would make the hand tracing of uses mechanical.

@@ -1,0 +1,15 @@
+**obd1-p28.xdf**, category [[P28 Limits|P28-Limits]]. Address `0x6469` in `304stock.bin (ROM number 304)`.
+
+| | |
+|---|---|
+| Shape | curve, 7 points of breakpoint byte + byte (breakpoints: temperature byte, °C) |
+| Units | RPM (low-cam rpm code) |
+| How sure | High, carried from the P30 type |
+
+Values: low-cam rpm code. Breakpoints: coolant temperature (0C1h). Carried from the table at 0x6349 of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's.
+
+## In the code
+
+Same use as 632D (17Ah, read at 1783); 3EF6 selects it when the automatic flag 216h.3 is set.
+
+The same table in the other firmware type: [[P30 Decel Fuel Cut Resume RPM vs Coolant Temp (Automatic)|P30-Decel-Fuel-Cut-Resume-RPM-vs-Coolant-Temp-(Automatic)]].

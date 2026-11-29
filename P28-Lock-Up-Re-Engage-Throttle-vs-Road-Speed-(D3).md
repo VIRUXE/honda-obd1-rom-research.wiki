@@ -1,0 +1,15 @@
+**obd1-p28.xdf**, category [[P28 Automatic Gearbox|P28-Automatic-Gearbox]]. Address `0x660C` in `304stock.bin (ROM number 304)`.
+
+| | |
+|---|---|
+| Shape | curve, 12 points of breakpoint byte + byte (breakpoints: road speed, km/h) |
+| Units | V (shown = stored x 5 / 256) |
+| How sure | High, carried from the P30 type |
+
+Values: throttle sensor byte 0B9h below which lock-up is allowed again. Breakpoints: road speed km/h. Carried from the table at 0x64A6 of the P30 type, whose code this was read from (the tables were paired by order, bytes 100%); the RAM addresses named are that ROM's.
+
+## In the code
+
+31EC..31F8: looked up with 0B4h, compared with 0B9h while 22Eh.5 is set (hysteresis partner of the D3 release line), clears 22Eh.5 used at 336B for P0.4.
+
+The same table in the other firmware type: [[P30 Lock-Up Re-Engage Throttle vs Road Speed (D3)|P30-Lock-Up-Re-Engage-Throttle-vs-Road-Speed-(D3)]].

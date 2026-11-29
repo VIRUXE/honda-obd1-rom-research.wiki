@@ -153,4 +153,4 @@ What this means for a step or a delay:
 
 The clock that reads a table is not always the clock that uses it. Often a table is looked up in one place, its result is kept in RAM, and that RAM is counted down or applied somewhere else. The later use decides the unit. `unit_hints.py` (see [[Tools]]) lists the clock of each read as a hint of where to look.
 
-The periods are measured over the whole warm drive. The P28 type has the same three tasks (`0x2A02` to `0x2A1A` every 10.24 ms, `0x3CD9` to `0x3CE8` every 102.4 ms); `docs/clocks-and-units.md` lists the RAM each counts down in both types.
+The periods are measured over the whole warm drive. The P28 type has the same three tasks (`0x2A02` to `0x2A1A` every 10.24 ms, `0x3CD9` to `0x3CE8` every 102.4 ms); [[Units and clocks|Units-and-clocks]] lists the RAM each counts down in both types.

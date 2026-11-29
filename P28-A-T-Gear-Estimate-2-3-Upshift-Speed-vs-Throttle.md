@@ -1,0 +1,13 @@
+**obd1-p28.xdf**, category [[P28 Automatic Gearbox|P28-Automatic-Gearbox]]. Address `0x65AE` in `304stock.bin (ROM number 304)`.
+
+| | |
+|---|---|
+| Shape | curve, 9 points of breakpoint byte + byte (breakpoints: throttle position, V) |
+| Units | km/h (shown = stored) |
+| How sure | High |
+
+Values: road speed km/h above which the estimate goes to 3rd gear (6Dh at full throttle to 26h closed). Breakpoints: throttle position (0D1h), 9 points.
+
+## In the code
+
+391A-3932: used when the estimated gear 2B1h is below 3 ; LB A,0D1h ; CAL 5839 ; CMPB A,0CCh ; JLT 3952 with r6 = 3. Hysteresis partner of 659Ch. Not in the P30 type.

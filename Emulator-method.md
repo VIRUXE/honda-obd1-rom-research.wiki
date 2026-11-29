@@ -104,4 +104,4 @@ The same profiles measure how often each part of the code runs. Dividing an inst
 ## What is left to try
 
 1. **Sweep inputs.** A drive that ramps one input slowly shows where a threshold acts. Comparing that point with the stored value calibrates the lock-up, drop-catch, EGR and gear thresholds.
-2. **Serial requests.** The serial link's address list is read only when a tester asks for data; `record` would need to send serial requests to reach it.
+2. **Serial requests.** Done: `record` sends a drive's `serial=` bytes through a model of the serial port and writes the ECU's reply with `--serial-out` (hondaecu-cli `docs/SERIAL.md`).

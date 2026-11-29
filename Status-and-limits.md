@@ -59,7 +59,7 @@ A carried name is only as good as its pairing. Some pairings have already been f
 
 What this corrected: the knock enrichment multipliers switch on at a retard of 15h (5.25 degrees) and off below 0Ch, not at 0Ch; the knock failsafe tables act only above about 7320 rpm; the EGR fuel map has its own multiplier row, all 00, so it gives no fuel until that row is set; the EGR ignition map is also used while fault 213h.3 is stored; the EGR lift target map is in volts above the closed position.
 
-Still unread: the serial link's address list (`0x6B56`, `0x6B5C`), read only by the serial receive interrupt, and the emulator's `record` sends no serial requests; and `0x6556`, filler that nothing addresses.
+The serial link's address list (`0x6B56`, `0x6B5C`) is read only when a tester asks for data. Since hondaecu-cli models the serial port, a drive can send that request: [20h, 05h, first entry, count, checksum] at 9470 bps, and ROM 230 answers with exactly the RAM bytes the list names. With that, no P30 table is unread; only `0x6556`, filler that nothing addresses, is never touched.
 
 A table that is reached only through another table's address (an index added to a base) can look "never read" in the profiles even when it is read ([[Emulator-method]]).
 

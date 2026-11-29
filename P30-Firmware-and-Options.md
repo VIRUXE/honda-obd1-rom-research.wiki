@@ -31,6 +31,6 @@ The 32 tables of the category "Firmware and Options" in `obd1-p30.xdf`. All cate
 | `0x6CCA` | [[P30 Data Link Identification Bytes|P30-Data-Link-Identification-Bytes]] | as stored | Low |
 | `0x6CCD` | [[P30 Fault Recovery Counter Limits (Fault Bits 39-43)|P30-Fault-Recovery-Counter-Limits-(Fault-Bits-39-43)]] | as stored | High |
 | `0x6CD2` | [[P30 Injection Done Flag Reset Mask by Crank Position|P30-Injection-Done-Flag-Reset-Mask-by-Crank-Position]] | as stored | Medium |
-| `0x6CEA` | [[P30 Injection Phase by Crank Position Counter|P30-Injection-Phase-by-Crank-Position-Counter]] | as stored | High |
+| `0x6CEA` | [[P30 Injection Phase by Crank Position Counter|P30-Injection-Phase-by-Crank-Position-Counter]] | ° crank (shown = stored x 30) | High |
 | `0x6D08` | [[P30 RPM Code Octave Crank Period Thresholds|P30-RPM-Code-Octave-Crank-Period-Thresholds]] | per column: 1000 rpm: RPM; 2000 rpm: RPM; 4000 rpm: RPM; 8000 rpm: RPM; End: as stored | High |
 | `0x6D12` | [[P30 Injector Output Sequence Check Table|P30-Injector-Output-Sequence-Check-Table]] | as stored | Medium |

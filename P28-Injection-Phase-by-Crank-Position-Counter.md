@@ -2,11 +2,11 @@
 
 | | |
 |---|---|
-| Shape | 30 bytes |
-| Units | as stored |
+| Shape | grid, 5 x 6 bytes |
+| Units | ° crank (shown = stored x 30) |
 | How sure | High, carried from the P30 type |
 
-Values: 30 bytes: phase 0..11 within one crank revolution for crank position count 0..23 (index = 12Ah, plus 6 when cylinder index 134h is odd); value = (index + 7) mod 12. Carried from the table at 0x6CEA of the P30 type, whose code this was read from (the tables were paired by code 12, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored.
+Indexed by the crank position count (0 to 23), plus 6 when the cylinder index is odd, so 30 entries. Shown in crank degrees: the stored phase 0 to 11 is a twelfth of a revolution, 30 degrees, each. Values: 30 bytes: phase 0..11 within one crank revolution for crank position count 0..23 (index = 12Ah, plus 6 when cylinder index 134h is odd); value = (index + 7) mod 12. Carried from the table at 0x6CEA of the P30 type, whose code this was read from (the tables were paired by code 12, order, bytes 100%); the RAM addresses named are that ROM's.
 
 ## In the code
 

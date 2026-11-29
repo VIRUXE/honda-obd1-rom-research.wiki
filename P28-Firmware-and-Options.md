@@ -32,6 +32,6 @@ The 33 tables of the category "Firmware and Options" in `obd1-p28.xdf`. All cate
 | `0x6F89` | [[P28 EGR Valve Command vs RPM (Test Mode)|P28-EGR-Valve-Command-vs-RPM-(Test-Mode)]] | V of lift above closed (shown = stored x 5 / 256) | Medium, carried from the P30 type |
 | `0x6F95` | [[P28 Fault Recovery Counter Limits (Fault Bits 39-43)|P28-Fault-Recovery-Counter-Limits-(Fault-Bits-39-43)]] | as stored | High, carried from the P30 type |
 | `0x6F9A` | [[P28 Injection Done Flag Reset Mask by Crank Position|P28-Injection-Done-Flag-Reset-Mask-by-Crank-Position]] | as stored | Medium, carried from the P30 type |
-| `0x6FB2` | [[P28 Injection Phase by Crank Position Counter|P28-Injection-Phase-by-Crank-Position-Counter]] | as stored | High, carried from the P30 type |
+| `0x6FB2` | [[P28 Injection Phase by Crank Position Counter|P28-Injection-Phase-by-Crank-Position-Counter]] | ° crank (shown = stored x 30) | High, carried from the P30 type |
 | `0x6FD0` | [[P28 Injector Output Sequence Check Table|P28-Injector-Output-Sequence-Check-Table]] | as stored | Medium, carried from the P30 type |
 | `0x7E02` | [[P28 Debug Mode: High-Cam Ignition Map Always (Flag 227h.5)|P28-Debug-Mode-High-Cam-Ignition-Map-Always-(Flag-227h.5)]] | on / off | Hand-named, read from the code |

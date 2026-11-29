@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Shape | 24 bytes |
+| Shape | grid, 2 x 12 bytes |
 | Units | as stored |
 | How sure | Medium |
 

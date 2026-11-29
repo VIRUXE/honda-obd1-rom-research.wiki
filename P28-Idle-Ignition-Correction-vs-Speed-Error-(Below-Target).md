@@ -2,11 +2,11 @@
 
 | | |
 |---|---|
-| Shape | grid, 4 x 2 words |
-| Units | per column: Speed error (µs per rev): µs per rev; Correction (degrees): ° |
+| Shape | curve, 4 points of breakpoint byte + word (breakpoints: as stored) |
+| Units | ° (shown = stored / 4) |
 | How sure | High, carried from the P30 type |
 
-The layout and the labels of the rows and columns are those found in the P30 type's code. Values: ignition advance, byte / 4 deg, limited to 8 (2 deg) by the code: 0 at error 0, 0Ch at 0136h, 0 from 0200h up. Breakpoints: idle speed error 0B2h: crank period word, actual 0ACh minus target period 258h, limited to 0300h; 4 points of (word x, word y). Carried from the table at 0x6A79 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored.
+Values: ignition advance, byte / 4 deg, limited to 8 (2 deg) by the code: 0 at error 0, 0Ch at 0136h, 0 from 0200h up. Breakpoints: idle speed error 0B2h: crank period word, actual 0ACh minus target period 258h, limited to 0300h; 4 points of (word x, word y). Carried from the table at 0x6A79 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's.
 
 ## In the code
 

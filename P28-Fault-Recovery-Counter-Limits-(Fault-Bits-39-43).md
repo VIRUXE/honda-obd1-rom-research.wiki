@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Shape | 5 bytes |
+| Shape | grid, 5 x 1 bytes |
 | Units | as stored |
 | How sure | High, carried from the P30 type |
 

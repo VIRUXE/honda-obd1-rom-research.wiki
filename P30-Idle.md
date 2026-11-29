@@ -2,9 +2,9 @@ The 58 tables of the category "Idle" in `obd1-p30.xdf`. All categories: [[P30 ty
 
 | Address | Table | Units | How sure |
 |---|---|---|---|
-| `0x5D4C` | [[P30 Idle Feedback Small Error Limit vs Target (Below Target)|P30-Idle-Feedback-Small-Error-Limit-vs-Target-(Below-Target)]] | per column: Idle target (RPM): RPM; Error limit (µs per rev): µs per rev | Hand-named, read from the code |
-| `0x5D68` | [[P30 Idle Feedback Small Error Limit vs Target (Above Target)|P30-Idle-Feedback-Small-Error-Limit-vs-Target-(Above-Target)]] | per column: Idle target (RPM): RPM; Error limit (µs per rev): µs per rev | Hand-named, read from the code |
-| `0x5D8F` | [[P30 Idle Feedback High Speed Error Threshold vs Idle Target|P30-Idle-Feedback-High-Speed-Error-Threshold-vs-Idle-Target]] | per column: Idle target (RPM): RPM; Error threshold (µs per rev): µs per rev | Hand-named, read from the code |
+| `0x5D4C` | [[P30 Idle Feedback Small Error Limit vs Target (Below Target)|P30-Idle-Feedback-Small-Error-Limit-vs-Target-(Below-Target)]] | µs per rev (shown = stored x 32) | Hand-named, read from the code |
+| `0x5D68` | [[P30 Idle Feedback Small Error Limit vs Target (Above Target)|P30-Idle-Feedback-Small-Error-Limit-vs-Target-(Above-Target)]] | µs per rev (shown = stored x 32) | Hand-named, read from the code |
+| `0x5D8F` | [[P30 Idle Feedback High Speed Error Threshold vs Idle Target|P30-Idle-Feedback-High-Speed-Error-Threshold-vs-Idle-Target]] | µs per rev (shown = stored x 32) | Hand-named, read from the code |
 | `0x5DFC` | [[P30 Idle Valve Open-Loop Air Addition vs Intake Air Temp|P30-Idle-Valve-Open-Loop-Air-Addition-vs-Intake-Air-Temp]] | % (shown = stored / 163.83) | Hand-named, read from the code |
 | `0x5E3E` | [[P30 Idle Valve Alternator Load Addition Coolant Factor|P30-Idle-Valve-Alternator-Load-Addition-Coolant-Factor]] | (shown = stored / 128) | Hand-named, read from the code |
 | `0x6639` | [[P30 Idle Control Switch Thresholds (Alternator FR Signal)|P30-Idle-Control-Switch-Thresholds-(Alternator-FR-Signal)]] | V (shown = stored x 5 / 256) | High |
@@ -56,7 +56,7 @@ The 58 tables of the category "Idle" in `obd1-p30.xdf`. All categories: [[P30 ty
 | `0x692E` | [[P30 Idle Valve Barometric Correction Factor|P30-Idle-Valve-Barometric-Correction-Factor]] | (shown = stored / 128) | High |
 | `0x6932` | [[P30 Idle Valve Altitude Air Reference vs Coolant (Manual)|P30-Idle-Valve-Altitude-Air-Reference-vs-Coolant-(Manual)]] | % (shown = stored / 163.83) | Medium |
 | `0x694D` | [[P30 Idle Valve Altitude Air Reference vs Coolant (Automatic)|P30-Idle-Valve-Altitude-Air-Reference-vs-Coolant-(Automatic)]] | % (shown = stored / 163.83) | Medium |
-| `0x6968` | [[P30 Idle Valve Target Current vs Valve Command|P30-Idle-Valve-Target-Current-vs-Valve-Command]] | per column: Valve command (%): %; Target current (V at the sense input): V | High |
-| `0x6988` | [[P30 Idle Valve Current Sense Scale vs PWM On-Time|P30-Idle-Valve-Current-Sense-Scale-vs-PWM-On-Time]] | per column: On-time (µs): µs; Factor: stored/32768 | High |
-| `0x6A79` | [[P30 Idle Ignition Correction vs Speed Error (Below Target)|P30-Idle-Ignition-Correction-vs-Speed-Error-(Below-Target)]] | per column: Speed error (µs per rev): µs per rev; Correction (degrees): ° | High |
-| `0x6A89` | [[P30 Idle Ignition Correction vs Speed Error (Above Target)|P30-Idle-Ignition-Correction-vs-Speed-Error-(Above-Target)]] | per column: Speed error (µs per rev): µs per rev; Correction (degrees): ° | High |
+| `0x6968` | [[P30 Idle Valve Target Current vs Valve Command|P30-Idle-Valve-Target-Current-vs-Valve-Command]] | V (shown = stored x 5 / 65536) | High |
+| `0x6988` | [[P30 Idle Valve Current Sense Scale vs PWM On-Time|P30-Idle-Valve-Current-Sense-Scale-vs-PWM-On-Time]] | (shown = stored / 32768) | High |
+| `0x6A79` | [[P30 Idle Ignition Correction vs Speed Error (Below Target)|P30-Idle-Ignition-Correction-vs-Speed-Error-(Below-Target)]] | ° (shown = stored / 4) | High |
+| `0x6A89` | [[P30 Idle Ignition Correction vs Speed Error (Above Target)|P30-Idle-Ignition-Correction-vs-Speed-Error-(Above-Target)]] | ° (shown = stored / 4) | High |

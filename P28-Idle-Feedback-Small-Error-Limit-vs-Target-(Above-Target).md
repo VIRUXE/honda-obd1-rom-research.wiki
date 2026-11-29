@@ -2,11 +2,11 @@
 
 | | |
 |---|---|
-| Shape | grid, 7 x 2 words |
-| Units | per column: Idle target (RPM): RPM; Error limit (µs per rev): µs per rev |
+| Shape | curve, 7 points of breakpoint byte + word (breakpoints: as stored) |
+| Units | µs per rev (shown = stored x 32) |
 | How sure | High |
 
-Values: crank period error word (units of 0CAh): limit between the small-error gains 6981h and the large-error gains 6987h. Stock 48h, 48h, 32h, 2Bh, 1Ch, 0Dh, 0Dh. Breakpoints: idle target crank period, word 25Ch (rpm = 1875000 / value); 7 points of (word x, word y). Values shown as stored.
+The last entry, a period of 0, is the end mark of the list; TunerPro shows its speed as -2147483648. Values: crank period error word (units of 0CAh): limit between the small-error gains 6981h and the large-error gains 6987h. Stock 48h, 48h, 32h, 2Bh, 1Ch, 0Dh, 0Dh. Breakpoints: idle target crank period, word 25Ch (rpm = 1875000 / value); 7 points of (word x, word y).
 
 ## In the code
 

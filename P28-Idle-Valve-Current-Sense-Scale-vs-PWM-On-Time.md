@@ -2,11 +2,11 @@
 
 | | |
 |---|---|
-| Shape | grid, 8 x 2 words |
-| Units | per column: On-time (µs): µs; Factor: stored/32768 |
+| Shape | curve, 8 points of breakpoint byte + word (breakpoints: as stored) |
+| Units | (shown = stored / 32768) |
 | How sure | High, carried from the P30 type |
 
-The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 8 pairs of little-endian words (on-time descending, factor); factor / 32768 multiplies the coil-current sample 0CCh (ADCR4). Breakpoints: idle valve PWM on-time, word 0C8h (timer counts, period A00h). Carried from the table at 0x6988 of the P30 type, whose code this was read from (the tables were paired by code 8, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored. The on-time is in counts of 0.8 us of a 2.048 ms period (about 488 Hz).
+The on-time is in counts of 0.8 us of a 2.048 ms period (about 488 Hz). Values: 8 pairs of little-endian words (on-time descending, factor); factor / 32768 multiplies the coil-current sample 0CCh (ADCR4). Breakpoints: idle valve PWM on-time, word 0C8h (timer counts, period A00h). Carried from the table at 0x6988 of the P30 type, whose code this was read from (the tables were paired by code 8, order, bytes 100%); the RAM addresses named are that ROM's.
 
 ## In the code
 

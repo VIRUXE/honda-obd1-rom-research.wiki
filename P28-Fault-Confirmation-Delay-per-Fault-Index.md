@@ -2,11 +2,11 @@
 
 | | |
 |---|---|
-| Shape | 49 bytes |
+| Shape | grid, 49 x 1 bytes |
 | Units | as stored |
 | How sure | High, carried from the P30 type |
 
-Values: 49 bytes, one per fault index (index 0 unused); countdown ticks a fault bit must persist before it is stored, FFh on unused indexes; the fault code table 6C99h follows. Carried from the table at 0x6C68 of the P30 type, whose code this was read from (the tables were paired by code 8, order, bytes 98%); the RAM addresses named are that ROM's. Values shown as stored.
+Rows are the internal fault indexes, each named by the code number this ROM stores for it at 0x6F55 (the factory values; changing that table renames nothing here). Code names are the usual Honda OBD1 ones; code 24 is the knock board's heartbeat, as read from this firmware. Values: 49 bytes, one per fault index (index 0 unused); countdown ticks a fault bit must persist before it is stored, FFh on unused indexes; the fault code table 6C99h follows. Carried from the table at 0x6C68 of the P30 type, whose code this was read from (the tables were paired by code 8, order, bytes 98%); the RAM addresses named are that ROM's. Values shown as stored.
 
 ## In the code
 

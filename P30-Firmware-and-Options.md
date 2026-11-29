@@ -1,9 +1,12 @@
-The 32 tables of the category "Firmware and Options" in `obd1-p30.xdf`. All categories: [[P30 type tables|P30-type-tables]].
+The 35 tables of the category "Firmware and Options" in `obd1-p30.xdf`. All categories: [[P30 type tables|P30-type-tables]].
 
 | Address | Table | Units | How sure |
 |---|---|---|---|
 | `0x5EEE` | [[P30 Data Link Specification Bit (Automatic)|P30-Data-Link-Specification-Bit-(Automatic)]] | on / off | Hand-named, read from the code |
-| `0x6000` | [[P30 Adjuster Input Option Bits|P30-Adjuster-Input-Option-Bits]] | as stored | Medium |
+| `0x6000` | [[P30 Adjuster Option: Trim from Analog Input 3C2h|P30-Adjuster-Option-Trim-from-Analog-Input-3C2h]] | on / off | Hand-named, read from the code |
+| `0x6000` | [[P30 Adjuster Option: Adjuster from Input 3CCh|P30-Adjuster-Option-Adjuster-from-Input-3CCh]] | on / off | Hand-named, read from the code |
+| `0x6000` | [[P30 Adjuster Option: Trim 2F1h from Input 3CBh|P30-Adjuster-Option-Trim-2F1h-from-Input-3CBh]] | on / off | Hand-named, read from the code |
+| `0x6000` | [[P30 Adjuster Option: Idle Valve Offset from Input 3CBh|P30-Adjuster-Option-Idle-Valve-Offset-from-Input-3CBh]] | on / off | Hand-named, read from the code |
 | `0x6007` | [[P30 Load Ignition Retard Enable (Moving, Above 1750 rpm)|P30-Load-Ignition-Retard-Enable-(Moving,-Above-1750-rpm)]] | on / off | Medium |
 | `0x6008` | [[P30 Part-Load Fuel Map Extended Region Enable|P30-Part-Load-Fuel-Map-Extended-Region-Enable]] | on / off | Low |
 | `0x600A` | [[P30 Brake-Switch Alternator Control and P1.6 Output Enable|P30-Brake-Switch-Alternator-Control-and-P1.6-Output-Enable]] | on / off | Medium |

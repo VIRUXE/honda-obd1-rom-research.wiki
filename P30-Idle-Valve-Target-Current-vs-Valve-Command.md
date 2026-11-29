@@ -2,11 +2,11 @@
 
 | | |
 |---|---|
-| Shape | grid, 8 x 2 words |
-| Units | per column: Valve command (%): %; Target current (V at the sense input): V |
+| Shape | curve, 8 points of breakpoint byte + word (breakpoints: as stored) |
+| Units | V (shown = stored x 5 / 65536) |
 | How sure | High |
 
-Values: target coil current word 25Ah; 8 entries of (command word, current word), low byte first. Breakpoints: idle valve command word 25Ch (0..3FFFh). Values shown as stored.
+Values: target coil current word 25Ah; 8 entries of (command word, current word), low byte first. Breakpoints: idle valve command word 25Ch (0..3FFFh).
 
 ## In the code
 

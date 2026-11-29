@@ -2,11 +2,11 @@
 
 | | |
 |---|---|
-| Shape | grid, 4 x 2 words |
-| Units | per column: Speed error (µs per rev): µs per rev; Correction (degrees): ° |
+| Shape | curve, 4 points of breakpoint byte + word (breakpoints: as stored) |
+| Units | ° (shown = stored / 4) |
 | How sure | High |
 
-Values: ignition retard, byte / 4 deg, limited to 8 (2 deg) by the code: 0 at error 0, 0Ch at 0100h, 0 from 0200h up. Breakpoints: idle speed error 0B2h: crank period word, target period 258h minus actual 0ACh, limited to 0300h; 4 points of (word x, word y). Values shown as stored.
+Values: ignition retard, byte / 4 deg, limited to 8 (2 deg) by the code: 0 at error 0, 0Ch at 0100h, 0 from 0200h up. Breakpoints: idle speed error 0B2h: crank period word, target period 258h minus actual 0ACh, limited to 0300h; 4 points of (word x, word y).
 
 ## In the code
 

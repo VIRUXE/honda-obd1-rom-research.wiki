@@ -2,11 +2,11 @@
 
 | | |
 |---|---|
-| Shape | grid, 5 x 2 words |
-| Units | per column: Idle target (RPM): RPM; Opening (%): % |
+| Shape | curve, 5 points of breakpoint byte + word (breakpoints: as stored) |
+| Units | % (shown = stored / 163.83) |
 | How sure | High, carried from the P30 type |
 
-The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 5 pairs of little-endian words (target period descending, value): idle valve opening word (same units as the valve command 25Ch, which is limited to 3FFFh). Breakpoints: idle target crank period, word 258h (rpm = 1875000 / value). Carried from the table at 0x6887 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored.
+The last entry, a period of 0, is the end mark of the list; TunerPro shows its speed as -2147483648. Values: 5 pairs of little-endian words (target period descending, value): idle valve opening word (same units as the valve command 25Ch, which is limited to 3FFFh). Breakpoints: idle target crank period, word 258h (rpm = 1875000 / value). Carried from the table at 0x6887 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's.
 
 ## In the code
 

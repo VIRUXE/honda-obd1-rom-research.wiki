@@ -19,7 +19,7 @@ The 26 tables of the category "Automatic Gearbox" in `obd1-p30.xdf`. All categor
 | `0x651E` | [[P30 Lock-Up Slip Control Throttle Low Limit (4th Gear)|P30-Lock-Up-Slip-Control-Throttle-Low-Limit-(4th-Gear)]] | V (shown = stored x 5 / 256) | Medium |
 | `0x652C` | [[P30 Lock-Up Slip Control Throttle High Limit (4th Gear)|P30-Lock-Up-Slip-Control-Throttle-High-Limit-(4th-Gear)]] | V (shown = stored x 5 / 256) | Medium |
 | `0x686C` | [[P30 Idle Valve In-Gear Addition vs Coolant Temp (Automatic)|P30-Idle-Valve-In-Gear-Addition-vs-Coolant-Temp-(Automatic)]] | % (shown = stored / 163.83) | High |
-| `0x6887` | [[P30 Idle Valve In-Gear Addition vs Idle Target (Automatic)|P30-Idle-Valve-In-Gear-Addition-vs-Idle-Target-(Automatic)]] | per column: Idle target (RPM): RPM; Opening (%): % | High |
+| `0x6887` | [[P30 Idle Valve In-Gear Addition vs Idle Target (Automatic)|P30-Idle-Valve-In-Gear-Addition-vs-Idle-Target-(Automatic)]] | % (shown = stored / 163.83) | High |
 | `0x69A8` | [[P30 Shift-Up Indicator Condition Thresholds (Vacuum)|P30-Shift-Up-Indicator-Condition-Thresholds-(Vacuum)]] | kPa (shown = stored x 0.36105) | Medium |
 | `0x69B0` | [[P30 Shift-Up Indicator Condition Thresholds (Manifold Pressure)|P30-Shift-Up-Indicator-Condition-Thresholds-(Manifold-Pressure)]] | kPa (shown = stored x 0.36105 + 11.43) | Medium |
 | `0x69B2` | [[P30 Shift-Up Indicator Condition Thresholds (Throttle)|P30-Shift-Up-Indicator-Condition-Thresholds-(Throttle)]] | V (shown = stored x 5 / 256) | Medium |

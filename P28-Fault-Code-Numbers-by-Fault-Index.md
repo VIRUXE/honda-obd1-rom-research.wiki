@@ -2,11 +2,11 @@
 
 | | |
 |---|---|
-| Shape | 49 bytes |
+| Shape | grid, 49 x 1 bytes |
 | Units | as stored |
 | How sure | High |
 
-Values: 49 bytes, one per internal fault index (r7): the Honda code number stored for that fault (03 MAP, 06 ECT, 07 TPS, 0Eh = 14 idle valve, 14h = 20 ELD ...), 00 = no code. Named from the P30 type's table at 0x6C99; traced again in this ROM's code and read in the emulator (build/emu/cover-p28). Values shown as stored.
+Rows are the internal fault indexes, each named by the code number this ROM stores for it at 0x6F55 (the factory values; changing that table renames nothing here). Code names are the usual Honda OBD1 ones; code 24 is the knock board's heartbeat, as read from this firmware. Values: 49 bytes, one per internal fault index (r7): the Honda code number stored for that fault (03 MAP, 06 ECT, 07 TPS, 0Eh = 14 idle valve, 14h = 20 ELD ...), 00 = no code. Named from the P30 type's table at 0x6C99; traced again in this ROM's code and read in the emulator (build/emu/cover-p28). Values shown as stored.
 
 ## In the code
 

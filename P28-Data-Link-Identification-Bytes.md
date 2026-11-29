@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Shape | 3 bytes |
+| Shape | grid, 1 x 3 bytes |
 | Units | as stored |
 | How sure | Low |
 

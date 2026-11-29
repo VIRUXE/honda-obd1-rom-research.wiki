@@ -2,11 +2,11 @@
 
 | | |
 |---|---|
-| Shape | grid, 7 x 2 words |
-| Units | per column: Idle target (RPM): RPM; Error threshold (µs per rev): µs per rev |
+| Shape | curve, 7 points of breakpoint byte + word (breakpoints: as stored) |
+| Units | µs per rev (shown = stored x 32) |
 | How sure | High |
 
-Values: crank period error word (units of 0CAh): with the speed above target by more than this and countdown 29Ah running, the gain set 6993h (Vehicle Moving or RPM High) is used. Stock 01EDh at 620 rpm and below, 0159h at 750, 012Bh at 810, C9h at 1000, 48h at 1700 and above. Breakpoints: idle target crank period, word 25Ch (rpm = 1875000 / value); 7 points of (word x, word y). Values shown as stored.
+The last entry, a period of 0, is the end mark of the list; TunerPro shows its speed as -2147483648. Values: crank period error word (units of 0CAh): with the speed above target by more than this and countdown 29Ah running, the gain set 6993h (Vehicle Moving or RPM High) is used. Stock 01EDh at 620 rpm and below, 0159h at 750, 012Bh at 810, C9h at 1000, 48h at 1700 and above. Breakpoints: idle target crank period, word 25Ch (rpm = 1875000 / value); 7 points of (word x, word y).
 
 ## In the code
 

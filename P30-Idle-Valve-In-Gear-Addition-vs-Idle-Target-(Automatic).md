@@ -2,11 +2,11 @@
 
 | | |
 |---|---|
-| Shape | grid, 5 x 2 words |
-| Units | per column: Idle target (RPM): RPM; Opening (%): % |
+| Shape | curve, 5 points of breakpoint byte + word (breakpoints: as stored) |
+| Units | % (shown = stored / 163.83) |
 | How sure | High |
 
-Values: 5 pairs of little-endian words (target period descending, value): idle valve opening word (same units as the valve command 25Ch, which is limited to 3FFFh). Breakpoints: idle target crank period, word 258h (rpm = 1875000 / value). Values shown as stored.
+The last entry, a period of 0, is the end mark of the list; TunerPro shows its speed as -2147483648. Values: 5 pairs of little-endian words (target period descending, value): idle valve opening word (same units as the valve command 25Ch, which is limited to 3FFFh). Breakpoints: idle target crank period, word 258h (rpm = 1875000 / value).
 
 ## In the code
 

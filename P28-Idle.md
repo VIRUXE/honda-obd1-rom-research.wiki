@@ -12,9 +12,9 @@ The 61 tables of the category "Idle" in `obd1-p28.xdf`. All categories: [[P28 ty
 | `0x68E0` | [[P28 Idle Speed vs Coolant Temperature (After Start)|P28-Idle-Speed-vs-Coolant-Temperature-(After-Start)]] | RPM (shown = 1875000 / stored) | Hand-named, read from the code |
 | `0x6911` | [[P28 Off-Idle Engine Speed vs Coolant, Lower (After Start)|P28-Off-Idle-Engine-Speed-vs-Coolant,-Lower-(After-Start)]] | RPM (low-cam rpm code) | Medium, carried from the P30 type |
 | `0x691F` | [[P28 Off-Idle Engine Speed vs Coolant, Upper (After Start)|P28-Off-Idle-Engine-Speed-vs-Coolant,-Upper-(After-Start)]] | RPM (low-cam rpm code) | Medium, carried from the P30 type |
-| `0x692D` | [[P28 Idle Feedback Small Error Limit vs Target (Below Target)|P28-Idle-Feedback-Small-Error-Limit-vs-Target-(Below-Target)]] | per column: Idle target (RPM): RPM; Error limit (µs per rev): µs per rev | High |
-| `0x6949` | [[P28 Idle Feedback Small Error Limit vs Target (Above Target)|P28-Idle-Feedback-Small-Error-Limit-vs-Target-(Above-Target)]] | per column: Idle target (RPM): RPM; Error limit (µs per rev): µs per rev | High |
-| `0x6965` | [[P28 Idle Feedback High Speed Error Threshold vs Idle Target|P28-Idle-Feedback-High-Speed-Error-Threshold-vs-Idle-Target]] | per column: Idle target (RPM): RPM; Error threshold (µs per rev): µs per rev | High |
+| `0x692D` | [[P28 Idle Feedback Small Error Limit vs Target (Below Target)|P28-Idle-Feedback-Small-Error-Limit-vs-Target-(Below-Target)]] | µs per rev (shown = stored x 32) | High |
+| `0x6949` | [[P28 Idle Feedback Small Error Limit vs Target (Above Target)|P28-Idle-Feedback-Small-Error-Limit-vs-Target-(Above-Target)]] | µs per rev (shown = stored x 32) | High |
+| `0x6965` | [[P28 Idle Feedback High Speed Error Threshold vs Idle Target|P28-Idle-Feedback-High-Speed-Error-Threshold-vs-Idle-Target]] | µs per rev (shown = stored x 32) | High |
 | `0x6981` | [[P28 Idle Feedback Gains (Small RPM Error)|P28-Idle-Feedback-Gains-(Small-RPM-Error)]] | % per ms (shown = stored x 100 / 65536 / 16383 / 0.032) | High, carried from the P30 type |
 | `0x6987` | [[P28 Idle Feedback Gains (Large RPM Error)|P28-Idle-Feedback-Gains-(Large-RPM-Error)]] | % per ms (shown = stored x 100 / 65536 / 16383 / 0.032) | High, carried from the P30 type |
 | `0x698D` | [[P28 Idle Feedback Gains (After Start, RPM Above Target)|P28-Idle-Feedback-Gains-(After-Start,-RPM-Above-Target)]] | % per ms (shown = stored x 100 / 65536 / 16383 / 0.032) | Medium, carried from the P30 type |
@@ -57,9 +57,9 @@ The 61 tables of the category "Idle" in `obd1-p28.xdf`. All categories: [[P28 ty
 | `0x6BC2` | [[P28 Idle Valve Barometric Correction Factor|P28-Idle-Valve-Barometric-Correction-Factor]] | (shown = stored / 128) | High, carried from the P30 type |
 | `0x6BC6` | [[P28 Idle Valve Altitude Air Reference vs Coolant (Manual)|P28-Idle-Valve-Altitude-Air-Reference-vs-Coolant-(Manual)]] | % (shown = stored / 163.83) | Medium, carried from the P30 type |
 | `0x6BE1` | [[P28 Idle Valve Altitude Air Reference vs Coolant (Automatic)|P28-Idle-Valve-Altitude-Air-Reference-vs-Coolant-(Automatic)]] | % (shown = stored / 163.83) | Medium, carried from the P30 type |
-| `0x6BFC` | [[P28 Idle Valve Target Current vs Valve Command|P28-Idle-Valve-Target-Current-vs-Valve-Command]] | per column: Valve command (%): %; Target current (V at the sense input): V | High, carried from the P30 type |
-| `0x6C1C` | [[P28 Idle Valve Current Sense Scale vs PWM On-Time|P28-Idle-Valve-Current-Sense-Scale-vs-PWM-On-Time]] | per column: On-time (µs): µs; Factor: stored/32768 | High, carried from the P30 type |
-| `0x6CFC` | [[P28 Idle Ignition Correction vs Speed Error (Below Target)|P28-Idle-Ignition-Correction-vs-Speed-Error-(Below-Target)]] | per column: Speed error (µs per rev): µs per rev; Correction (degrees): ° | High, carried from the P30 type |
-| `0x6D0C` | [[P28 Idle Ignition Correction vs Speed Error (Above Target)|P28-Idle-Ignition-Correction-vs-Speed-Error-(Above-Target)]] | per column: Speed error (µs per rev): µs per rev; Correction (degrees): ° | High, carried from the P30 type |
+| `0x6BFC` | [[P28 Idle Valve Target Current vs Valve Command|P28-Idle-Valve-Target-Current-vs-Valve-Command]] | V (shown = stored x 5 / 65536) | High, carried from the P30 type |
+| `0x6C1C` | [[P28 Idle Valve Current Sense Scale vs PWM On-Time|P28-Idle-Valve-Current-Sense-Scale-vs-PWM-On-Time]] | (shown = stored / 32768) | High, carried from the P30 type |
+| `0x6CFC` | [[P28 Idle Ignition Correction vs Speed Error (Below Target)|P28-Idle-Ignition-Correction-vs-Speed-Error-(Below-Target)]] | ° (shown = stored / 4) | High, carried from the P30 type |
+| `0x6D0C` | [[P28 Idle Ignition Correction vs Speed Error (Above Target)|P28-Idle-Ignition-Correction-vs-Speed-Error-(Above-Target)]] | ° (shown = stored / 4) | High, carried from the P30 type |
 | `0x794D` | [[P28 Dashpot Step Gear Factor (Manual)|P28-Dashpot-Step-Gear-Factor-(Manual)]] | (shown = stored / 128) | Hand-named, read from the code |
 | `0x7E11` | [[P28 Idle Valve Base Opening Addition vs Coolant|P28-Idle-Valve-Base-Opening-Addition-vs-Coolant]] | % (shown = stored / 163.83) | Hand-named, read from the code |

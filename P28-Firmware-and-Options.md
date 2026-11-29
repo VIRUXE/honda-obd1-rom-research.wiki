@@ -1,8 +1,11 @@
-The 33 tables of the category "Firmware and Options" in `obd1-p28.xdf`. All categories: [[P28 type tables|P28-type-tables]].
+The 36 tables of the category "Firmware and Options" in `obd1-p28.xdf`. All categories: [[P28 type tables|P28-type-tables]].
 
 | Address | Table | Units | How sure |
 |---|---|---|---|
-| `0x60E5` | [[P28 Adjuster Input Option Bits|P28-Adjuster-Input-Option-Bits]] | as stored | Medium, carried from the P30 type |
+| `0x60E5` | [[P28 Adjuster Option: Trim from Analog Input 3C2h|P28-Adjuster-Option-Trim-from-Analog-Input-3C2h]] | on / off | Hand-named, read from the code |
+| `0x60E5` | [[P28 Adjuster Option: Adjuster from Input 3CCh|P28-Adjuster-Option-Adjuster-from-Input-3CCh]] | on / off | Hand-named, read from the code |
+| `0x60E5` | [[P28 Adjuster Option: Trim 2F1h from Input 3CBh|P28-Adjuster-Option-Trim-2F1h-from-Input-3CBh]] | on / off | Hand-named, read from the code |
+| `0x60E5` | [[P28 Adjuster Option: Idle Valve Offset from Input 3CBh|P28-Adjuster-Option-Idle-Valve-Offset-from-Input-3CBh]] | on / off | Hand-named, read from the code |
 | `0x60EA` | [[P28 Ignore Gearbox Variant Strap (Use Alternate Strap Bit)|P28-Ignore-Gearbox-Variant-Strap-(Use-Alternate-Strap-Bit)]] | on / off | Medium |
 | `0x60ED` | [[P28 Load Ignition Retard Enable (Moving, Above 1750 rpm)|P28-Load-Ignition-Retard-Enable-(Moving,-Above-1750-rpm)]] | on / off | Medium, carried from the P30 type |
 | `0x60EE` | [[P28 Part-Load Fuel Map Extended Region Enable|P28-Part-Load-Fuel-Map-Extended-Region-Enable]] | on / off | Low, carried from the P30 type |
@@ -10,7 +13,7 @@ The 33 tables of the category "Firmware and Options" in `obd1-p28.xdf`. All cate
 | `0x60F3` | [[P28 Shift-Up Indicator by Variant Strap Enable|P28-Shift-Up-Indicator-by-Variant-Strap-Enable]] | on / off | Medium, carried from the P30 type |
 | `0x60F4` | [[P28 Specification Code 20h Select|P28-Specification-Code-20h-Select]] | on / off | Medium |
 | `0x60F5` | [[P28 Specification Code 02h Select|P28-Specification-Code-02h-Select]] | on / off | Medium |
-| `0x60F6` | [[P28 Serial Data Idle Valve Byte Half Scale|P28-Serial-Data-Idle-Valve-Byte-Half-Scale]] | as stored | Medium |
+| `0x60F6` | [[P28 Serial Data Idle Valve Byte Half Scale|P28-Serial-Data-Idle-Valve-Byte-Half-Scale]] | on / off | Hand-named, read from the code |
 | `0x60F8` | [[P28 Individual Cylinder Fuel Trim Enable|P28-Individual-Cylinder-Fuel-Trim-Enable]] | on / off | High |
 | `0x60FB` | [[P28 Test Mode|P28-Test-Mode]] | on / off | Medium |
 | `0x60FE` | [[P28 Debug Mode: Calibration Set Select (O2/Idle Tables)|P28-Debug-Mode-Calibration-Set-Select-(O2-Idle-Tables)]] | on / off | Medium |

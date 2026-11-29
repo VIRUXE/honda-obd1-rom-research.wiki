@@ -28,7 +28,7 @@ The 36 tables of the category "Automatic Gearbox" in `obd1-p28.xdf`. All categor
 | `0x66BE` | [[P28 A/T Torque Reduction Ignition Factor vs Road Speed|P28-A-T-Torque-Reduction-Ignition-Factor-vs-Road-Speed]] | (shown = stored / 256) | Medium |
 | `0x66C6` | [[P28 A/T Torque Reduction Ignition Recovery Step vs Speed|P28-A-T-Torque-Reduction-Ignition-Recovery-Step-vs-Speed]] | as stored | Medium |
 | `0x6AE2` | [[P28 Idle Valve In-Gear Addition vs Coolant Temp (Automatic)|P28-Idle-Valve-In-Gear-Addition-vs-Coolant-Temp-(Automatic)]] | % (shown = stored / 163.83) | High, carried from the P30 type |
-| `0x6AFD` | [[P28 Idle Valve In-Gear Addition vs Idle Target (Automatic)|P28-Idle-Valve-In-Gear-Addition-vs-Idle-Target-(Automatic)]] | per column: Idle target (RPM): RPM; Opening (%): % | High, carried from the P30 type |
+| `0x6AFD` | [[P28 Idle Valve In-Gear Addition vs Idle Target (Automatic)|P28-Idle-Valve-In-Gear-Addition-vs-Idle-Target-(Automatic)]] | % (shown = stored / 163.83) | High, carried from the P30 type |
 | `0x6C3C` | [[P28 Shift-Up Indicator Condition Thresholds (Vacuum)|P28-Shift-Up-Indicator-Condition-Thresholds-(Vacuum)]] | kPa (shown = stored x 0.36105) | Medium |
 | `0x6C44` | [[P28 Shift-Up Indicator Condition Thresholds (Manifold Pressure)|P28-Shift-Up-Indicator-Condition-Thresholds-(Manifold-Pressure)]] | kPa (shown = stored x 0.36105 + 11.43) | Medium |
 | `0x6C46` | [[P28 Shift-Up Indicator Condition Thresholds (Throttle)|P28-Shift-Up-Indicator-Condition-Thresholds-(Throttle)]] | V (shown = stored x 5 / 256) | Medium |

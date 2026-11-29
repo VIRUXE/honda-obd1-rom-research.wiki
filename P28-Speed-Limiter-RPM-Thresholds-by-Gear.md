@@ -1,12 +1,12 @@
-**obd1-p28.xdf**, category [[P28 Limits|P28-Limits]]. Address `0x64A9` in `304stock.bin (ROM number 304)`.
+**obd1-p28.xdf**, category [[P28 Limits|P28-Limits]]. Address `0x64AB` in `304stock.bin (ROM number 304)`.
 
 | | |
 |---|---|
-| Shape | grid, 6 x 2 bytes |
+| Shape | grid, 5 x 2 bytes |
 | Units | RPM (low-cam rpm code) |
 | How sure | Medium |
 
-Values: 6 byte pairs indexed by the detected gear 251h (0..5): byte 0 = low-cam rpm code used while flag 234h.3 is set, byte 1 = code used while it is clear; the flag is set when the code is below the engine speed 238h. Stock 02h/01h for gear 0, FFh/FFh (never) for the rest.
+Read at 0x4817 as the table at 0x64A9 indexed by gear index 251h x 2; gear index 0 would be its first two bytes, 0x64A9 and 0x64AA, which are the Ramp Slope word of Rev Limit Cut (High Cam). Values: 6 byte pairs indexed by the detected gear 251h (0..5): byte 0 = low-cam rpm code used while flag 234h.3 is set, byte 1 = code used while it is clear; the flag is set when the code is below the engine speed 238h. Stock 02h/01h for gear 0, FFh/FFh (never) for the rest.
 
 ## In the code
 

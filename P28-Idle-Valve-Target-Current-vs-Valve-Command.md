@@ -2,11 +2,11 @@
 
 | | |
 |---|---|
-| Shape | grid, 8 x 2 words |
-| Units | per column: Valve command (%): %; Target current (V at the sense input): V |
+| Shape | curve, 8 points of breakpoint byte + word (breakpoints: as stored) |
+| Units | V (shown = stored x 5 / 65536) |
 | How sure | High, carried from the P30 type |
 
-The layout and the labels of the rows and columns are those found in the P30 type's code. Values: target coil current word 25Ah; 8 entries of (command word, current word), low byte first. Breakpoints: idle valve command word 25Ch (0..3FFFh). Carried from the table at 0x6968 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's. Values shown as stored.
+Values: target coil current word 25Ah; 8 entries of (command word, current word), low byte first. Breakpoints: idle valve command word 25Ch (0..3FFFh). Carried from the table at 0x6968 of the P30 type, whose code this was read from (the tables were paired by code 6, order, bytes 100%); the RAM addresses named are that ROM's.
 
 ## In the code
 

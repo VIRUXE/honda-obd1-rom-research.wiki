@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| Shape | grid, 7 x 2 words |
-| Units | per column: Idle target (RPM): RPM; Error limit (µs per rev): µs per rev |
+| Shape | curve, 7 points of breakpoint byte + word (breakpoints: as stored) |
+| Units | µs per rev (shown = stored x 32) |
 | How sure | Hand-named, read from the code |
 
 Seven points of two words (0x2F60 to 0x2F69, lookup at 0x4EFE): the idle target as a crank period (rpm = 1875000 / word), falling from FFFFh, and the speed error at or below which the small-error gains are used. Among the instructions (0x5D4C) in the ROM with number 230; the P28 type keeps it at 0x692D.

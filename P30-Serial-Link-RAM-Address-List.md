@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Shape | grid, 16 x 8 words |
+| Shape | grid, 128 x 1 words |
 | Units | as stored |
 | How sure | High |
 

@@ -135,6 +135,16 @@ tp_live.py tree | open <item title> | view <item title> <out.png> | shot <out.pn
 
 Starts a second TunerPro on a Windows desktop that is never shown, with its own settings folder and copies of the definition and the bin (in `build/live`). It drives TunerPro by posting window messages only: it never moves the real pointer or presses real keys, and a TunerPro you have open is not touched. With it you can list the parameter tree, open an item, take a picture of it, type into it and run menu commands. The checks on [[Using-the-definitions]] were made this way.
 
+## The wiki
+
+### `wiki_tables.py`
+
+```
+python -B wiki_tables.py
+```
+
+Makes the reference pages of this wiki from the definition files: an index page per firmware type and one page per category (P30-Fuel, P30-Idle, ...), and the reference part of the sidebar. The wiki's pages are kept in the repository under `docs/wiki/`; after a change, run the script, commit, and copy the committed pages to the wiki.
+
 ## Repeating the whole work
 
 From the repository's README:

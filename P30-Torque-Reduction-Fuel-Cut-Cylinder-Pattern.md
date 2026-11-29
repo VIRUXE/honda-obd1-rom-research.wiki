@@ -14,6 +14,6 @@ Values: 6 bytes, one per request level 2..7 (index = level - 2). Each byte is a 
 
 ## In the emulator
 
-Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 10 configurations tried.
+With its values raised by a quarter: injector time +91 % at cruise rich (torque reduction level-2 set-up drive) and +91 % at cruise lean (torque reduction level-2 set-up drive) (and in 4 more legs); dwell -10 % at full throttle (torque reduction level-2 set-up drive) and -9 % at cruise lean (torque reduction level-2 set-up drive) (and in 4 more legs). The code read this table only with torque reduction requested at level 2.
 
 The same table in the other firmware type: [[P28 Torque Reduction Fuel Cut Cylinder Pattern|P28-Torque-Reduction-Fuel-Cut-Cylinder-Pattern]].

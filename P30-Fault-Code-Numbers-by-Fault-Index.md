@@ -14,6 +14,6 @@ LCB A,tbl\_6c99[ACC] with A = fault index r7 at 4A62 gives r6, the number passed
 
 ## In the emulator
 
-Changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only without an electrical load detector.
+Changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with torque reduction and the knock failsafe, with the knock sensor on and no knock board, with the knock sensor on, no knock board and VTEC off, with the knock sensor on, no knock board and the low-cam failsafe table raised, with a coolant sensor fault.
 
 The same table in the other firmware type: [[P28 Fault Code Numbers by Fault Index|P28-Fault-Code-Numbers-by-Fault-Index]].

@@ -14,6 +14,6 @@ Values: pairs (rpm code, factor byte); factor / 128 multiplies the alternator FR
 
 ## In the emulator
 
-Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 10 configurations tried.
+With its values raised by a quarter: idle valve duty +0.8 points at load (no-ELD strap set-up drive) and +0.8 points at cruise rich (no-ELD strap set-up drive) (and in 7 more legs). The code read this table only with the no-ELD strap set, with the torque reduction input switched on, with torque reduction requested at level 2, with torque reduction and the knock failsafe.
 
 The same table in the other firmware type: [[P28 Alternator Load Speed Factor (No ELD, Idle Target High)|P28-Alternator-Load-Speed-Factor-(No-ELD,-Idle-Target-High)]].

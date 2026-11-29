@@ -14,6 +14,6 @@ Values: 5 pairs of little-endian words (target period descending, value): idle v
 
 ## In the emulator
 
-With its values raised by a quarter: idle valve duty +1.9 points at kick down (automatic drive) and +1.8 points at cruise 100 (automatic drive) (and in 6 more legs). The code read this table only with the automatic gearbox.
+With its values raised by a quarter: idle valve duty +1.9 points at kick down (automatic drive) and +1.8 points at cruise 100 (automatic drive) (and in 6 more legs). The code read this table only with the automatic gearbox, with EGR switched on and its thresholds in the code opened, with the EGR test command forced, in a stall test at part throttle.
 
 The same table in the other firmware type: [[P28 Idle Valve In-Gear Addition vs Idle Target (Automatic)|P28-Idle-Valve-In-Gear-Addition-vs-Idle-Target-(Automatic)]].

@@ -14,6 +14,6 @@ int\_serial\_rx 0211..0225: index = tx byte counter r5 (37Dh, 3 for the first da
 
 ## In the emulator
 
-Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 10 configurations tried.
+Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 21 configurations tried.
 
 The same table in the other firmware type: [[P28 Serial Link RAM Address List|P28-Serial-Link-RAM-Address-List]].

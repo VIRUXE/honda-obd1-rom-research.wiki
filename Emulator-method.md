@@ -94,13 +94,14 @@ The same profiles measure how often each part of the code runs. Dividing an inst
 
 ## What was not run
 
-- 24 P30 tables were never read by the code in any of the ten set-ups (EGR, torque reduction, the "No ELD" variants and a few others). Their names rest on the code alone. [[Status-and-limits]] lists them.
+- 24 P30 tables were never read in the first ten set-ups. A second round of set-ups reached all but the serial link's list and one run of filler; [[Status and limits|Status-and-limits]] lists them and what they corrected.
 - The P28 type runs in the emulator too. Its surveys, with the same drives and car settings as the P30 type's, were started on 2026-11-29 and are not yet read. The P28-type definition has no emulator notes yet.
+
+## Where a table's value goes
+
+`hondaecu-cli record --table-reads <file>` writes, for every leg, which instruction read which byte of the tables (`--table-range`, default `6000-7FFF`), how often, and the RAM byte the value was stored to. The destination is found by the stack: a lookup routine reads the table deeper in the stack than its caller, so the first RAM write once the stack is back at the caller's level is where the caller kept the result. Writes to the register bank, the pointing registers (X1, X2, DP, USP live in RAM, and stepping through a table writes them) and the stack are left out. On ROM 230 over the warm drive it gives, each alone, the tip-in decay tables as stored to 1E6h and 1E8h, the dwell tables to 24Ah and 24Bh, the MAP rise gain to 173h and the drop-catch window to 294h, which are what the code says.
 
 ## What is left to try
 
-[[Units and clocks|Units-and-clocks]] lists three next steps:
-
-1. **Measure units directly.** Change a table by a known amount and measure the output that moves (dwell in microseconds, injector microseconds per count, idle valve duty, the length of a decay). A second, smaller change would show whether the response is linear.
-2. **Trace reads in the emulator.** A `record` option that logs every read of an address range, with the instruction and the RAM the value is then stored to, would make the hand tracing of uses mechanical.
-3. **Sweep inputs.** A drive that ramps one input slowly shows where a threshold acts. Comparing that point with the stored value calibrates the lock-up, drop-catch, EGR and gear thresholds.
+1. **Sweep inputs.** A drive that ramps one input slowly shows where a threshold acts. Comparing that point with the stored value calibrates the lock-up, drop-catch, EGR and gear thresholds.
+2. **Serial requests.** The serial link's address list is read only when a tester asks for data; `record` would need to send serial requests to reach it.

@@ -14,6 +14,6 @@ Values: 9 triplets (temperature byte, little-endian word): idle valve opening wo
 
 ## In the emulator
 
-Changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox.
+Changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox, with EGR switched on and its thresholds in the code opened, with the EGR test command forced, in a stall test at part throttle.
 
 The same table in the other firmware type: [[P28 Idle Valve In-Gear Addition vs Coolant Temp (Automatic)|P28-Idle-Valve-In-Gear-Addition-vs-Coolant-Temp-(Automatic)]].

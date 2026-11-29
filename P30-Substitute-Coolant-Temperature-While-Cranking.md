@@ -14,6 +14,6 @@ Values: 5 coolant temperature sensor bytes, indexed by countdown timer 2BAh / 20
 
 ## In the emulator
 
-Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 10 configurations tried.
+With its values raised by a quarter: injector time +12 % at cranking 2 (coolant fault drive) and +12 % at cranking (coolant fault drive) (and in 4 more legs); idle valve duty +0.9 points at cranking 2 (coolant fault drive) and +0.8 points at cranking (coolant fault drive). The code read this table only with a coolant sensor fault.
 
 The same table in the other firmware type: [[P28 Substitute Coolant Temperature While Cranking|P28-Substitute-Coolant-Temperature-While-Cranking]].

@@ -14,6 +14,6 @@ Inside the block gated by 116h.7 (option byte 6009, EGR system, off in stock) an
 
 ## In the emulator
 
-Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 10 configurations tried.
+Changing it changed no output in the warm, cold, automatic, second warm and EGR test-command set-up drives. The code read this table only with the EGR test command forced.
 
 The same table in the other firmware type: [[P28 EGR Valve Command vs RPM (Test Mode)|P28-EGR-Valve-Command-vs-RPM-(Test-Mode)]].

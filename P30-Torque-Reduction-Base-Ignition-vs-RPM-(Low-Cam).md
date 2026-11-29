@@ -14,6 +14,6 @@ Values: base ignition byte that replaces the map value in 244h (map scale, byte 
 
 ## In the emulator
 
-Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 10 configurations tried.
+With its values raised by a quarter: spark -10.9° at cruise rich (torque reduction level-2 set-up drive) and -10.9° at cruise lean (torque reduction level-2 set-up drive) (and in 4 more legs); dwell -3 % at load (torque reduction level-2 set-up drive) and -2 % at tip in (torque reduction level-2 set-up drive) (and in 3 more legs). The code read this table only with torque reduction requested at level 2.
 
 The same table in the other firmware type: [[P28 Torque Reduction Base Ignition vs RPM (Low Cam)|P28-Torque-Reduction-Base-Ignition-vs-RPM-(Low-Cam)]].

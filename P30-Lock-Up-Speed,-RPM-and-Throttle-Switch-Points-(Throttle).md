@@ -14,4 +14,4 @@ Values: 19 pairs (clear threshold, set threshold): pairs 0-7 road speed km/h for
 
 ## In the emulator
 
-With its values raised by a quarter: output lock-up high 48 to 61 % of the time at lift off (automatic drive). The code read this table only with the automatic gearbox.
+With its values raised by a quarter: output lock-up high 48 to 61 % of the time at lift off (automatic drive). The code read this table only with the automatic gearbox, in a stall test at part throttle.

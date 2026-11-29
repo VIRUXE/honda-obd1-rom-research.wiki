@@ -14,6 +14,6 @@ Values: 4 little-endian 8.8 fixed-point words, same layout as the manual table. 
 
 ## In the emulator
 
-Changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox.
+Changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox, in a stall test at part throttle.
 
 The same table in the other firmware type: [[P28 After-Start Enrichment Decay Rates (Auto, In Gear)|P28-After-Start-Enrichment-Decay-Rates-(Auto,-In-Gear)]].

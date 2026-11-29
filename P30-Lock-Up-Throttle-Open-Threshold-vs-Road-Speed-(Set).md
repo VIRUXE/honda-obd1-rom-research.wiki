@@ -14,6 +14,6 @@ Values: scaled throttle counts (0BCh) above the learned closed position [311h]. 
 
 ## In the emulator
 
-Changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox.
+Changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox, in a stall test at part throttle.
 
 The same table in the other firmware type: [[P28 Lock-Up Throttle Open Threshold vs Road Speed (Set)|P28-Lock-Up-Throttle-Open-Threshold-vs-Road-Speed-(Set)]].

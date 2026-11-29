@@ -14,6 +14,6 @@ Values: fuel factor, byte / 256 (FFh = no reduction); 7 pairs for VCAL 0 in the 
 
 ## In the emulator
 
-Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 10 configurations tried.
+With its values raised by a quarter: injector time -25 % at load (torque reduction level-2 set-up drive) and -24 % at tip in (torque reduction level-2 set-up drive) (and in 4 more legs). The code read this table only with torque reduction requested at level 2.
 
 The same table in the other firmware type: [[P28 Torque Reduction Fuel Factor vs MAP|P28-Torque-Reduction-Fuel-Factor-vs-MAP]].

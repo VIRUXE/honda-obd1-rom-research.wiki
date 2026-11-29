@@ -14,4 +14,4 @@ Values: ignition retard, byte / 4 deg, stored in 23Bh; stock all FFh (unused). T
 
 ## In the emulator
 
-Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 10 configurations tried.
+Changing it changed no output in the warm, cold, automatic, second warm and torque reduction and knock failsafe set-up drives. The code read this table only with the torque reduction input switched on, with torque reduction and the knock failsafe.

@@ -6,7 +6,7 @@
 | Units | (shown = stored / 128) |
 | How sure | High |
 
-Values: fuel factor, byte / 128 (stock all 80h = 1.0), multiplied into the open-loop enrichment only while the knock retard 243h is 0Ch (3 degrees) or more (0x1712 to 0x173A). Breakpoints: engine speed (linear rpm code 0AAh, 35.21 rpm per step).
+Values: fuel factor, byte / 128 (stock all 80h = 1.0), multiplied into the open-loop enrichment once the knock retard 243h reaches 15h (5.25 degrees), until it falls below 0Ch (3 degrees) (0x1712 to 0x173A; thresholds at 0x1714 to 0x1722, confirmed in the emulator). Breakpoints: engine speed (linear rpm code 0AAh, 35.21 rpm per step).
 
 ## In the code
 
@@ -14,6 +14,6 @@ Values: fuel factor, byte / 128 (stock all 80h = 1.0), multiplied into the open-
 
 ## In the emulator
 
-Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 10 configurations tried.
+With its values raised by a quarter: injector time +14 % at lift off (knock failsafe set-up drive) and +3 % at full throttle (knock failsafe set-up drive). The code read this table only with torque reduction and the knock failsafe, with the knock sensor on and no knock board.
 
 The same table in the other firmware type: [[P28 Open Loop Enrichment Knock Multiplier vs RPM (High Cam)|P28-Open-Loop-Enrichment-Knock-Multiplier-vs-RPM-(High-Cam)]].

@@ -14,6 +14,6 @@ Selected at 2F58 while timer 2D6h is non-zero; 2D6h is loaded with 8 at 295F whe
 
 ## In the emulator
 
-Changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox.
+Changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox, in a stall test at part throttle.
 
 The same table in the other firmware type: [[P28 Idle Feedback Gains (After Brake Release)|P28-Idle-Feedback-Gains-(After-Brake-Release)]].

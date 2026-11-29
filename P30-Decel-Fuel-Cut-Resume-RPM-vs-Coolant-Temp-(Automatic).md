@@ -14,6 +14,6 @@ Same use as 632D (17Ah, read at 1783); 3EF6 selects it when the automatic flag 2
 
 ## In the emulator
 
-With its values raised by a quarter: fuel cut stop 3370 resume 911 became stop 3370 resume 1075 rpm at lift off (automatic drive); number of injections 38 to 58 at lift off (automatic drive). The code read this table only with the automatic gearbox.
+With its values raised by a quarter: fuel cut stop 3370 resume 911 became stop 3370 resume 1075 rpm at lift off (automatic drive); number of injections 38 to 58 at lift off (automatic drive). The code read this table only with the automatic gearbox, with EGR switched on and its thresholds in the code opened, with the EGR test command forced, in a stall test at part throttle.
 
 The same table in the other firmware type: [[P28 Decel Fuel Cut Resume RPM vs Coolant Temp (Automatic)|P28-Decel-Fuel-Cut-Resume-RPM-vs-Coolant-Temp-(Automatic)]].

@@ -14,6 +14,6 @@ Values: triplets (load byte, little-endian word): idle valve opening word (same 
 
 ## In the emulator
 
-Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 10 configurations tried.
+With its values raised by a quarter: idle valve duty +0.4 points at idle (no-ELD strap set-up drive). The code read this table only with the no-ELD strap set, with the torque reduction input switched on, with torque reduction requested at level 2, with torque reduction and the knock failsafe.
 
 The same table in the other firmware type: [[P28 Idle Valve Alternator Load Addition (No ELD, Target High)|P28-Idle-Valve-Alternator-Load-Addition-(No-ELD,-Target-High)]].

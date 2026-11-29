@@ -10,6 +10,6 @@ Degrees of ignition taken out for each row of the low-cam maps when knock contro
 
 ## In the emulator
 
-Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 10 configurations tried.
+Changing it changed no output in the warm, cold, automatic, second warm and knock failsafe set-up without VTEC drives. The code read this table only with the knock sensor on, no knock board and VTEC off, with the knock sensor on, no knock board and the low-cam failsafe table raised.
 
 The same table in the other firmware type: [[P28 Knock Control Failsafe Retard (Low Cam)|P28-Knock-Control-Failsafe-Retard-(Low-Cam)]].

@@ -10,4 +10,4 @@ Filler, all 00h: the layout found for the table at 0x6548 does not read these by
 
 ## In the emulator
 
-Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 10 configurations tried.
+Changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with torque reduction requested at level 2.

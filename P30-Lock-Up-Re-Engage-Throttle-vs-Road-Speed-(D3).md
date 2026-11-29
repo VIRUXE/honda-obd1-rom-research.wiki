@@ -14,6 +14,6 @@ Values: throttle sensor byte 0B9h below which lock-up is allowed again. Breakpoi
 
 ## In the emulator
 
-Changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox.
+Changing it changed no output in the warm, cold, automatic and second warm drives. The code read this table only with the automatic gearbox, in a stall test at part throttle.
 
 The same table in the other firmware type: [[P28 Lock-Up Re-Engage Throttle vs Road Speed (D3)|P28-Lock-Up-Re-Engage-Throttle-vs-Road-Speed-(D3)]].

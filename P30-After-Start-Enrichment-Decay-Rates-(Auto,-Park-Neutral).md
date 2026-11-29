@@ -14,6 +14,6 @@ Values: 4 little-endian 8.8 fixed-point words, same layout as the manual table. 
 
 ## In the emulator
 
-With its values raised by a quarter: injector time -1 % at after start (automatic drive) and -1 % at idle neutral (automatic drive). The code read this table only with the automatic gearbox.
+With its values raised by a quarter: injector time -1 % at after start (automatic drive) and -1 % at idle neutral (automatic drive). The code read this table only with the automatic gearbox, with EGR switched on and its thresholds in the code opened, with the EGR test command forced, in a stall test at part throttle.
 
 The same table in the other firmware type: [[P28 After-Start Enrichment Decay Rates (Auto, Park/Neutral)|P28-After-Start-Enrichment-Decay-Rates-(Auto,-Park-Neutral)]].

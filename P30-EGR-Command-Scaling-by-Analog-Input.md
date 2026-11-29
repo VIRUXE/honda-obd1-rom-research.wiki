@@ -14,6 +14,6 @@ Values: 5 bytes, factor = byte / 128, indexed by (analog sample 3C4h + 1Fh) / 64
 
 ## In the emulator
 
-Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 10 configurations tried.
+Changing it changed no output in the warm, cold, automatic, second warm and EGR set-up drives. The code read this table only with EGR switched on and its thresholds in the code opened.
 
 The same table in the other firmware type: [[P28 EGR Command Scaling by Analog Input|P28-EGR-Command-Scaling-by-Analog-Input]].

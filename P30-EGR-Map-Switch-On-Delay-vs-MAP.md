@@ -14,6 +14,6 @@ Values: delay in passes of the engine calculation (counted down once per pass at
 
 ## In the emulator
 
-Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 10 configurations tried.
+With its values raised by a quarter: spark +30.9° at cruise 3 (EGR set-up drive) and +4.4° at cruise 2 (EGR set-up drive) (and in 1 more leg); fuel cut - became stop 2500 rpm at cruise 3 (EGR set-up drive); number of injections 252 to 196 at cruise 3 (EGR set-up drive). The code read this table only with EGR switched on and its thresholds in the code opened.
 
 The same table in the other firmware type: [[P28 EGR Map Switch-On Delay vs MAP|P28-EGR-Map-Switch-On-Delay-vs-MAP]].

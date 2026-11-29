@@ -44,37 +44,22 @@ A carried name is only as good as its pairing. Some pairings have already been f
 
 ## What the emulator has and has not checked
 
-**P30 type.** Every item was changed in turn over four drives, and ten set-ups were profiled ([[Emulator-method]]). The code never read the tables below in any of the ten set-ups, so their names rest on the code alone. The README counts 24 such tables. The emulator notes file has 27 entries with this sentence, because some entries are parts of one table, or filler.
+**P30 type.** Every item was changed in turn over four drives, and ten set-ups were profiled ([[Emulator method|Emulator-method]]). Those left 27 entries (24 tables, with parts and filler) that the code never read. A second round of set-ups (`build/emu/cover` in the repository) reached 25 of them: several of this ROM's features are switched off not only by option bytes but by thresholds written into the code, so each set-up changes those too.
 
-| Address | Item (P30 type) | Confidence |
+| Set-up | What it switches on | Tables now read |
 |---|---|---|
-| `0x616A` | Open Loop Enrichment Knock Multiplier vs RPM (Low Cam) | High |
-| `0x6176` | Open Loop Enrichment Knock Multiplier vs RPM (High Cam) | High |
-| `0x640B` | EGR Valve Command vs RPM (Test Mode) | Medium |
-| `0x6417` | EGR Command Scaling by Analog Input | Low |
-| `0x641C` | EGR Map Switch-On Delay vs MAP | Medium |
-| `0x6420` | EGR Map Switch-Off Delay vs MAP | Medium |
-| `0x6548` | Torque Reduction Fuel Factor vs MAP | Medium |
-| `0x6556` | Unused Bytes 6556 to 656D | Filler |
-| `0x656E` | Torque Reduction Ignition Retard vs RPM (Flag 223h.4 Clear) | Medium |
-| `0x659A` | Torque Reduction Ignition Retard vs RPM (Flag 223h.4 Set) | Medium |
-| `0x65C6` | Torque Reduction Fuel Cut Cylinder Pattern | Medium |
-| `0x65E1` | Torque Reduction Base Ignition vs RPM (High Cam) | Medium |
-| `0x660D` | Torque Reduction Base Ignition vs RPM (Low Cam) | Medium |
-| `0x67D2` | Alternator Load Speed Factor (No ELD, Idle Target Low) | High |
-| `0x67DE` | Alternator Load Speed Factor (No ELD, Idle Target High) | High |
-| `0x6820` | Idle Valve Alternator Load Addition (No ELD, Target Low) | High |
-| `0x6832` | Idle Valve Alternator Load Addition (No ELD, Target High) | High |
-| `0x6B07` | A/T Brake Stall Ignition Retard vs Throttle | High |
-| `0x6B1F` | Substitute Coolant Temperature While Cranking | High |
-| `0x6B34` | Knock Control Failsafe Retard (High Cam) | Hand-named |
-| `0x6B48` | Knock Control Failsafe Retard (Low Cam) | Hand-named |
-| `0x6B56` | (end of the low-cam knock failsafe table, start of the serial link list) | - |
-| `0x6B5C` | Serial Link RAM Address List | High |
-| `0x6C5C` | RAM Start-Up Values (1A9h to 1B4h) | High |
-| `0x71D6` | Fuel Map (Low Cam, EGR On) | Hand-named |
-| `0x73DE` | Ignition Map (Low Cam, EGR On) | Hand-named |
-| `0x75DC` | EGR Valve Lift Target Map | Hand-named |
+| EGR | option 6009h, the automatic gearbox strap (216h.3), and the EGR thresholds in the code opened | `0x641C`, `0x6420`, `0x6417`, `0x71D6`, `0x73DE`, `0x75DC` |
+| EGR test command | the same, with the test command forced in the code | `0x640B` |
+| Torque reduction | the request input (216h.5), level 1 and level 2, and with the knock failsafe | `0x656E`, `0x659A`, `0x6548`, `0x65C6`, `0x65E1`, `0x660D` |
+| Knock failsafe | knock control on with no knock board (fault code 24), above about 7320 rpm | `0x6B34`, `0x6B48`, `0x616A`, `0x6176` |
+| No-ELD strap | option 600Fh, so 217h.6 is clear | `0x67D2`, `0x67DE`, `0x6820`, `0x6832` |
+| Stall test | automatic, brake on, in gear, part throttle | `0x6B07` |
+| Coolant fault | the coolant sensor reading out of range while cranking | `0x6B1F` |
+| Plain start-up | (read by the copy loop at `0x2511` through another label) | `0x6C5C` |
+
+What this corrected: the knock enrichment multipliers switch on at a retard of 15h (5.25 degrees) and off below 0Ch, not at 0Ch; the knock failsafe tables act only above about 7320 rpm; the EGR fuel map has its own multiplier row, all 00, so it gives no fuel until that row is set; the EGR ignition map is also used while fault 213h.3 is stored; the EGR lift target map is in volts above the closed position.
+
+Still unread: the serial link's address list (`0x6B56`, `0x6B5C`), read only by the serial receive interrupt, and the emulator's `record` sends no serial requests; and `0x6556`, filler that nothing addresses.
 
 A table that is reached only through another table's address (an index added to a base) can look "never read" in the profiles even when it is read ([[Emulator-method]]).
 

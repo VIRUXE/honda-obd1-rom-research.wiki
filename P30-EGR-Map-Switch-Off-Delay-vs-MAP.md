@@ -14,6 +14,6 @@ Values: delay in passes of the engine calculation, loaded into 387h; stock FFh a
 
 ## In the emulator
 
-Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 10 configurations tried.
+With its values raised by a quarter: injector time +13 % at cruise low v2 (EGR set-up drive) and +8 % at cruise low v (EGR set-up drive) (and in 1 more leg); spark -4.8° at cruise low v2 (EGR set-up drive) and -3.9° at cruise low v (EGR set-up drive) (and in 2 more legs). The code read this table only with EGR switched on and its thresholds in the code opened.
 
 The same table in the other firmware type: [[P28 EGR Map Switch-Off Delay vs MAP|P28-EGR-Map-Switch-Off-Delay-vs-MAP]].

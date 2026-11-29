@@ -14,6 +14,6 @@ Values: ignition retard, byte / 4 deg: 0 at 00h, 15h at 26h, 2Ah at 33h, 40h (16
 
 ## In the emulator
 
-Changing it changed no output in the warm, cold, automatic and second warm drives. The code never read this table in any of the 10 configurations tried.
+With its values raised by a quarter: spark +14.0° at stall ramp (stall drive) and -2.6° at stall 30 (stall drive) (and in 1 more leg). The code read this table only in a stall test at part throttle.
 
 The same table in the other firmware type: [[P28 A/T Brake Stall Ignition Retard vs Throttle|P28-A-T-Brake-Stall-Ignition-Retard-vs-Throttle]].

@@ -14,6 +14,6 @@ Same use as 6190 (1EAh, 18F5); 3F14 selects it when 216h.3 is set.
 
 ## In the emulator
 
-With its values raised by a quarter: injector time +1 % at stop in gear (automatic drive). The code read this table only with the automatic gearbox.
+With its values raised by a quarter: injector time +1 % at stop in gear (automatic drive). The code read this table only with the automatic gearbox, with EGR switched on and its thresholds in the code opened, with the EGR test command forced, in a stall test at part throttle.
 
 The same table in the other firmware type: [[P28 Decel Lean-Out Exit RPM vs Coolant Temp (Automatic)|P28-Decel-Lean-Out-Exit-RPM-vs-Coolant-Temp-(Automatic)]].

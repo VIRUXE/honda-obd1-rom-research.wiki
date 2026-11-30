@@ -11,7 +11,7 @@ The type is that of the program inside the ROM, not the part number: one part nu
 
 ## State
 
-**Every byte of both calibration areas is shown under a name** (2026-11-29). P30 type (230 image): 273 items, 17 of them tables or switches among the instructions. P28 type (304 image): 299 items, 11 of them among the instructions. No placeholder name is left; what is still shown as plain bytes is code-side data (fault tables, injection phase tables, the data link's identification bytes), the whole 6-byte rev limit entries, and filler, all named.
+**Every byte of both calibration areas is shown under a name** (2026-11-29). P30 type (230 image): 273 items (292 on 2026-11-30), 17 of them tables or switches among the instructions. P28 type (304 image): 299 items (312 on 2026-11-30), 11 of them among the instructions. No placeholder name is left; what is still shown as plain bytes is code-side data (fault tables, injection phase tables, the data link's identification bytes), the whole 6-byte rev limit entries, and filler, all named.
 
 How sure the names are: the names files give 97 high, 84 medium and 5 low for the P30 type, 119 high, 102 medium and 5 low for the P28 type; the hand-named items of the extra files were each read from the code. 24 P30 tables were never read by the code in any of the ten emulator set-ups (EGR, torque reduction, the "No ELD" variants and a few others), so their names rest on the code alone. The P28 type runs in the emulator too; its surveys were started on 2026-11-29 (`build/emu/survey-p28.sh`) and are not yet read. Most of its names were carried from the P30 type by pairing the tables, the rest read from its own code.
 
@@ -26,6 +26,16 @@ How sure the names are: the names files give 97 high, 84 medium and 5 low for th
 - TunerPro's own save of the definition (XDF > Save XDF on the copy) writes `version="1.80"` and keeps every element the script writes, which confirms the format.
 - A bin saved from TunerPro with the high-cam rev limit set to 6500 runs in `hondaecu-cli check` as worth burning, with "fuel stops at 6520 rpm" (stock: 7420).
 - Since then, every kind of item the script writes (pairs, triplets, byte and word grids, 20-entry row tables with RPM labels, label axes) was opened in both definitions and looked right.
+- TunerPro sizes the row-name column a little narrower than the longest row name and clips that name on the left (2026-11-30). Row names are written with one leading space, which shows every name in full.
+
+### Shift-up indicator rows, 2026-11-30
+
+The shift-up indicator's 40 road-speed bytes (P30 `0x69BE`, P28 `0x6C52`) were shown as ten rows of four named "Condition 1" to "Condition 10". The code (P30 `0x4649` to `0x4772`, P28 `0x4F65` to `0x5088`) builds the index as a row offset plus gear - 1, and the offsets are 0, 4, 8, 0Ch, 10h, 14h and 18h, then 1Ch and 22h. Those last two take six bytes each, because in 3rd and 4th gear 2 is added when the latches 22Fh.1 and 22Fh.2 are set. So the bytes are seven rows of four gears plus two rows of six, now two items:
+
+- The main table has a row per selection: both coolant and intake reading FFh; normal; coolant FFh; coolant FFh with the calibration-set strap 216h.0; trip peak speed with steady cruise; strap with load (vacuum flag 22Dh.2 set within the countdown); strap with light load.
+- The cruise table has a row each for strap on and strap off, with alternate 3rd and 4th gear entries.
+- Several limits in this code are FFh written into the instructions themselves, not the calibration. The steady-cruise flag 22Eh.7 needs manifold vacuum above FFh, and the peak flag needs a peak road speed above FFh, so neither is ever set. The cruise rows and the peak row are therefore never selected. The coolant rows are selected only at a coolant reading of FFh.
+- With the lamp switched on (`build/emu/opt-shift.bin`, and the P28 `shift` coverage set-up) and the warm drive, the `--table-reads` trace shows every lookup in the strap-with-load row: P30 `0x69D2` to `0x69D5`, P28 `0x6C66` to `0x6C69`. The strap reads on, and the stock hysteresis table, all FFh, keeps 22Dh.2 set.
 
 ### Checking names in the emulator
 

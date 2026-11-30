@@ -2,11 +2,11 @@
 
 | | |
 |---|---|
-| Shape | grid, 10 x 4 bytes |
+| Shape | grid, 7 x 4 bytes |
 | Units | km/h (shown = stored) |
-| How sure | Medium |
+| How sure | High |
 
-The layout and the labels of the rows and columns are those found in the P30 type's code. Values: 40 road-speed bytes (km/h): index = condition offset (0, 4, 8, 0Ch, 10h, 14h, 18h, 1Ch or 22h, chosen from coolant/intake temperature, vacuum flags and 216h.0) + gear - 1 (+2 in two cases); all FFh in stock. Named from the P30 type's table at 0x69BE; traced again in this ROM's code and read in the emulator (build/emu/cover-p28).
+Row names: Clt is coolant, IAT intake air, Strap the calibration-set strap. The road speed above which the shift-up lamp (P0.5) comes on, read at 0x5083: a row per selection, a column per gear (gear 251h; neutral uses Gear 1, 5th reads nothing). The code picks the row: 'Clt+IAT FFh' when coolant 0D9h and intake 0D8h both read FFh; 'Clt FFh' when coolant reads FFh and vacuum flag 22Dh.0 (manifold vacuum 0BEh below set point 1 of the hysteresis table) has been clear for the countdown 2DBh, 'Clt+Strap' the same with calibration-set strap 216h.0 on and peak flag 226h.6 off (while the countdown runs, 'Normal'); with coolant below FFh: 'Strap+Load' when the strap is on and vacuum flag 22Dh.2 was set within the countdown 2DBh, 'Strap+Light' when it was not, 'Normal' with the strap off. 'Peak+Cruise' needs 226h.6 (the trip's peak road speed above FFh) and the steady-cruise flag 22Eh.7, both compared against FFh fixed in the code, so stock code never selects it; the coolant rows only at a coolant reading of FFh. The two cruise rows follow in their own item. All FFh in stock (lamp never lit). In the emulator, with the lamp switched on and a warm drive, every lookup was in the 'Strap+Load' row (0x6C66-0x6C69): the strap reads on, and the stock hysteresis table (all FFh) keeps 22Dh.2 set. Traced at 0x4F65-0x5088. Values: road-speed bytes (km/h) at which the lamp lights; all FFh in stock. Named from the P30 type's table at 0x69BE; traced again in this ROM's code and read in the emulator (build/emu/cover-p28).
 
 ## In the code
 

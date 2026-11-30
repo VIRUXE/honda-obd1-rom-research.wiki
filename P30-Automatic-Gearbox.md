@@ -1,4 +1,4 @@
-The 26 tables of the category "Automatic Gearbox" in `obd1-p30.xdf`. All categories: [[P30 type tables|P30-type-tables]].
+The 27 tables of the category "Automatic Gearbox" in `obd1-p30.xdf`. All categories: [[P30 type tables|P30-type-tables]].
 
 | Address | Table | Units | How sure |
 |---|---|---|---|
@@ -25,6 +25,7 @@ The 26 tables of the category "Automatic Gearbox" in `obd1-p30.xdf`. All categor
 | `0x69B2` | [[P30 Shift-Up Indicator Condition Thresholds (Throttle)|P30-Shift-Up-Indicator-Condition-Thresholds-(Throttle)]] | V (shown = stored x 5 / 256) | Medium |
 | `0x69B4` | [[P30 Shift-Up Indicator Condition Thresholds (Engine Speed)|P30-Shift-Up-Indicator-Condition-Thresholds-(Engine-Speed)]] | RPM (low-cam rpm code) | Medium |
 | `0x69B8` | [[P30 Shift-Up Indicator Condition Thresholds (Road Speed)|P30-Shift-Up-Indicator-Condition-Thresholds-(Road-Speed)]] | km/h (shown = stored) | Medium |
-| `0x69BE` | [[P30 Shift-Up Indicator Road Speed by Gear and Condition|P30-Shift-Up-Indicator-Road-Speed-by-Gear-and-Condition]] | km/h (shown = stored) | Medium |
+| `0x69BE` | [[P30 Shift-Up Indicator Road Speed by Gear and Condition|P30-Shift-Up-Indicator-Road-Speed-by-Gear-and-Condition]] | km/h (shown = stored) | High |
+| `0x69DA` | [[P30 Shift-Up Indicator Road Speed (Cruise)|P30-Shift-Up-Indicator-Road-Speed-(Cruise)]] | km/h (shown = stored) | High |
 | `0x6B07` | [[P30 A/T Brake Stall Ignition Retard vs Throttle|P30-A-T-Brake-Stall-Ignition-Retard-vs-Throttle]] | ° (shown = stored / 4) | High |
 | `0x6B13` | [[P30 Tip-In Ignition Retard Gear Factor|P30-Tip-In-Ignition-Retard-Gear-Factor]] | (shown = stored / 128) | High |

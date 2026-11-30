@@ -1,4 +1,4 @@
-The 36 tables of the category "Automatic Gearbox" in `obd1-p28.xdf`. All categories: [[P28 type tables|P28-type-tables]].
+The 37 tables of the category "Automatic Gearbox" in `obd1-p28.xdf`. All categories: [[P28 type tables|P28-type-tables]].
 
 | Address | Table | Units | How sure |
 |---|---|---|---|
@@ -34,7 +34,8 @@ The 36 tables of the category "Automatic Gearbox" in `obd1-p28.xdf`. All categor
 | `0x6C46` | [[P28 Shift-Up Indicator Condition Thresholds (Throttle)|P28-Shift-Up-Indicator-Condition-Thresholds-(Throttle)]] | V (shown = stored x 5 / 256) | Medium |
 | `0x6C48` | [[P28 Shift-Up Indicator Condition Thresholds (Engine Speed)|P28-Shift-Up-Indicator-Condition-Thresholds-(Engine-Speed)]] | RPM (low-cam rpm code) | Medium |
 | `0x6C4C` | [[P28 Shift-Up Indicator Condition Thresholds (Road Speed)|P28-Shift-Up-Indicator-Condition-Thresholds-(Road-Speed)]] | km/h (shown = stored) | Medium |
-| `0x6C52` | [[P28 Shift-Up Indicator Road Speed by Gear and Condition|P28-Shift-Up-Indicator-Road-Speed-by-Gear-and-Condition]] | km/h (shown = stored) | Medium |
+| `0x6C52` | [[P28 Shift-Up Indicator Road Speed by Gear and Condition|P28-Shift-Up-Indicator-Road-Speed-by-Gear-and-Condition]] | km/h (shown = stored) | High |
+| `0x6C6E` | [[P28 Shift-Up Indicator Road Speed (Cruise)|P28-Shift-Up-Indicator-Road-Speed-(Cruise)]] | km/h (shown = stored) | High |
 | `0x6DA0` | [[P28 Tip-In Ignition Retard Hold Count by Gear (Gear Index 1 to 5)|P28-Tip-In-Ignition-Retard-Hold-Count-by-Gear-(Gear-Index-1-to-5)]] | as stored (firings) | High |
 | `0x6DC3` | [[P28 A/T Brake Stall Ignition Retard vs Throttle|P28-A-T-Brake-Stall-Ignition-Retard-vs-Throttle]] | ° (shown = stored / 4) | High |
 | `0x6DCF` | [[P28 Tip-In Ignition Retard Gear Factor|P28-Tip-In-Ignition-Retard-Gear-Factor]] | (shown = stored / 128) | High, carried from the P30 type |

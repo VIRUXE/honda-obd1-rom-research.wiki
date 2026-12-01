@@ -6,6 +6,10 @@
 - [[Encodings]]
 - [[Units and clocks|Units-and-clocks]]
 
+**Patches**
+
+- [[External knock input|External-knock-input]]
+
 **Tables**
 
 - [[P30 type tables|P30-type-tables]]

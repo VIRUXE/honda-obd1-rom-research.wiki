@@ -23,6 +23,22 @@ The gate compares the high byte of the crank period word: 0ADh in the P30 type, 
 
 So on ROM 230 the original logic is switched on by setting those two bytes to the values of the factory P30 ROM 203. No code is added.
 
+### Switching it on, proven in the emulator
+
+ROM 230 was run with the two bytes set as in ROM 203 (`0x6002` = FF, `0x0CDB` = 0Dh, checksum fixed). hondaecu-cli's knock board model now reports a level (`knock=` drive setting, 0 to 127). Each leg below was held at 3500 rpm and part load:
+
+| Board reports | Stock 230, P30 box | 230 knock on, P30 box | 230 knock on, P28 box (no board) |
+|---|---|---|---|
+| 0 | 243h = 0 | 243h = 0 | 243h = 0 |
+| 8 | 0, spark unchanged | 243h = 8, spark 1.9 degrees later | 0 |
+| 20 | 0 | 20, 4.7 degrees later | 0 |
+| 40 | 0 | 40, 9.4 degrees later | 0 |
+
+- **Switched on, the ROM takes the board's level as its knock retard,** a quarter degree per count. The emulator measures the spark about 6% short of the retard, as it does for every retard.
+- **No fault code was stored with the board fitted.**
+- **Without a board (a P28 box), switching knock control on is harmful.** About 20 seconds in, the ROM stored a fault (215h.7). It then applied the failsafe retard tables on its own: 5.5 degrees at 3500 rpm, 3 at idle. So the option must only be switched on with a board or a monitor on FC1.
+- **The stock ROM 230 ignores the board** whatever it reports.
+
 ## Connecting a monitor
 
 - **FC1, the knock board socket.** A P28 box has FC1 with nothing fitted, but the board's pull resistors and the lines to the 82C55 are there (Bomarc sheet 5). FC1 also brings what a board needs: the shaped crank signal (pin 3), the cylinder signal (pin 14), +5 V (pin 1), ground (pins 11, 12), the reset line (pin 2) and the sensor wire from connector D10 (pin 10). A monitor that drives FC1 with the knock board's frame and heartbeat uses the ROM's logic exactly as a P30 box does. A monitor with only a 0-5 V output needs a small adapter, a microcontroller that turns the voltage into that frame in step with the crank signal.

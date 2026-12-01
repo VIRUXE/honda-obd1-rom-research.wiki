@@ -5,10 +5,7 @@
 - [[Firmware comparison|Firmware-comparison]]
 - [[Encodings]]
 - [[Units and clocks|Units-and-clocks]]
-
-**Patches**
-
-- [[External knock input|External-knock-input]]
+- [[External knock monitor|External-knock-input]]
 
 **Tables**
 

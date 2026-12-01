@@ -38,7 +38,7 @@ The fingerprint covers the code of the main maps only. Every other item in the d
 - **To look up a table:** [[P30-type-tables]] and [[P28-type-tables]] list every item, grouped by category, with address, shape, units, confidence and what it does.
 - **To understand the numbers:** [[Encodings]] explains the temperature byte, the rpm codes, the MAP code, the crank period, the ratios, injector time and how often each part of the code runs.
 - **What differs between the types:** [[Firmware-comparison]].
-- **To add an external knock controller to ROM 230:** [[External-knock-input]].
+- **To connect an external knock monitor:** [[External-knock-input]].
 - **How the names were checked:** [[Emulator-method]].
 - **The scripts in the repository:** [[Tools]].
 - **What is still uncertain:** [[Status-and-limits]].

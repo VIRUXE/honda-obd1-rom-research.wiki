@@ -1,82 +1,39 @@
-A patch for ROM 230 (the P30-type program in a P28 box) that lets an external knock controller retard the ignition. The controller gives a 0-5 V signal that rises with knock. The ECU reads it on connector D17 and takes off ignition advance by a curve of that voltage, which you set in TunerPro.
+How an external knock monitor could be connected to these ECUs, and what the ROMs' own knock logic needs to use it. This is research only. No patched ROM is published: the option is meant for an editor to offer.
 
-The patch has been proven in the emulator only. It has not run in a car.
+## The ROMs' own knock logic
 
-## Files
+Both firmware types carry the same knock logic. The P30-type program uses it in P30 boxes; the P28-type program has it too.
 
-All in `patches/external-knock/` in the repository:
+- **The input is a knock board, not a voltage.** The board sits on connector FC1 inside the box. Once per crank tooth the ROM reads 82C55 port A bits 0 and 1 (P30 type `0x4DFF`; P28 type `0x57CF`). Six pairs make one frame per revolution segment. The ROM checks parity, then takes the knock level from the frame into the knock retard: 243h (P30 type) or 246h (P28 type).
+- **The board must also keep a heartbeat.** Port A bit 2 must change at least once in about 100 ms, or the ROM stores code 24. A frame flag stores code 23, the knock sensor code. hondaecu-cli's `knock.rs` has the full frame layout.
+- **What happens with the knock level:**
+  - The retard is subtracted in the ignition sum (P30 type `0x0F0A`).
+  - Above a retard of 15h, the knock enrichment multipliers add fuel (P30 `0x616A`, `0x6176`).
+  - With a fault, fixed failsafe retard tables take over (P30 `0x6B34`, `0x6B48`; P28 `0x6DF0`, `0x6E04`).
 
-| File | What it is |
-|---|---|
-| `P28-230-external-knock.bin` | ROM 230 with the patch, checksum fixed. Its retard curve is all 0, so until you fill it in, it drives exactly like the stock ROM. |
-| `obd1-p30-external-knock.xdf` | The P30-type definition plus the patch's two items. Use it with the patched bin only. |
-| `external-knock.asm` | The patch source (rasm66k syntax). |
-| `build.py` | Assembles the patch over `P28-230.bin` with rasm66k, fixes the checksum, and refuses the result if any byte outside the patch changed. `build.sh` runs it. |
-| `emu.py`, `drive-sweep.txt` | The emulator checks below. |
+## Two bytes decide whether it runs
 
-## Wiring: connector D17
+| | Knock control option | Speed gate (the byte after `CMPB 0ADh/0C5h, #`) | Effect |
+|---|---|---|---|
+| P30 mask 203 (a P30 box, knock board fitted) | `0x6002` = FF | `0x0CDB` = 0Dh | knock retard from about 520 rpm up, so whenever the engine runs |
+| ROM 230 (P30-type program in a P28 box) | `0x6002` = 00 | `0x0CDB` = 00h | knock control off; even switched on, the retard would only apply above about 7320 rpm |
+| ROM 304 (P28 type) | `0x60E7` = 00 | `0x0D0B` = 00h | the same as ROM 230 |
 
-The input is **connector D17**, the EGR valve lift sensor input, which reaches A/D channel 3 (CPU pin 57). ROM 230 has EGR switched off, so nothing else acts on this input. From the board schematic (37820-P28-A51, sheet 3):
+The gate compares the high byte of the crank period word: 0ADh in the P30 type, 0C5h in the P28 type, at 32 us per count. The knock retard applies while that byte is at most the gate. 0Dh means a period under 3584 counts, which is above about 520 rpm. 00h means under 256 counts, which is above about 7320 rpm.
 
-- **The series path:** D17 goes to resistor network RM2, pin 4, then through 100 kohm (RM2 pins 4 to 5) to the CPU.
-- **On the CPU side:** 0.1 uF to ground, plus clamp diodes to 5 V and to ground.
-- **The tie to the battery divider:** a second RM2 resistor, value not printed, ties D17 on the connector side to the battery-voltage divider (RM2 pin 6). That divider is the one the ECU reads its battery voltage from, through R51 (10 kohm) and mux U6.
+So on ROM 230 the original logic is switched on by setting those two bytes to the values of the factory P30 ROM 203. No code is added.
 
-What this means in practice:
+## Connecting a monitor
 
-- **The board is built for this.** It was designed for an EGR lift sensor, which is a 0-5 V output just like the controller's. Wire the controller's signal output to D17 and its signal ground to the ECU's sensor ground.
-- **With nothing on D17, the input does not read 0 V.** It reads the battery divider: about 2.3 V at 12 V and 2.9 V at 14.5 V. The patch detects this case (see [Open input](#open-input)) and gives no retard.
-- **The controller's output current passes into the divider node.** It flows through the tie resistor, so in principle the controller can move the ECU's battery reading a little. The tie resistor's value is not printed, so by how much is not known. An EGR lift sensor loads the same node in the same way.
-- **Do not use A/D channel 5.** The ROM's own "torque reduction" input is on channel 5, and on the P28 board that pin (CPU pin 59) is tied straight to ground and goes to no connector (sheet 1). Using it would mean lifting a pin of the CPU.
+- **FC1, the knock board socket.** A P28 box has FC1 with nothing fitted, but the board's pull resistors and the lines to the 82C55 are there (Bomarc sheet 5). FC1 also brings what a board needs: the shaped crank signal (pin 3), the cylinder signal (pin 14), +5 V (pin 1), ground (pins 11, 12), the reset line (pin 2) and the sensor wire from connector D10 (pin 10). A monitor that drives FC1 with the knock board's frame and heartbeat uses the ROM's logic exactly as a P30 box does. A monitor with only a 0-5 V output needs a small adapter, a microcontroller that turns the voltage into that frame in step with the crank signal.
+- **Not A/D channel 5.** The P30 type's "torque reduction" input is A/D channel 5. On the P28 board that pin, CPU pin 59, is tied to ground and reaches no connector (sheet 1).
+- **D17, the EGR lift sensor input** (A/D channel 3, CPU pin 57), would take a 0-5 V signal directly. The path is 100 kohm in series (RM2 pins 4 to 5), 0.1 uF to ground, and clamps to 5 V and ground. But the ROM's knock logic does not read it, so using it means adding code. Also, with nothing connected, D17 reads the battery divider, about 2.3 to 2.9 V, because a resistor of unprinted value ties it to that node. ROM 230 has EGR switched off, so the input is otherwise free.
 
-## What the patch does
+### An experiment with D17
 
-- **In the background loop** (`0x3D64`), every pass reads A/D channel 3 and keeps it in RAM 2FCh. Its retard, from the curve, goes in RAM 2FDh. The two instructions the hook replaces are run first, unchanged.
-- **In the ignition sum** (`0x0F0A`), the retard is subtracted together with the knock retard 243h, saturating at 63.75 degrees. The engine computer's own limits on the final angle still apply afterwards.
-- **Code and calibration** take 69 bytes of the free space at `0x7A50` to `0x7AA0`, plus two 4-byte hooks. The RAM bytes 2FCh and 2FDh are not referenced by the stock code and are outside the countdown blocks ([[Units-and-clocks]]).
+A trial patch on ROM 230 (since removed) read D17, turned it into a retard by a curve, and subtracted it with the knock retard. In the emulator, with hondaecu-cli's `d17=` drive setting:
+- the spark followed the curve (10 degrees asked at 5 V gave 9.4 degrees in the emulator's measure);
+- an open input, recognised by matching the battery reading, gave no retard;
+- no fault code was stored.
 
-## Calibration
-
-Two items in `obd1-p30-external-knock.xdf`, under Ignition Corrections:
-
-| Item | Address | What it is |
-|---|---|---|
-| External Knock Retard vs Input Voltage | `0x7A51` | 9 points of (input voltage, retard in degrees), interpolated. The voltages must fall from 4.98 V to 0 V, and the last one must stay 0 V. All 0 in the built image. |
-| External Knock Open Input Window | `0x7A50` | How close the input may come to the battery reading and still count as open. 0.12 V. |
-
-Set the curve to your controller's output: 0 degrees at its no-knock level, rising with its knock level. Keep its no-knock output well away from the battery-divider band (about 2.2 to 3.0 V): 0 V is best.
-
-### Open input
-
-With D17 open, channel 3 and the battery reading (0C3h) both read the same divider. When the two are within the window, the patch gives no retard. So a broken wire or an unplugged controller cannot pull timing. The cost is that a controller output that happens to sit inside that narrow band also gets no retard. The battery voltage moves the band, so this only matters for a controller whose knock range lies across 2.2 to 3.0 V.
-
-## Proven in the emulator
-
-These runs use hondaecu-cli. Its `d17=` drive setting (volts on D17, also a ramp `from..to`) was added for this.
-
-- **The built image changes nothing.** Over the warm and cold drives, every leg's average spark angle matches the stock ROM's within 0.02 degrees, and injector times match within the emulator's timing jitter. The patch adds a few microseconds to each background-loop pass, so single samples differ by one count. With nothing on D17 the input read 147 and the battery reading 147, so the retard stayed 0.
-- **The retard follows the curve.** A test image with 0 degrees up to 1.88 V, then 2.5, 5, 7, 8.5 and 10 degrees at 2.5, 3.13, 3.75, 4.38 and 4.98 V, was run at 3500 rpm and part load with D17 stepped from 0 to 5 V:
-
-  | D17 | Input (2FCh) | Retard (2FDh) | Spark moved later by |
-  |---|---|---|---|
-  | open | 147 (= battery 147) | 0 | 0.00 |
-  | 0 V | 0 | 0 | 0.01 |
-  | 1.0 V | 51 | 0 | 0.01 |
-  | 2.0 V | 102 | 0.25 | 0.22 |
-  | 2.5 V | 128 | 2.50 | 2.34 |
-  | 3.13 V | 160 | 5.00 | 4.73 |
-  | 3.75 V | 191 | 6.75 | 6.32 |
-  | 4.38 V | 224 | 8.50 | 7.97 |
-  | 5.0 V | 255 | 10.00 | 9.37 |
-
-  Spark moves are in degrees, from the leg averages. The emulator measures the spark about 6% short of the retard at every step, in the same proportion. Between points the lookup rounds down: 2.0 V gives 0.25 degrees where a straight line would give 0.47.
-- **No fault codes.** The fault bytes 212h to 215h held the same values as with the stock ROM, and the EGR fault (code 12) never set while D17 swept 0 to 5 V.
-
-To run them again: `python build.py 28,22,1C,14,0A,00,00,00,00` makes the test image, then `python emu.py <bin> drive-sweep.txt <out.csv>`.
-
-## Limits
-
-- **Not run in a car.** The emulator models the CPU and the board, not the engine's response.
-- **The tie resistor's value is not known,** so neither is the effect of a driven D17 on the battery reading, and through it on injector dead time.
-- **The controller decides what is knock.** The patch only turns its voltage into retard, and the knock detection is only as good as the external unit.
-- **Retard applies at every rpm and load,** as the curve says. There is no rpm gate.
+That shows the input works. The option to offer is the one above, the ROM's own logic.
